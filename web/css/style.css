@@ -278,8 +278,8 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 20px 44px;
+  gap: 6px;
+  padding: 26px 60px;
   background: linear-gradient(180deg, #E69F00, #C27E00);
   color: #140E00;
   border: 0;
@@ -291,8 +291,8 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   animation: pulse 2.6s ease-out infinite;
 }
 .leap-btn:hover { transform: translateY(-2px); }
-.leap-main { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
-.leap-sub { font-family: var(--mono); font-size: 12px; opacity: 0.72; }
+.leap-main { font-size: 25px; font-weight: 700; letter-spacing: -0.01em; }
+.leap-sub { font-family: var(--mono); font-size: 14px; opacity: 0.72; }
 
 @keyframes pulse {
   0%   { box-shadow: 0 0 0 0 rgba(230,159,0,0.45); }
@@ -401,7 +401,9 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   border-radius: 999px;
   pointer-events: none;
   animation: bob 1.8s ease-in-out infinite;
+  transition: opacity 0.8s ease;
 }
+.prompt.is-gone { opacity: 0; }
 @keyframes bob {
   0%, 100% { transform: translateX(-50%) translateY(0); }
   50%      { transform: translateX(-50%) translateY(-6px); }
@@ -422,26 +424,69 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
 }
 .goto:hover { background: rgba(20,12,6,0.85); }
 
-/* The way on to the next year, offered once the reader has reached the board. */
+/* Controls, centre-screen on arrival, faded out once the reader walks. */
+.controls-hint {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 24px 30px 20px;
+  min-width: 290px;
+  background: rgba(12,10,8,0.72);
+  border: 1px solid rgba(255,235,210,0.22);
+  border-radius: 14px;
+  color: var(--waste-ink);
+  font-size: 16px;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+.controls-hint.is-gone {
+  opacity: 0;
+  transform: translate(-50%, -46%);
+}
+.controls-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 14px; }
+.controls-keys { display: flex; gap: 5px; justify-content: flex-end; }
+.controls-hint kbd {
+  display: inline-grid; place-items: center;
+  min-width: 32px; height: 32px;
+  padding: 0 8px;
+  font-family: var(--mono); font-size: 14px; font-weight: 700;
+  color: #FFF6E8;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,235,210,0.4);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+}
+.controls-goal {
+  margin: 6px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,235,210,0.16);
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em;
+  text-align: center;
+  color: #F7D9B0;
+}
+
+/* The way on to the next year, offered once the reader has clicked the board.
+   It takes the bottom-centre slot; the "stand in front" button steps aside. */
 .travel {
   position: absolute;
-  right: 24px; bottom: 32px;
+  left: 50%; bottom: 36px;
+  transform: translateX(-50%);
   background: linear-gradient(180deg, #E69F00, #C27E00);
   color: #140E00;
   border: 0;
-  font: inherit; font-size: 15px; font-weight: 700;
-  padding: 12px 22px;
+  font: inherit; font-size: 22px; font-weight: 700;
+  letter-spacing: -0.01em;
+  padding: 18px 44px;
   border-radius: 999px;
+  white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 6px 22px rgba(0,0,0,0.35);
   animation: pulse 2.6s ease-out infinite;
 }
 .travel:hover { filter: brightness(1.08); }
-
-@media (max-width: 620px) {
-  .goto { left: 16px; transform: none; }
-  .travel { right: 16px; }
-}
 
 /* ---------------------------------------------------- responsive */
 
@@ -454,7 +499,11 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   .wrap { padding: 24px 16px 72px; }
   .story { font-size: 16px; }
   .hud { flex-wrap: wrap; }
-  .hud-keys { display: none; }
+  .controls-hint { min-width: 0; width: calc(100% - 32px); padding: 18px; font-size: 14px; }
+  .controls-row { grid-template-columns: 120px 1fr; }
+  .leap-btn { padding: 20px 24px; text-align: center; }
+  .leap-main { font-size: 20px; }
+  .travel { font-size: 18px; padding: 15px 30px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

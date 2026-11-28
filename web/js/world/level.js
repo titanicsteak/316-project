@@ -32,7 +32,15 @@ const SIGN_H = 5.9;
 // The welcome sign stands on the left pavement near the start of the road.
 export const SIGN_POS = { x: -8.6, z: SPAWN_Z - 16 };
 
-export function createLevel(canvas, { theme, board: chart, signText, headerText }) {
+/**
+ * @param {object} opts
+ * @param {Function} [opts.onWalk]  called with wall-clock seconds for every frame the walker moves
+ *
+ * Events dispatched on the canvas:
+ *   billboard-proximity  { near }  the board came within / went out of reach
+ *   board-click                    a click landed on the board's printed face
+ */
+export function createLevel(canvas, { theme, board: chart, signText, headerText, onWalk }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
@@ -398,7 +406,10 @@ export function createLevel(canvas, { theme, board: chart, signText, headerText 
 
   canvas.addEventListener('pointerup', (e) => {
     dragging = false;
-    if (!moved) probe(e, 'click'); else setCursor(false);
+    if (!moved) {
+      // Any click that lands on the board's face counts as using it.
+      if (probe(e, 'click')) canvas.dispatchEvent(new CustomEvent('board-click'));
+    } else setCursor(false);
     down = null;
   });
 
@@ -434,7 +445,10 @@ export function createLevel(canvas, { theme, board: chart, signText, headerText 
 
   function frame(now) {
     if (!running) return;
-    const dt = Math.min(0.05, (now - prev) / 1000 || 0.016);
+    // Physics steps are capped so a slow frame cannot teleport the walker;
+    // wall-clock time (capped only against tab-switch gaps) is kept for timers.
+    const realDt = Math.min(0.25, (now - prev) / 1000 || 0.016);
+    const dt = Math.min(0.05, realDt);
     prev = now;
     const t = now / 1000;
 
@@ -444,10 +458,12 @@ export function createLevel(canvas, { theme, board: chart, signText, headerText 
     rightV.crossVectors(forward, upV).normalize();
 
     const speed = (keys.has('shift') ? 20 : 10) * dt;
+    const before = camera.position.clone();
     if (keys.has('w') || keys.has('arrowup')) camera.position.addScaledVector(forward, speed);
     if (keys.has('s') || keys.has('arrowdown')) camera.position.addScaledVector(forward, -speed);
     if (keys.has('a') || keys.has('arrowleft')) camera.position.addScaledVector(rightV, -speed);
     if (keys.has('d') || keys.has('arrowright')) camera.position.addScaledVector(rightV, speed);
+    if (onWalk && camera.position.distanceToSquared(before) > 0) onWalk(realDt);
 
     const lim = 115;
     camera.position.x = THREE.MathUtils.clamp(camera.position.x, -lim, lim);

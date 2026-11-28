@@ -15,9 +15,11 @@
 import { checkContrast } from './palette.js';
 import { renderMap } from './viz/map.js';
 import { createBoardChart, leadingCompany } from './viz/companies.js';
-import { createPlaceholderBoard } from './viz/placeholderBoard.js';
-import { createLevel } from './world/level.js';
-import { THEMES } from './world/themes.js';
+// Versioned so a browser holding an older copy is forced to refetch. Bump the
+// number (here and on main.js in index.html) whenever these files change.
+import { createPlaceholderBoard } from './viz/placeholderBoard.js?v=3';
+import { createLevel } from './world/level.js?v=3';
+import { THEMES } from './world/themes.js?v=3';
 
 const el = (id) => document.getElementById(id);
 
@@ -32,7 +34,7 @@ const LEVELS = [
     place: (co) => `${co} Green Campus`,
     sign: (co) => `WELCOME TO\n${co.toUpperCase()}\nGREEN CAMPUS\n\nPOP. 48,210`,
     header: 'COMMUNITY NOTICE BOARD · EST. 2051',
-    prompt: 'This board is live. Hover it, then take the button on it to travel on.',
+    prompt: 'This board is live. Click it.',
   },
   {
     year: 2076,
@@ -40,7 +42,7 @@ const LEVELS = [
     place: (co) => `${co} Industrial Corridor`,
     sign: (co) => `${co.toUpperCase()}\nINDUSTRIAL CORRIDOR\nAUTHORIZED PERSONNEL\n\nPOP. 3,117`,
     header: 'QUARTERLY CAPACITY REPORT · 2076',
-    prompt: 'This board is live. Hover it, then take the button on it to travel on.',
+    prompt: 'This board is live. Click it.',
   },
   {
     year: 2126,
@@ -62,6 +64,34 @@ const built = new Map();     // level index -> { world, canvas }
 let current = -1;            // -1 is the present
 let leader = null;
 let busy = false;
+
+// The billboard prompt fades after the reader has stood by the board this long.
+const PROMPT_SECONDS = 5;
+
+/** Fade the billboard prompt in or out (the CSS handles the fade). */
+function setPrompt(show) {
+  const p = el('billboard-prompt');
+  if (show) {
+    p.hidden = false;
+    p.classList.remove('is-gone');
+  } else if (!p.hidden) {
+    p.classList.add('is-gone');
+  }
+}
+
+// The controls hint fades once the reader has spent this long walking.
+const HINT_WALK_SECONDS = 5;
+let walked = 0;
+function onWalk(dt) {
+  if (walked >= HINT_WALK_SECONDS) return;
+  walked += dt;
+  if (walked >= HINT_WALK_SECONDS) hideHint();
+}
+/** Also dismissed on reaching the board, so it never sits over the chart. */
+function hideHint() {
+  walked = HINT_WALK_SECONDS;
+  el('controls-hint').classList.add('is-gone');
+}
 
 init();
 
@@ -89,10 +119,8 @@ async function buildLevel(i) {
     ? await createBoardChart()
     : createPlaceholderBoard({
       year: L.year,
-      nextYear: next?.year ?? null,
       place: L.place(leader.company),
       colors: L.theme.board.colors,
-      onTravel: () => travelTo(i + 1),
     });
   el('board-source').appendChild(chart.node);
 
@@ -106,16 +134,38 @@ async function buildLevel(i) {
     board: chart,
     signText: L.sign(leader.company),
     headerText: L.header,
+    onWalk,
   });
+  const entry = { world, canvas, used: false, prompted: false, promptTimer: 0 };
 
   canvas.addEventListener('billboard-proximity', (e) => {
     if (current !== i) return;
-    el('billboard-prompt').hidden = !e.detail.near;
-    // Once the reader has reached the board, the way on stays open.
-    if (e.detail.near && next) el('btn-travel').hidden = false;
+    if (e.detail.near) hideHint();
+    clearTimeout(entry.promptTimer);
+    // The nudge is done once the board has been clicked, or once the reader
+    // has stood by it for PROMPT_SECONDS and has clearly seen it.
+    const show = e.detail.near && !entry.used && !entry.prompted;
+    setPrompt(show);
+    if (show) {
+      entry.promptTimer = setTimeout(() => {
+        entry.prompted = true;
+        if (current === i) setPrompt(false);
+      }, PROMPT_SECONDS * 1000);
+    }
   });
 
-  const entry = { world, canvas };
+  // Using the board opens the way on: the travel button takes the
+  // bottom-centre slot and stays there for the rest of this visit.
+  canvas.addEventListener('board-click', () => {
+    if (current !== i) return;
+    entry.used = true;
+    clearTimeout(entry.promptTimer);
+    setPrompt(false);
+    if (!next) return;
+    el('btn-travel').hidden = false;
+    el('btn-goto').hidden = true;
+  });
+
   built.set(i, entry);
   return entry;
 }
@@ -135,7 +185,12 @@ async function travelTo(i) {
       fromYear: from.year, toYear: L.year,
       fromColor: from.color, toColor: L.theme.warp.color, streak: L.theme.warp.streak,
     });
-    const { world, canvas } = await building;
+    const entry = await building;
+    const { world, canvas } = entry;
+    // Each visit starts fresh: click the board again, see the nudge again.
+    entry.used = false;
+    entry.prompted = false;
+    clearTimeout(entry.promptTimer);
 
     const prev = built.get(current);
     if (prev) { prev.world.stop(); prev.canvas.hidden = true; }
@@ -161,8 +216,10 @@ function showLevelHud(i) {
   el('hud-place').textContent = L.place(leader.company);
   el('billboard-prompt').textContent = L.prompt;
   el('billboard-prompt').hidden = true;
+  el('billboard-prompt').classList.remove('is-gone');
   const travel = el('btn-travel');
   travel.hidden = true;
+  el('btn-goto').hidden = false;
   if (next) travel.textContent = `Travel to ${next.year} →`;
 }
 

@@ -6,7 +6,7 @@
 <title>Data Center Town</title>
 <meta name="description" content="Where in the US are data centres being built fastest, and who ends up owning the place.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏜️</text></svg>">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=4">
 <script src="vendor/d3.v7.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
 </head>
@@ -59,12 +59,25 @@
       <span class="hud-year" id="hud-year">2051</span>
       <span class="hud-place" id="hud-place"></span>
     </div>
-    <div class="hud-keys">
-      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk ·
-      <span class="hud-drag">drag</span> to look ·
-      <kbd>Shift</kbd> run
-    </div>
     <button id="btn-back" class="hud-back">&larr; Back to 2026</button>
+  </div>
+
+  <!-- Shown centre-screen on arrival; fades once the reader has walked for
+       a few seconds and clearly has the hang of it. -->
+  <div class="controls-hint" id="controls-hint" aria-live="polite">
+    <div class="controls-row">
+      <span class="controls-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+      <span>walk</span>
+    </div>
+    <div class="controls-row">
+      <span class="controls-keys"><kbd class="wide">Drag</kbd></span>
+      <span>look around</span>
+    </div>
+    <div class="controls-row">
+      <span class="controls-keys"><kbd class="wide">Shift</kbd></span>
+      <span>run</span>
+    </div>
+    <p class="controls-goal">Walk down the road to the billboard</p>
   </div>
 
   <div class="prompt" id="billboard-prompt" hidden>
@@ -72,6 +85,7 @@
   </div>
 
   <button id="btn-goto" class="goto">Stand in front of the board</button>
+  <!-- Appears bottom-centre once the reader has clicked the billboard. -->
   <button id="btn-travel" class="travel" hidden>Travel on &rarr;</button>
 
   <!-- Each billboard's SVG lives here and is painted onto the board in the
@@ -87,6 +101,6 @@
   </p>
 </noscript>
 
-<script type="module" src="js/main.js?v=2"></script>
+<script type="module" src="js/main.js?v=4"></script>
 </body>
 </html>
