@@ -6,7 +6,7 @@
 <title>Data Center Town</title>
 <meta name="description" content="Where in the US are data centres being built fastest, and who ends up owning the place.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏜️</text></svg>">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 <script src="vendor/d3.v7.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
 </head>
@@ -35,8 +35,8 @@
 
     <div class="leap">
       <button id="btn-leap" class="leap-btn">
-        <span class="leap-main">Let's go 100 years into the future</span>
-        <span class="leap-sub">and see how it turned out</span>
+        <span class="leap-main">Let's go 25 years into the future</span>
+        <span class="leap-sub">and see how it turns out</span>
       </button>
     </div>
   </div>
@@ -48,13 +48,15 @@
   <div class="warp-year" id="warp-year">2026</div>
 </div>
 
-<!-- ======================= SCREEN 2 · the wasteland ======================= -->
+<!-- ======================= SCREEN 2 · the road into the future ======================= -->
+<!-- One canvas per level (2051, 2076, 2126) is added to #world-host as it is
+     first visited; only the current one is shown. -->
 <section id="screen-future" class="screen screen-future">
-  <canvas id="world"></canvas>
+  <div id="world-host"></div>
 
   <div class="hud">
     <div class="hud-left">
-      <span class="hud-year">2126</span>
+      <span class="hud-year" id="hud-year">2051</span>
       <span class="hud-place" id="hud-place"></span>
     </div>
     <div class="hud-keys">
@@ -70,8 +72,9 @@
   </div>
 
   <button id="btn-goto" class="goto">Stand in front of the board</button>
+  <button id="btn-travel" class="travel" hidden>Travel on &rarr;</button>
 
-  <!-- The billboard's chart lives here and is painted onto the board in the
+  <!-- Each billboard's SVG lives here and is painted onto the board in the
        world. Kept in the DOM, off-screen, so it stays reachable to a screen
        reader and so the SVG can be serialised for the texture. -->
   <div id="board-source" class="offscreen"></div>
@@ -84,6 +87,6 @@
   </p>
 </noscript>
 
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>

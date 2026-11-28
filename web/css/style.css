@@ -327,7 +327,9 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
 .screen-future { position: relative; height: 100vh; overflow: hidden; }
 .screen-future.is-active { display: block; }
 
-#world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#world-host { position: absolute; inset: 0; }
+.world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.world[hidden] { display: none; }
 
 .hud {
   position: absolute; top: 0; left: 0; right: 0;
@@ -337,6 +339,8 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   pointer-events: none;
   background: linear-gradient(180deg, rgba(40,22,10,0.55), transparent);
 }
+.screen-future[data-theme="garden"] .hud { background: linear-gradient(180deg, rgba(14,40,24,0.55), transparent); }
+.screen-future[data-theme="sprawl"] .hud { background: linear-gradient(180deg, rgba(30,30,26,0.6), transparent); }
 
 .hud-left { display: flex; align-items: baseline; gap: 12px; }
 
@@ -418,6 +422,27 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
 }
 .goto:hover { background: rgba(20,12,6,0.85); }
 
+/* The way on to the next year, offered once the reader has reached the board. */
+.travel {
+  position: absolute;
+  right: 24px; bottom: 32px;
+  background: linear-gradient(180deg, #E69F00, #C27E00);
+  color: #140E00;
+  border: 0;
+  font: inherit; font-size: 15px; font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.35);
+  animation: pulse 2.6s ease-out infinite;
+}
+.travel:hover { filter: brightness(1.08); }
+
+@media (max-width: 620px) {
+  .goto { left: 16px; transform: none; }
+  .travel { right: 16px; }
+}
+
 /* ---------------------------------------------------- responsive */
 
 @media (max-width: 1040px) {
@@ -435,6 +460,7 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .leap-btn { animation: none; }
   .prompt { animation: none; }
+  .travel { animation: none; }
   * { transition-duration: 1ms !important; }
 }
 

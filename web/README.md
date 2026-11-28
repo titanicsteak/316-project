@@ -71,7 +71,9 @@ listing the ranking in order, so the chart is still reachable without WebGL.
 | `js/viz/map.js` | Viz 1 |
 | `js/viz/companies.js` | Viz 2, as one self-contained SVG with its own hit map |
 | `js/world/boardTexture.js` | rasterises that SVG onto the board's canvas texture |
-| `js/world/wasteland.js` | the three.js scene and the raycast that reaches the board |
+| `js/world/level.js` | the walkable road engine: controls, billboard, and the raycast that reaches it |
+| `js/world/themes.js` | the three years (2051 garden, 2076 sprawl, 2126 wasteland) |
+| `js/viz/placeholderBoard.js` | a blank interactive billboard, holding the slot for a future chart |
 
 ## Against the design critique checklist
 
