@@ -931,3 +931,20 @@ body[data-screen="after"] .leap-after { display: flex; }
 }
 
 #screen-after .wrap { padding-bottom: 116px; }
+
+/* ---------------------------------------------------- credits
+   Authors and sources, on the first and last screens. Quiet, but present:
+   the rubric and the reader both need to know who made this and from what. */
+.credits {
+  max-width: 80ch;
+  margin: 40px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+.credits p { margin: 0 0 6px; }
+.credits strong { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.credits a { color: var(--ink-dim); text-decoration: underline; text-underline-offset: 2px; }
+.credits a:hover { color: var(--ink); }

@@ -112,9 +112,23 @@ are nearly indistinguishable as area.
 ## Setup
 
 **Requirements:** Python 3.8+ for the pipeline and the dev server
-(`pandas` only for the cleaning scripts), plus `git` and `curl`. No Node, no
-npm, no build step. `d3`, `topojson-client` and `three` are vendored into
-`web/vendor/`.
+(`pandas` and `openpyxl` only for the data scripts), plus `git` and `curl`.
+No Node, no npm, no build step.
+
+**Libraries used.** All front-end libraries are vendored into `web/vendor/`,
+so the site needs no network at run time:
+
+| library | version | used for |
+|---|---|---|
+| [D3](https://d3js.org) | 7.9.2 | every chart: scales, axes, the choropleth, the hex cartogram, the billboard SVGs |
+| [topojson-client](https://github.com/topojson/topojson-client) | 3.1.0 | decoding the `us-atlas` state boundaries |
+| [three.js](https://threejs.org) | r160 | the walkable 3D town and the raycast that lets you operate the billboard charts |
+| [pandas](https://pandas.pydata.org) | any recent | data cleaning (`scripts/02`–`04`, `06`) |
+| [openpyxl](https://openpyxl.readthedocs.io) | any recent | reading the EIA spreadsheet (`scripts/05`) |
+
+**On Windows:** `make` is usually not installed and `python3` may open the
+Microsoft Store. Use `cd web` then `python -m http.server 8316`, and run the
+scripts with `python` in place of `python3`.
 
 ### Just run the site
 
@@ -138,7 +152,7 @@ cd web && python3 -m http.server 8316
 ### Rebuild the data from source
 
 ```bash
-pip install pandas              # only needed for this part
+pip install pandas openpyxl     # only needed for this part
 bash scripts/01_fetch_raw.sh    # downloads every raw source (needs network)
 make data                       # cleans, reshapes, and copies into web/data/
 ```

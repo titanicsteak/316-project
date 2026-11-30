@@ -493,6 +493,30 @@ export function createLevel(canvas, { theme, board: chart, signText, headerText,
   const rightV = new THREE.Vector3();
   const upV = new THREE.Vector3(0, 1, 0);
 
+  // --- invisible walls ------------------------------------------------------
+  // The walker may only go up and down the street (road plus pavements) and
+  // into the round apron in front of the board. Anything outside is projected
+  // back onto the nearer of the two shapes, so walls slide rather than stick.
+  const STREET_HALF = ROAD_W / 2 + 1.6;
+  const STREET_Z_MIN = BOARD_Z + 4;
+  const STREET_Z_MAX = ROAD_END - 2;
+  const APRON = { x: BOARD_X, z: BOARD_Z + 8, r: 14 };
+  function keepOnStreet(p) {
+    // The street corridor.
+    const sx = THREE.MathUtils.clamp(p.x, -STREET_HALF, STREET_HALF);
+    const sz = THREE.MathUtils.clamp(p.z, STREET_Z_MIN, STREET_Z_MAX);
+    const dStreet = Math.hypot(p.x - sx, p.z - sz);
+    if (dStreet === 0) return;
+    // The apron.
+    const dx = p.x - APRON.x;
+    const dz = p.z - APRON.z;
+    const dist = Math.hypot(dx, dz);
+    if (dist <= APRON.r) return;
+    const ax = APRON.x + (dx / dist) * APRON.r;
+    const az = APRON.z + (dz / dist) * APRON.r;
+    if (dist - APRON.r < dStreet) { p.x = ax; p.z = az; } else { p.x = sx; p.z = sz; }
+  }
+
   function frame(now) {
     if (!running) return;
     // Physics steps are capped so a slow frame cannot teleport the walker;
@@ -513,18 +537,16 @@ export function createLevel(canvas, { theme, board: chart, signText, headerText,
     if (keys.has('s') || keys.has('arrowdown')) camera.position.addScaledVector(forward, -speed);
     if (keys.has('a') || keys.has('arrowleft')) camera.position.addScaledVector(rightV, -speed);
     if (keys.has('d') || keys.has('arrowright')) camera.position.addScaledVector(rightV, speed);
-    const moved = camera.position.distanceTo(before);
-    if (onWalk && moved > 0) onWalk(realDt, moved);
-
-    const lim = 115;
-    camera.position.x = THREE.MathUtils.clamp(camera.position.x, -lim, lim);
-    camera.position.z = THREE.MathUtils.clamp(camera.position.z, -lim, ROAD_END - 2);
+    keepOnStreet(camera.position);
     // Do not let the walker push through the board.
     if (camera.position.z < BOARD_Z + 4 && camera.position.z > BOARD_Z - 3
       && Math.abs(camera.position.x - BOARD_X) < CHART_W / 2 + 2) {
       camera.position.z = BOARD_Z + 4;
     }
     camera.position.y = groundHeight(camera.position.x, camera.position.z) + 1.75;
+    // Measured after the walls, so pushing against one is not counted as walking.
+    const moved = Math.hypot(camera.position.x - before.x, camera.position.z - before.z);
+    if (onWalk && moved > 1e-4) onWalk(realDt, moved);
 
     // The hint, and the way onward, appear as the board comes within reach.
     const nowNear = camera.position.distanceTo(chartBoard.position) < 46;
