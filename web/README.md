@@ -68,12 +68,17 @@ listing the ranking in order, so the chart is still reachable without WebGL.
 | `js/main.js` | screen machine and the hundred-year transition |
 | `js/store.js` | the one selection state every view derives from |
 | `js/palette.js` | colour tokens and a WCAG contrast self-check, logged on boot |
-| `js/viz/map.js` | Viz 1 |
-| `js/viz/companies.js` | Viz 2, as one self-contained SVG with its own hit map |
-| `js/world/boardTexture.js` | rasterises that SVG onto the board's canvas texture |
+| `js/viz/map.js` | Viz 1, the start screen choropleth |
+| `js/viz/energy.js` | Viz 3, the 2051 board: projected electricity consumption |
+| `js/viz/waste.js` | Viz 4, the 2076 board: Google data centre waste, diverted against disposed |
+| `js/viz/companies.js` | Viz 2, the 2126 board, as one self-contained SVG with its own hit map |
+| `js/world/boardTexture.js` | rasterises those SVGs onto each board's canvas texture |
 | `js/world/level.js` | the walkable road engine: controls, billboard, and the raycast that reaches it |
 | `js/world/themes.js` | the three years (2051 garden, 2076 sprawl, 2126 wasteland) |
-| `js/viz/placeholderBoard.js` | a blank interactive billboard, holding the slot for a future chart |
+
+Every board speaks the same four-function contract -
+`{ node, width, height, hit, leave, onRedraw }` - so `level.js` cannot tell one
+chart from another and a board can be swapped without touching the world.
 
 ## Against the design critique checklist
 
@@ -93,11 +98,37 @@ legend so area is actually decodable. Bars have a zero baseline.
 
 **§4 Interaction and coordination.** All seven Yi et al. intents are reachable:
 *select* (hover or click a state), *explore* and *abstract/elaborate* (walking
-the world, the detail panel), *reconfigure* (bars ↔ bubbles), *encode* (growth
-↔ megawatts), *filter* (the megawatt floor, the small-base toggle),
-*connect* (map and ranked list are the same selection). Hovering a state
+the world, the detail panel, scrubbing the projection line year by year),
+*reconfigure* (bars ↔ bubbles), *encode* (growth ↔ megawatts, TWh ↔ homes,
+delivered ↔ delivered-plus-losses), *filter* (the megawatt floor, the
+small-base toggle, the site status toggle), *connect*. Hovering a state
 highlights; the megawatt slider removes and the caption recounts, so a filter
 never pretends to be the whole set. "Clear selection" is the way back.
+
+**Coordination.** Screen 1 is four views off one `selectedState`: the
+choropleth, the site overlay, the detail panel and the ranked list all move
+together, and the caption recounts so a filtered view never claims to be the
+whole set. An earlier version of the 2076 board was a second US map sharing
+that same selection across the two screens. It was cut: the dot layer was
+encoded identically to screen 1's and the two read as the same map twice, which
+is a worse failure than losing a linked view. The site map is written up as a
+draft in `docs/additional-visualization-drafts.md`.
+
+**The world lies and the data does not.** The plank over each billboard is the
+owning company's voice and gets more pleased with itself as the town empties:
+awards in 2051, "zero-waste leadership" in 2076 while the water is rationed,
+and "look how great we were 100 years back" in 2126 at a population of zero.
+The letterhead line along the top of each chart brags in the same voice. Every
+title, number, caption and source line underneath is literal. The roadside
+furniture - the tower, the ration queue, the price sign, the era strip - is
+invented and styled as painted signage so it cannot be mistaken for a mark.
+
+**Units the audience can actually picture.** Our audience note says young
+adults cannot read TWh. So the 2051 board carries a units toggle that restates
+the whole chart in millions of American homes, and the scrub readout always
+prints both. The conversion constants are in the caption and in
+`scripts/05_energy_projection.py`, so the relatable number stays auditable
+rather than becoming a second, softer claim.
 
 **§5 Story and annotation.** One idea per screen. The start screen has one
 finding (growth and scale come apart), the billboard has one (cleaning the

@@ -1,0 +1,15 @@
+{
+  "source": "Google 2025 Environmental Report, waste table, p.109",
+  "url": "https://www.rivista.ai/wp-content/uploads/2025/06/google-2025-environmental-report.pdf",
+  "scope": "Google-owned and -operated data centres only. Offices are reported separately on the same page and are excluded here.",
+  "unit": "metric tons",
+  "first_year": 2020,
+  "last_year": 2024,
+  "total_first": 21700,
+  "total_last": 46500,
+  "disposed_first": 3700,
+  "disposed_last": 7400,
+  "rate_first": 83,
+  "rate_last": 84,
+  "note": "Google recalculated some earlier waste figures in 2024, so the 2020-2023 values here are the restated ones printed in the 2025 report, not the numbers as first published."
+}

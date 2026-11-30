@@ -192,6 +192,20 @@ export const garden = {
   ground: '#5FA046',
   groundAlt: '#3F7F34',
   sun: { color: 0xfff3dc, intensity: 2.7, offset: [-50, 80, 40] },
+  // A clean white sun, high and small, with no haze around it.
+  disc: {
+    size: 7, color: '#FFFBEF', opacity: 0.95, dir: [-150, 115, -230],
+    halo: '#FFFFFF', haloOpacity: 0.1,
+  },
+  // Water in 2051: the tower is full, the sprinklers run on the lawn at
+  // midday, and the price sign is advertising rather than warning.
+  water: {
+    level: 0.92, mode: 'spray', cans: 0,
+    metal: '#D8DEDB', dark: '#49514C', water: '#5FB7E8', can: '#3E7F4E',
+    dust: '#CFCBB4', person: '#4A5B52',
+    signBg: '#2F5D3A', signInk: '#F3F0E2', signAlert: false,
+    notice: ['MUNICIPAL WATER', '$0.92 / m³', 'NO RESTRICTIONS IN EFFECT'],
+  },
   hemi: ['#CDEBFF', '#4A7A34', 0.95],
   ambient: ['#ffffff', 0.32],
   warp: { color: '#8FCBEF', streak: '255,255,240' },
@@ -213,7 +227,7 @@ export const garden = {
     grime: 0.08, weather: false,
     colors: {
       panel: '#F5F2E7', ink: '#1E3A29', dim: '#5A7262', rule: '#A9BBA6',
-      accent: '#2F8F4E', accentInk: '#FFFFFF',
+      land: '#D9DFCF', accent: '#2F8F4E', accentInk: '#FFFFFF',
     },
   },
 
@@ -255,8 +269,11 @@ export const garden = {
     // An avenue of round trees right along the pavement.
     for (let z = BOARD_Z + 16; z < ROAD_END - 4; z += 11) {
       const zl = z + rnd() * 2;
-      if (Math.abs(zl - ctx.SIGN_POS.z) > 7) tree(-8.8, zl, 0.95 + rnd() * 0.2, true);
-      tree(8.8, z + 5 + rnd() * 2, 0.95 + rnd() * 0.2, true);
+      if (Math.abs(zl - ctx.SIGN_POS.z) > 7 && !ctx.blocked(-8.8, zl)) {
+        tree(-8.8, zl, 0.95 + rnd() * 0.2, true);
+      }
+      const zr = z + 5 + rnd() * 2;
+      if (!ctx.blocked(8.8, zr)) tree(8.8, zr, 0.95 + rnd() * 0.2, true);
     }
     // And a forest beyond it.
     for (let i = 0; i < 360; i += 1) {
@@ -359,6 +376,20 @@ export const sprawl = {
   ground: '#71693F',
   groundAlt: '#5A5034',
   sun: { color: 0xffe6b0, intensity: 1.7, offset: [-60, 55, 30] },
+  // Lower, bigger and gone yellow, with a dirty halo. You can look at it now.
+  disc: {
+    size: 13, color: '#E8C878', opacity: 0.6, dir: [-150, 58, -230],
+    halo: '#C9B47A', haloOpacity: 0.2,
+  },
+  // Water in 2076: a quarter of a tank, a ration queue at the standpipe, one
+  // drop at a time, and the price sign has become a notice.
+  water: {
+    level: 0.24, mode: 'ration', cans: 7,
+    metal: '#8E9490', dark: '#30342F', water: '#6E9FB4', can: '#8A6A2E',
+    dust: '#BDB49A', person: '#4B4A42',
+    signBg: '#3A3D33', signInk: '#F0E6B8', signAlert: true,
+    notice: ['WATER RATION', '$14.60 / m³', '40 L PER RESIDENT PER DAY'],
+  },
   hemi: ['#C9BF98', '#4E4632', 0.85],
   ambient: ['#f2e6c8', 0.3],
   warp: { color: '#B5AC8A', streak: '240,232,200' },
@@ -378,9 +409,11 @@ export const sprawl = {
     signBg: '#3A3D33', signInk: '#F0E6B8', signLean: 0.03,
     lamp: 0xffe6b0, lampIntensity: 6,
     grime: 0.5, weather: true,
+    // A printed quarterly report pinned to the board. The corridor is dim
+    // and the old dark panel sank into it; paper is what reads at distance.
     colors: {
-      panel: '#23272B', ink: '#ECE7DA', dim: '#A4A69F', rule: '#4E555B',
-      accent: '#D9B44A', accentInk: '#1A1A16',
+      panel: '#DAD7CC', ink: '#22262A', dim: '#5B615F', rule: '#A8ACA3',
+      land: '#BFC3B8', accent: '#9A6B16', accentInk: '#FFFFFF',
     },
   },
 
@@ -523,6 +556,22 @@ export const wasteland = {
   ground: W.ground,
   groundAlt: '#7B5C3D',
   sun: { color: 0xffd9a0, intensity: 2.1, offset: [-46, 26, 34] },
+  // Not a sun any more. A dull red coin sitting on the horizon in the dust,
+  // the same size as the one in 2076 but with none of the light left in it.
+  disc: {
+    size: 17, color: '#A9472A', opacity: 0.5, dir: [-150, 16, -230],
+    halo: '#8A3C22', haloOpacity: 0.22,
+  },
+  // Water in 2126: the tower is off its legs, the cans are tipped over and
+  // half-buried, dust devils turn where the lawn was, and the sign has
+  // stopped quoting a price.
+  water: {
+    level: 0, towerFallen: true, mode: 'dry', cans: 6,
+    metal: '#7A6A58', dark: '#3A2D20', water: '#6E5A3E', can: '#7A4A2E',
+    dust: '#E0BE92', person: '#5A4430',
+    signBg: '#2B2118', signInk: W.ink, signAlert: false,
+    notice: ['MUNICIPAL WATER', 'NOT FOR SALE', 'SUPPLY ENDED 2104'],
+  },
   hemi: [W.sky, W.groundDark, 0.8],
   ambient: ['#ffe2bd', 0.3],
   warp: { color: W.sky, streak: '255,214,160' },

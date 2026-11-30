@@ -6,41 +6,57 @@
 <title>Data Center Town</title>
 <meta name="description" content="Where in the US are data centres being built fastest, and who ends up owning the place.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏜️</text></svg>">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=7">
 <script src="vendor/d3.v7.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
 </head>
 <body>
 
+<!-- =================== the time rail, on every screen ===================
+     The reader is walking through a hundred years. The one thing they should
+     never have to hunt for is which year they are standing in, so the rail is
+     fixed to the top of the viewport on both screens and never scrolls away. -->
+<nav id="timerail" class="timerail" aria-label="Timeline"></nav>
+<div id="erastrip" class="erastrip" hidden></div>
+
 <!-- ======================= SCREEN 1 · the briefing ======================= -->
 <section id="screen-present" class="screen is-active">
   <div class="wrap">
-    <p class="eyebrow">CSC316 · Data centres and the race for land and power</p>
 
-    <div class="hook">
-      <h1>Data Center Town</h1>
-      <p class="hook-q">Where in the US are data centres being built the fastest?</p>
+    <div class="hero">
+      <div class="hero-main">
+        <p class="eyebrow">CSC316 · Data centres and the race for land and power</p>
+        <h1>Data Center Town</h1>
+        <p class="hook-q">Where in the US are data centres being built the fastest?</p>
+      </div>
+
+      <aside class="hero-stat">
+        <p class="hero-stat-big">235,357<span>MW</span></p>
+        <p class="hero-stat-cap">
+          of data centre capacity already filed and planned in the US, against
+          <strong>16,364 MW</strong> running today. Not a forecast: sites with
+          names, owners and coordinates.
+        </p>
+      </aside>
     </div>
 
     <div id="map-root" class="viz-root"></div>
 
     <div class="story">
-      <p>
-        <strong>235,357 megawatts</strong> of planned capacity against
-        <strong>16,364</strong> operating today. Not a forecast: sites with names,
-        owners and coordinates, already filed.
-      </p>
       <p class="kicker">Somebody will own all of this. Somebody already does.</p>
     </div>
 
-    <div class="leap">
-      <button id="btn-leap" class="leap-btn">
-        <span class="leap-main">Let's go 25 years into the future</span>
-        <span class="leap-sub">and see how it turns out</span>
-      </button>
-    </div>
   </div>
 </section>
+
+<!-- Docked to the bottom of the viewport, outside the scrolling section, so
+     the way forward is on screen the moment the page loads. -->
+<div class="leap">
+  <button id="btn-leap" class="leap-btn">
+    <span class="leap-main">Let's go 25 years into the future</span>
+    <span class="leap-sub">and see how it turns out</span>
+  </button>
+</div>
 
 <!-- ======================= TRANSITION ======================= -->
 <div id="warp" class="warp" aria-hidden="true">
@@ -56,7 +72,6 @@
 
   <div class="hud">
     <div class="hud-left">
-      <span class="hud-year" id="hud-year">2051</span>
       <span class="hud-place" id="hud-place"></span>
     </div>
     <button id="btn-back" class="hud-back">&larr; Back to 2026</button>
@@ -101,6 +116,6 @@
   </p>
 </noscript>
 
-<script type="module" src="js/main.js?v=4"></script>
+<script type="module" src="js/main.js?v=7"></script>
 </body>
 </html>

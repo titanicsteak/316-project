@@ -1,0 +1,700 @@
+Environmental metrics data tables
+Greenhouse gas emissions
+
+
+  Greenhouse gas emissions inventory                                                 Unit         2019            2020             2021            2022             2023             2024
+
+  Scope 1                                                                           tCO2e       81,900           55,800          64,100           91,200           79,400           73,100
+
+  Scope 2
+
+  Scope 2 (location-based)                                                          tCO2e      5,116,900       5,865,100        6,576,200       8,045,400        9,252,900        11,283,200
+
+  Scope 2 (market-based)                                                            tCO2e      835,900          911,600         1,823,500       2,492,100        3,423,400        3,059,100
+
+  Total operational (scope 1 +
+                                                                                   tCO2e       917,800          967,400         1,887,600       2,583,300       3,502,800         3,132,200
+  market-based scope 2) emissions
+
+  Scope 3
+
+
+  Scope 3 (Category 1: Purchased goods and services)                                tCO2e     2,787,000        2,404,000        2,886,000       3,504,000        3,951,000        3,601,000
+
+
+  Scope 3 (Category 2: Capital goods) and
+                                                                                    tCO2e     4,584,000        4,176,000       4,462,000        3,886,000        4,583,000        6,337,000
+  (Category 11: Use of sold products) 148
+
+  Scope 3 (Category 3: Fuel- and energy-related activities
+                                                                                    tCO2e      425,000          512,000          753,000        1,004,000        1,295,000         714,000
+  [not included in scope 1 or scope 2])
+
+
+  Scope 3 (Category 4: Upstream transportation and distribution) tCO2e                         476,000          440,000         460,000          533,000          570,000          853,000
+
+
+  Scope 3 (Category 5: Waste generated in operations)                               tCO2e       14,000            7,000           7,000            7,000           8,000            12,000
+
+  Scope 3 (Category 6: Business travel)                                             tCO2e       461,000         179,000          36,000          268,000          291,000          399,000
+
+  Scope 3 (Category 7: Employee commuting)                                          tCO2e      203,000           52,000          29,000           115,000          96,000           137,000
+
+  Scope 3 (total)                                                                   tCO2e 8,950,000            7,770,000       8,633,000        9,317,000       10,794,000 12,053,000
+
+  Total emissions: Scope 1, 2 (market-based), and 3 (total)                        tCO2e      9,867,800        8,737,400 10,520,600 11,900,300 14,296,800                        15,185,200
+
+
+  Biogenic emissions                                                                tCO2e        21,900           5,400           3,800           17,900           18,700           17,200
+
+
+Note: In 2024, we recalculated certain previously reported GHG emissions metrics in accordance with our internal recalculation policy for improved accuracy. For more details, refer to the
+Recalculation of previous environmental metrics section.
+
+
+
+
+  Ambition-based emissions reconciliation                                            Unit         2019            2020             2021            2022             2023             2024
+
+
+  Total emissions: Scope 1, 2 (market-based), and 3 (total)                        tCO2e      9,867,800        8,737,400       10,520,600 11,900,300 14,296,800                  15,185,200
+
+  Scope 3 exclusions, per SBTi ambition 149
+
+      Category 1: Purchased goods and services exclusions                           tCO2e      1,914,000       1,722,000       2,036,000        2,388,000        3,171,000        2,862,000
+
+      Category 2: Capital goods exclusions                                          tCO2e      292,000          333,000          418,000         518,000          750,000          776,000
+
+  Total excluded scope 3 emissions                                                  tCO2e     2,206,000        2,055,000       2,454,000        2,906,000        3,921,000       3,638,000
+
+  Total ambition-based emissions                                                   tCO2e      7,661,800       6,682,400        8,066,600        8,994,300 10,375,800             11,547,200
+
+
+
+Legend                Subject to third-party limited assurance procedures. For more details, refer to our 2025 (FY2024) Independent Accountants’ Review Report.
+
+
+
+
+       Introduction      Age of AI     Data center energy        Supply chain energy        Resource efficiency      Research       Disaster response       Protecting the planet       Appendix   105
+ Carbon intensity                                                                          Unit                   2020          2021          2022               2023            2024
+
+ Carbon intensity per unit of revenue                                             tCO2e/million USD ($)            5.30         7.33             9.13            11.40            8.95
+
+ Carbon intensity per full-time employee (FTE) equivalent                               tCO2e/FTE                  7.62         13.00         14.76              19.02            17.33
+
+ Carbon intensity per megawatt-hour of energy consumed                                 tCO2e/MWh                  0.0624       0.1012         0.1155            0.1352          0.0957
+
+
+
+                                                          2024                                                                                                2024
+
+ GHG                                              Scope 2                Scope 2                   GHG                                               Scope 2                     Scope 2
+ emissions          Unit    Scope 1              (market-               (location-                 emissions         Unit      Scope 1              (market-                    (location-
+ by type                                          based)                  based)                   by region                                         based)                       based)
+
+ CO2            tCO2e        50,700              3,027,400              11,207,600                 North
+                                                                                                                     tCO2e      53,600              1,161,200                   8,293,200
+                                                                                                   America
+ CH4            tCO2e          100                 4,200                 22,300
+                                                                                                   Europe,
+ N 2O           tCO2e         200                  8,500                 34,300
+                                                                                                   Middle
+                                                                                                                     tCO2e      8,800                   82,700                  1,033,800
+ HFCs           tCO2e        22,100                19,000                 19,000                   East, &
+                                                                                                   Africa
+ Total          tCO2e        73,100              3,059,100             11,283,200
+                                                                                                   Latin
+                                                                                                                     tCO2e      1,900                   13,900                   147,100
+ CO2            tCO2         50,700              3,027,400              11,207,600                 America
+
+ CH4            tCH4               5                100                    800                     Asia Pacific      tCO2e      8,800               1,801,300                   1,809,100
+
+ N 2O           tN2O               1                 32                    100                     Global
+                                                                                                                    tCO2e       73,100              3,059,100               11,283,200
+ HFCs           tHFCs          14                    13                     13                     total
+
+
+Carbon removal credits 150
+
+                                                                           Estimated                                                     Expected
+                                                                                                 Project            Year deal                                                      Market
+ Project type                                       Company                contracted                                                   timeframe            Credit type
+                                                                                                location           was signed                                                    commitment
+                                                                         credits (tCO2e)                                               for delivery
+
+                                                     Varaha                  100,000               India              2024             2026–2030              Removal               Bilateral
+
+                                                Charm Industrial            100,000          United States            2024             2026–2030              Removal               Bilateral
+
+                                                     CO280                    61,226         United States            2024             2028–2030              Removal               Frontier
+ Biomass carbon removal
+                                                Stockholm Exergi              41,636              Sweden              2024             2028–2030              Removal               Frontier
+ and storage (BiCRS)
+                                                Charm Industrial              22,635         United States            2023             2025–2030              Removal               Frontier
+
+                                                  Vaulted Deep                18,786         United States            2024             2024–2027              Removal               Frontier
+
+                                                     NULIFE                      78               Canada              2024                2025                Removal               Frontier
+
+                                                    Holocene                100,000          United States            2024             Early 2030’s           Removal               Bilateral
+ Direct air capture (DAC)
+                                                    280 Earth                 13,301         United States            2024             2026–2030              Removal               Frontier
+
+                                                    Terradot                200,000               Brazil              2024             2029–2030              Removal               Bilateral
+
+                                                 Lithos Carbon                31,514         United States            2023             2025–2029              Removal               Frontier
+
+                                                    Terradot                  17,324              Brazil              2024             2025–2029              Removal               Frontier
+
+ Enhanced rock weathering (ERW)                       CREW                    12,851         United States            2024             2025–2030              Removal                Frontier
+
+                                                   Alt Carbon                    185               India              2024                2028                Removal               Frontier
+
+                                                       Flux                      114              Kenya               2024                2026                Removal               Frontier
+
+                                                      Silica                     127              Mexico              2024                2030                Removal               Frontier
+
+                                                    Mombak                   50,000               Brazil              2024             2029–2030              Removal               Bilateral
+ Restoring natural carbon sinks
+                                                   CarbonRun                  12,695              Canada              2024             2025–2029              Removal               Frontier
+
+ Total                                                                       782,472
+
+
+
+Legend              Subject to third-party limited assurance procedures. For more details, refer to our 2025 (FY2024) Independent Accountants’ Review Report.
+
+
+
+
+     Introduction      Age of AI       Data center energy      Supply chain energy     Resource efficiency     Research      Disaster response          Protecting the planet      Appendix     106
+Energy
+
+  Energy consumption by source type                       Unit                2020                    2021                    2022                   2023                     2024
+
+  Fuel                                                   MWh               181,800                   205,200                374,800                 301,200                 289,700
+
+  Purchased electricity         151
+                                                         MWh              15,125,700                18,238,400             21,685,300             25,252,600             32,106,200
+
+  Purchased heat       152
+                                                         MWh               124,900                   119,300                 219,100                278,500                 237,500
+
+  Purchased steam                                        MWh                  22,100                 22,600                  23,500                 14,500                    17,100
+
+  Purchased cooling                                      MWh                38,400                   45,600                  54,800                 53,000                  56,800
+
+  On-site renewable electricity                          MWh                  7,200                   8,800                  9,600                  10,700                  20,500
+
+  Total energy consumption                               MWh             15,500,100                 18,639,900             22,367,100            25,910,500              32,727,800
+
+
+                                                                                                                                    2024
+
+  Energy consumption by source type                           Unit                Renewable sources                     Non-renewable sources                         Total
+
+  Fuel                                                        MWh                           63,200                                 226,500                          289,700
+
+  Purchased electricity         153
+                                                              MWh                       23,995,800                             8,110,400                           32,106,200
+
+  Purchased heat       154
+                                                              MWh                              0                                   237,500                          237,500
+
+  Purchased steam                                             MWh                              0                                   17,100                             17,100
+
+  Purchased cooling                                           MWh                              0                                   56,800                            56,800
+
+  On-site renewable electricity                               MWh                           20,500                                   0                               20,500
+
+  Total energy consumption                                    MWh                      24,079,500                              8,648,300                           32,727,800
+
+  Electricity consumption                                              Unit                 2020                 2021                2022                2023                  2024
+
+  Data centers                                                         MWh             14,426,600            17,659,000            20,806,200       24,294,900           30,825,600
+
+  Office and other facilities                                          MWh                 740,200             628,100              970,000          1,012,100            1,354,300
+
+  Total electricity consumption 155                                    MWh             15,166,800          18,287,100              21,776,200       25,307,000           32,179,900
+
+
+  Renewable energy consumption                                         Unit                 2020                 2021               2022               2023                    2024
+
+  Renewable electricity procured
+                                                                       MWh             12,069,200          14,109,400          16,693,600           19,089,200           24,504,500
+  (PPAs and other renewable energy agreements)
+
+  Renewable electricity procured (on-site)                             MWh                 7,200               8,800                9,600             10,700                20,500
+
+  Renewable electricity (grid)                                         MWh             3,062,100           4,168,900           5,073,000            6,207,100             7,654,900
+
+  Total electricity procured from renewable
+                                                                       MWh             15,138,500         18,287,100           21,776,200          25,307,000            32,179,900
+  sources
+
+  Global renewable energy
+                                         Unit 2020 2021 2022 2023 2024                                                                                               2024
+  match
+
+  Electricity procured from                                                                           Electricity and
+                                         %     100     100       100    100      100                                                                                     Total renewable
+  renewable sources                                                                                   renewable                                     Total
+                                                                                                                                     Unit                                  electricity
+                                                                                                      electricity allocated                     electricity 156
+                                                                                                                                                                           allocated 157
+                                                                                                      by region
+  Global average carbon-
+                                         Unit 2020 2021 2022 2023                 2024
+  free energy (CFE)                                                                                   North America                  MWh        23,233,300                     18,747,600
+
+  CFE across Google data                                                                              Europe, Middle East,
+                                         %      67      65       64      64           66                                             MWh         4,951,900                     4,822,000
+  centers (hourly)                                                                                    & Africa
+
+  CFE across Google                                                                                   Latin America                  MWh          500,400                       411,900
+                                         %       -       -       54      56           60
+  offices (hourly)
+                                                                                                      Asia Pacific                   MWh         3,494,300                      14,300
+  CFE across Google data
+                                                                                                      Global total                  MWh          32,179,900                   23,995,800
+  centers and offices                    %       -       -       64      64           66
+  (hourly)
+
+Note: In 2024, we recalculated certain previously reported energy consumption and global average carbon-free energy metrics in accordance with our internal recalculation policy for improved
+accuracy. For more details, refer to the Recalculation of previous environmental metrics section.
+
+
+Legend                Subject to third-party limited assurance procedures. For more details, refer to our 2025 (FY2024) Independent Accountants’ Review Report.
+
+
+
+       Introduction          Age of AI   Data center energy      Supply chain energy         Resource efficiency        Research     Disaster response      Protecting the planet      Appendix   107
+Regional average Google CFE across Google data center grid regions                                Unit             2022                2023               2024
+
+North America                                                                                      %                 69                 68                 70
+
+    United States                                                                                  %                 69                 68                 70
+
+    Canada & Mexico 158                                                                            %                 96                 96                 88
+
+Europe, Middle East, & Africa                                                                      %                 76                 83                 83
+
+    Europe                                                                                         %                 76                 84                 84
+
+    Middle East & Africa                                                                           %                  3                  4                  5
+
+Latin America                                                                                      %                 90                 91                 92
+
+Asia Pacific                                                                                       %                 11                 12                 12
+
+Global CFE across Google data centers                                                              %                 64                 64                 66
+
+
+
+Data center grid region CFE 159                                                                                              2024
+
+                                                                                                                                    Consumed
+Country                Regional grid                                              Unit        Google CFE     Contracted CFE                              Grid CFE
+                                                                                                                                     Grid CFE
+
+Europe, Middle East, & Africa
+
+Belgium                Elia                                                         %              84                32                 52                 78
+
+Denmark                Energinet                                                    %              91                35                 56                 88
+
+Finland                Fingrid                                                      %              98                73                 25                 94
+
+Germany                Germany                                                      %              68                 8                 60                 66
+
+Ireland                EirGrid                                                      %              47                 5                 42                 44
+
+Netherlands            Tennet                                                       %              83                70                 13                 56
+
+Asia Pacific
+
+Japan                  TEPCO Power Grid (TEPCO)                                     %              17                0                  17                  17
+
+Singapore              Energy Market Authority of Singapore                         %              4                 0                   4                  4
+
+Taiwan                 Taiwan Power Company                                         %              17                 1                 16                  16
+
+Latin America
+
+Chile                  Sistema Interconectado Central                               %              92                79                 13                  67
+
+North America
+
+United States          Bonneville Power Administration (BPA)                        %              87                0                  87                 87
+
+United States          Duke Energy Carolinas (DUKE)                                 %              65                18                 47                 58
+
+United States          Electric Reliability Council of Texas (ERCOT)                %              94                91                  3                 44
+
+United States          Midcontinent Independent System Operator (MISO)              %              87                82                  5                 36
+
+United States          NV Energy (NVE)                                              %              64                55                  9                 30
+                       Pennsylvania-New Jersey-Maryland
+United States                                                                       %              62                36                 26                  41
+                       Interconnection (PJM)
+United States          South Carolina Regional Grid (SC)                            %              31                 9                 22                 25
+
+United States          Southern Company (SOCO)                                      %              42                13                 29                 34
+
+United States          Southwest Power Pool (SPP)                                   %              88                83                  5                 48
+
+United States          Tennessee Valley Authority (TVA)                             %              63                26                 37                 50
+
+
+
+
+    Introduction    Age of AI    Data center energy   Supply chain energy   Resource efficiency   Research   Disaster response   Protecting the planet   Appendix   108
+ Data center energy efficiency (PUE) 160
+
+  Country                        Location                                                   Unit              2020                  2021               2022             2023                   2024
+  Belgium                        St. Ghislain                                               PUE                1.08                   1.08             1.09              1.09                  1.08
+  Chile                          Quilicura                                                  PUE                1.08                   1.09             1.09              1.09                  1.09
+  Denmark                        Fredericia                                                 PUE                  -                     -               1.12              1.10                  1.07
+  Finland                        Hamina                                                     PUE                1.09                   1.09             1.09              1.09                  1.10
+  Ireland                        Dublin                                                     PUE                1.09                   1.09             1.09              1.08                  1.08
+  Netherlands                    Eemshaven                                                  PUE                1.09                   1.08             1.07              1.08                  1.08
+  Singapore                      1st facility                                               PUE                 1.14                  1.13             1.13              1.13                   1.13
+  Singapore                      2nd facility                                               PUE                  -                     -               1.21              1.19                   1.15
+  Taiwan                         Changhua County                                            PUE                 1.13                  1.12             1.12              1.12                   1.13
+  United States                  Berkeley County, South Carolina                            PUE                 1.11                  1.10             1.10              1.10                  1.10
+  United States                  Columbus, Ohio                                             PUE                  -                     -                -                    -                 1.06
+  United States                  Council Bluffs, Iowa (1st facility)                        PUE                 1.11                  1.12             1.12               1.11                  1.11
+  United States                  Council Bluffs, Iowa (2nd facility)                        PUE                1.09                   1.09             1.08              1.08                  1.07
+  United States                  The Dalles, Oregon (1st facility)                          PUE                1.10                   1.11             1.10              1.10                  1.10
+  United States                  The Dalles, Oregon (2nd facility)                          PUE                1.07                   1.06             1.07              1.07                  1.06
+  United States                  Douglas County, Georgia                                    PUE                1.10                   1.09             1.09              1.09                  1.09
+  United States                  Henderson, Nevada                                          PUE                  -                     -               1.11              1.08                  1.09
+  United States                  Jackson County, Alabama                                    PUE                  -                    1.13             1.12              1.10                  1.10
+  United States                  Lenoir, North Carolina                                     PUE                1.09                   1.09             1.09              1.09                   1.13
+  United States                  Loudoun County, Virginia (1st facility)                    PUE                  -                    1.10             1.09              1.08                  1.09
+  United States                  Loudoun County, Virginia (2nd facility)                    PUE                  -                    1.13             1.09              1.08                  1.08
+  United States                  Mayes County, Oklahoma                                     PUE                 1.12                  1.10             1.10              1.10                   1.11
+  United States                  Midlothian, Texas                                          PUE                  -                     -               1.16              1.13                  1.10
+  United States                  Montgomery County, Tennessee                               PUE                  -                    1.10             1.11              1.10                  1.10
+  United States                  New Albany, Ohio                                           PUE                  -                     -               1.14              1.10                  1.07
+  United States                  Papillion, Nebraska                                        PUE                  -                     -               1.13              1.09                  1.09
+  United States                  Storey County, Nevada                                      PUE                  -                     -                -                1.19                   1.16
+  Average annual fleet-wide PUE across
+                                                                                            PUE                1.10                   1.10             1.10              1.10                  1.09
+  Google-owned and -operated data center campuses
+
+Waste
+
+  Waste generation                                                      Unit                  2020                      2021                   2022                   2023                     2024
+
+                        Waste diverted                             Metric tons               18,000                    34,500                 27,800                 35,100                   39,100
+                        Waste disposed                             Metric tons               3,700                     6,800                   6,000                  5,900                   7,400
+  Data centers
+                        Subtotal waste generated                   Metric tons               21,700                    41,300                 33,800                 41,000                   46,500
+                        Waste diversion rate                             %                     83                        83                      82                     85                      84
+                        Waste diverted                             Metric tons               6,900                     1,200                   4,900                  8,600                   10,100
+                        Waste disposed                             Metric tons               2,900                      700                    1,600                  2,600                    1,900
+  Offices 161
+                        Subtotal waste generated                   Metric tons               9,800                     1,900                   6,500                 11,200                   12,000
+                        Waste diversion rate                             %                      71                       64                      75                     77                      84
+                        Waste diverted                             Metric tons               24,900                    35,700                 32,700                 43,700                   49,200
+                        Waste disposed                             Metric tons               6,600                     7,500                   7,600                  8,500                   9,300
+  Total
+                        Total waste generated                      Metric tons               31,500                    43,200                 40,300                 52,200                   58,500
+                        Total waste diversion rate                       %                     79                        83                      81                     84                      84
+
+Note: In 2024, we recalculated certain previously reported waste metrics in accordance with our internal recalculation policy for improved accuracy. For more details, refer to the Recalculation of
+previous environmental metrics section.
+
+
+  Data center hardware circularity                                                                                             Unit             2020          2021      2022        2023           2024
+
+  Reused inventory used for Google-managed server builds, maintenance, and upgrades                             162
+                                                                                                                                %                 10           13         21           29              44
+
+  Components resold into the secondary market                                                                         Million components         8.2          4.9        5.0           7.0             6.7
+
+
+
+
+       Introduction      Age of AI     Data center energy        Supply chain energy        Resource efficiency         Research        Disaster response      Protecting the planet         Appendix        109
+Water
+
+ Global                                                                                                                                                       2024
+ operational              Unit     2020    2021    2022       2023    2024
+ water use                                                                                    Water use by
+                                                                                                                                    Water                   Water                  Water
+                                                                                              data centers              Unit
+                                                                                                                                  withdrawal              discharge             consumption
+                         Million                                                              and offices
+ Water withdrawal                  5,689   6,297   7,600      8,653   11,011
+                         gallons                                                                                   Million
+                                                                                              Data centers                        9,866                   2,079                  7,787
+                                                                                                                   gallons
+                         Million
+ Water discharge                   1,940   1,735   2,035      2,301   2,876                   Offices and          Million
+                         gallons                                                                                                   1,145                   797                   348
+                                                                                              other facilities     gallons
+ Water                   Million                                                                                   Million
+                                   3,749   4,562   5,565      6,352   8,135                   Total                               11,011                  2,876                  8,135
+ consumption             gallons                                                                                   gallons
+
+
+
+ Freshwater withdrawal from sources                                                           Freshwater replenishment                     Unit              2022         2023           2024
+                                                             Unit        2024
+ at risk of water depletion or scarcity 163
+                                                                                              Freshwater consumption                Million gallons          4,770        5,601          7,210
+ Low risk of water depletion or scarcity                       %           72
+                                                                                              Water replenished                     Million gallons            271        1,036          4,590
+ Medium risk of water depletion or scarcity                    %           14
+                                                                                              Water replenished                             %                    6          18            64
+ High risk of water depletion or scarcity                      %           14
+                                                                                              Contracted water
+                                                                                                                                    Million gallons           1,317       2,815          8,268
+                                                                                              replenishment capacity
+
+
+
+Water use by data center location                                                                                 2024                                                      Golf course
+                                                                                                                                                                            equivalents
+ Location                                           Unit                Withdrawal 164                       Discharge                     Consumption                     (estimated) 165
+
+ Ashburn, VA                                   Million gallons                   59.5                             3.5                           56.0                               <1
+ Berkeley County, SC                           Million gallons                 853.8                             77.3                           776.5                             5.2
+ Bristow, VA                                   Million gallons                 105.7                             21.3                           84.4                               <1
+ Council Bluffs, IA                            Million gallons                 1,410.3                           400.1                       1,010.2                              6.7
+ The Dalles, OR                                Million gallons                  461.1                            99.7                           361.4                             2.4
+ Douglas County, GA                            Million gallons                 444.1                             77.2                           366.9                             2.4
+   Potable water                                                                 7.4
+   Reclaimed wastewater                                                        436.7
+ Dublin, Ireland 166                           Million gallons                   0.9                              0.8                             0.1                              <1
+ Eemshaven, Netherlands                        Million gallons                  416.9                            86.9                           330.0                             2.2
+   Potable water                                                                 2.9
+   Non-potable water 167                                                       414.0
+ Frankfurt, Germany                            Million gallons                   2.3                              1.8                             0.5                              <1
+ Fredericia, Denmark                           Million gallons                  48.4                             10.6                           37.8                               <1
+ Hamina, Finland                               Million gallons                   3.0                              2.7                             0.3                              <1
+ Hanau, Germany                                Million gallons                   1.2                              0.6                             0.6                              <1
+ Henderson, NV                                 Million gallons                 359.9                             152.5                          207.4                             1.4
+ Inzai, Japan                                  Million gallons                   26.0                             7.8                           18.2                               <1
+ Jackson County, AL                            Million gallons                 201.6                             18.8                           182.8                              1.2
+ Lancaster, OH                                 Million gallons                 207.4                             106.3                          101.1                              <1
+ Leesburg, VA                                  Million gallons                 246.7                             55.1                           191.6                              1.3
+ Lenoir, NC                                    Million gallons                  351.7                            23.9                           327.8                             2.2
+ Lockbourne, OH                                Million gallons                  177.3                            34.0                           143.3                              <1
+ Mayes County, OK                              Million gallons                 1,108.3                           275.1                          833.2                             5.6
+ Middenmeer, Netherlands                       Million gallons                   9.3                              2.8                             6.5                              <1
+ Midlothian, TX                                Million gallons                 221.0                             38.7                           182.3                              1.2
+ Montgomery County, TN                         Million gallons                  387.9                            66.1                           321.8                              2.1
+ Montreal, Canada 168                          Million gallons                   0.6                              0.5                             0.1                              <1
+ New Albany, OH                                Million gallons                 405.3                             52.6                           352.7                             2.4
+
+
+Legend              Subject to third-party limited assurance procedures. For more details, refer to our 2025 (FY2024) Independent Accountants’ Review Report.
+
+
+
+     Introduction      Age of AI   Data center energy      Supply chain energy         Resource efficiency    Research         Disaster response        Protecting the planet     Appendix       110
+Water use by data center location                                                                                 2024                                                Golf course
+                                                                                                                                                                      equivalents
+ Location                                             Unit                Withdrawal 169                       Discharge             Consumption                     (estimated) 170
+
+ Omaha, NE                                       Million gallons                   44.3                          12.2                     32.1                             <1
+ Papillion, NE                                   Million gallons               532.3                             115.4                    416.9                           2.8
+ Pflugerville, TX 171                            Million gallons                   0.1                            0.1                     0.01                             <1
+ Phoenix, AZ    172
+                                                 Million gallons                   0.2                            0.2                     0.03                             <1
+ Quilicura, Chile                                Million gallons               219.0                             97.2                     121.8                            <1
+ San Bernardo, Chile 173                         Million gallons                   0.3                            0.3                     0.03                             <1
+ St. Ghislain, Belgium                           Million gallons               511.7                             118.4                   393.3                            2.6
+   Potable water                                                                   13.7
+   Non-potable water 174                                                       498.0
+ Sterling, VA                                    Million gallons               201.2                             43.0                     158.2                            1.1
+ Storey County, NV 175                           Million gallons                   14.9                          13.4                      1.5                             <1
+ Sydney, Australia 176                           Million gallons                   1.0                            0.9                      0.1                             <1
+ Wilmer, TX   177
+                                                 Million gallons                   1.9                            1.7                      0.2                             <1
+ Other data center locations                     Million gallons               828.9                             60.0                    768.9                             5.1
+   Potable water                                                                   10.7
+   Non-potable water                                                           377.9
+   Reclaimed wastewater                                                        440.3
+ Data centers total                             Million gallons                9,866                             2,079                   7,787                             51
+   Potable water                                                               7,699
+   Non-potable water                                                           1,289
+   Reclaimed wastewater                                                            877
+
+
+Legend                Subject to third-party limited assurance procedures. For more details, refer to our 2025 (FY2024) Independent Accountants’ Review Report.
+
+
+
+
+     Introduction        Age of AI   Data center energy      Supply chain energy         Resource efficiency    Research   Disaster response      Protecting the planet   Appendix     111
+  Assurance
+  We obtain limited third-party assurance from an independent auditor for certain environmental metrics, including select GHG emissions,
+  energy, and water metrics as indicated in our Environmental metrics data tables. Ernst & Young LLP reviewed these metrics within the
+  Schedules of Select Environmental Metrics for the fiscal year ended December 31, 2024. For more details, refer to our 2025 (FY2024)
+  Independent Accountants’ Review Report below.
+
+  Due to rounding, recalculation, and footing, some of the reported values in our Environmental metrics data tables for prior years no longer
+  directly match the associated Independent Accountants’ Review Reports or data tables from those years.
+
+
+
+
+                                                      Independent Accountants’ Review Report                                                                                     Furthermore, Scope 3 emissions are calculated based on a significant number of estimations and
+                                                                                                                                                                                 management assumptions due to the inherent nature of the Greenhouse Gas Protocol Corporate
+                                                                                                                                                                                 Value Chain (Scope 3) Accounting and Reporting Standard as well as the Technical Guidance
+          To the Board of Directors and Management of Alphabet Inc.                                                                                                              for Calculating Scope 3 Emissions criteria.
+
+                                                                                                                                                                                 The information included in the Company’s annual Environmental Report and submission to the
+          We have reviewed Alphabet Inc.’s Schedules of Select Environmental Metrics for the year                                                                                CDP, formerly known as the Carbon Disclosure Project, other than the Subject Matter, has not
+          ended December 31, 2024 (the “Subject Matter”) included in Appendix A in accordance with the                                                                           been subjected to the procedures applied in our review and, accordingly, we express no
+          criteria also set forth in Appendix A (the “Criteria”). Alphabet Inc.’s management is responsible                                                                      conclusion on it.
+          for the Subject Matter in accordance with the Criteria. Our responsibility is to express a
+          conclusion on the Subject Matter based on our review.                                                                                                                  Based on our review, we are not aware of any material modifications that should be made to the
+                                                                                                                                                                                 accompanying Schedules of Select Environmental Metrics for the year ended December 31,
+          Our review was conducted in accordance with attestation standards established by the                                                                                   2024 included within Appendix A in order for them to be in accordance with the Criteria.
+          American Institute of Certified Public Accountants (AICPA) AT-C section 105, Concepts
+          Common to All Attestation Engagements, and AT-C section 210, Review Engagements. Those
+          standards require that we plan and perform our review to obtain limited assurance about
+          whether any material modifications should be made to the Subject Matter in order for it to be in
+          accordance with the Criteria. The procedures performed in a review vary in nature and timing
+          from and are substantially less in extent than, an examination, the objective of which is to obtain                                                                    San Jose, California
+          reasonable assurance about whether the Subject Matter is in accordance with the Criteria, in all                                                                       June 16, 2025
+          material respects, in order to express an opinion. Accordingly, we do not express such an
+          opinion. Because of the limited nature of the engagement, the level of assurance obtained in a
+          review is substantially lower than the assurance that would have been obtained had an
+          examination been performed. As such, a review does not provide assurance that we became
+          aware of all significant matters that would be disclosed in an examination. We believe that the
+          review evidence obtained is sufficient and appropriate to provide a reasonable basis for our
+          conclusion.
+
+          We are required to be independent of Alphabet Inc. and to meet our other ethical
+          responsibilities, in accordance with the relevant ethical requirements related to our review
+          engagement. Additionally, we have complied with the other ethical requirements set forth in the
+          Code of Professional Conduct and applied the Statements on Quality Control Standards
+          established by the AICPA.
+
+          The procedures we performed were based on our professional judgment. Our review consisted
+          principally of applying analytical procedures, making inquiries of persons responsible for the
+          subject matter, obtaining an understanding of the data management systems and processes
+          used to generate, aggregate and report the Subject Matter and performing such other
+          procedures as we considered necessary in the circumstances.
+
+          As described in Appendix A, the Subject Matter is subject to measurement uncertainties
+          resulting from limitations inherent in the nature and the methods used for determining such data.
+          The selection of different but acceptable measurement techniques can result in materially
+          different measurements. The precision of different measurement techniques may also vary.
+
+
+
+
+          Appendix A: Schedules of Select Environmental Metrics
+                                                                                                                                                                                                                                 Alphabet Inc.1 Schedule of Select Environmental Metrics
+                                                                                                                                                                                                                                        For the Year Ended December 31, 20242
+                                                     Alphabet Inc.1 Schedule of Select Environmental Metrics
+                                                            For the Year Ended December 31, 20242                                                                                                                              Reported
+                                                                                                                                                                                Metric 3, 4                                                     Unit                    Criteria
+                                                                                                                                                                                                                               Value 5
+                                                   Reported                                                                                                                       ENERGY
+         Metric 3, 4                                                Unit                   Criteria
+                                                   Value 5                                                                                                                        Energy Consumption
+              GREENHOUSE GAS (GHG) EMISSIONS
+
+              Emissions Inventory
+                                                                   Metric tons of carbon
+           Scope 1                                   73,100         dioxide equivalent                                                                                                                                                                                    As defined by GRI Disclosure 302-1: Energy consumption within the
+                                                                                                                                                                                  Total energy consumption10                     32,727,800              MWh11
+                                                                          (tCO2e)                                                                                                                                                                                         organization a, b, c, e, f, g12, 13
+                                                                   Metric tons of carbon
+           Biogenic emissions                        17,200
+                                                                      dioxide (tCO2)
+
+           Scope 2 location-based                    11,283,200
+
+           Scope 2 market-based                      3,059,100                                                                                                                                                                                                            Alphabet calculates electricity procured from renewable sources (%)
+                                                                                                                                                                                                                                                                          on an annual basis by dividing the MWhs of electricity procured
+           Total operational (scope 1 +                                                                                                                                           Electricity procured from                                                               from renewable sources (i.e., through contractual instruments, on-
+                                                     3,132,200                                                                                                                                                                   100                     %
+           market-based scope 2) emissions                                                                                                                                        renewable sources                                                                       site renewable electricity generation, and renewable electricity in
+                                                                                                                                                                                                                                                                          the electric grids where facilities are located) by the total MWhs of
+           Scope 3 (Category 1: Purchased                                                    World Resources Institute (WRI)/World Business Council for
+                                                     3,601,000                                                                                                                                                                                                            electricity consumption of Alphabet’s global operations.
+           goods and services) 6                                                             Sustainable Development’s (WBCSD):
+
+           Scope 3 (Category 2: Capital                                                         1.    The GHG Protocol: A Corporate Accounting and Reporting
+                                                                                                                                                                                  WATER
+           goods) and (Category 11: Use of           6,337,000                                        Standard as amended by the GHG Protocol Scope 2
+           sold products) 6                                                                           Guidance (Corporate Standard)                                               Global Operational Water Use
+           Scope 3 (Category 3: Fuel- and                                                       2.    Corporate Value Chain (Scope 3) Accounting and Reporting
+                                                                                                                                                                                                                                                                          Total water withdrawal, excluding seawater, for any use by
+           energy-related activities [not            714,000                                          Standard (Scope 3 Standard)                                                 Water withdrawal                               11,011
+                                                                           tCO2e                                                                                                                                                                                          Alphabet.12
+           included in scope 1 or scope 2]) 6                                                   3.    Technical Guidance for Calculating Scope 3 Emissions
+                                                                                                      (Scope 3 Technical Guidance)                                                                                                                                        Total water discharge, excluding seawater, for which Alphabet has
+           Scope 3 (Category 4: Upstream                                                                                                                                          Water discharge                                2,876
+                                                     853,000                                                                                                                                                                                       Million gallons        no further use.12
+           transportation and distribution) 6                                                   Collectively, these are referred to as the GHG Protocol.
+                                                                                                                                                                                                                                                                          Total water consumption, excluding seawater, that has been
+           Scope 3 (Category 5: Waste                                                                                                                                                                                                                                     withdrawn and incorporated into Alphabet’s operations, including
+                                                     12,000                                                                                                                       Water consumption                              8,135
+           generated in operations) 6                                                                                                                                                                                                                                     through evaporation, and is therefore not released back to surface
+                                                                                                                                                                                                                                                                          water, groundwater, or a third party.12
+           Scope 3 (Category 6: Business
+                                                     399,000
+           travel) 6
+                                                                                                                                                                                 Boundaries and general methodology
+           Scope 3 (Category 7: Employee
+           commuting) 6
+                                                     137,000                                                                                                                     The metrics in the following schedules are reported in alignment with the criteria outlined in the Schedule of Select Environmental Metrics
+                                                                                                                                                                                 above. The reporting boundary for the GHG emissions, energy, and water metrics included in the Schedule of Select Environmental
+                                                                                                                                                                                 Metrics is Alphabet, globally. Alphabet utilizes the operational control approach, as defined by the GHG Protocol, to establish the relevant
+           Scope 3 (total)                           12,053,000                                                                                                                  operations for the emissions, energy, and water metrics at Alphabet’s owned and leased data centers, offices, and other assets (Global
+                                                                                                                                                                                 Facilities). Where possible, based on Alphabet’s reporting timeline and requirements, Alphabet uses the most up-to-date emission factors
+           Carbon Intensity                                                                                                                                                      available at the time of their emissions inventory calculation and calculates emissions by multiplying relevant activity data by the applicable
+           Carbon intensity per unit of                             tCO2e / million USD                                                                                          emission factors, and global warming potentials (GWPs) (if applicable). Many of the emission factor sources provide emission factors in
+                                                     8.95
+           revenue 7                                                        ($)              GRI Disclosure 305-4: GHG emissions intensity                                       CO2e and therefore GWPs are not required. In cases where Alphabet calculates CO2e from emission factors for individual GHGs, the
+           Carbon intensity per full-time                                                                                                                                        GWPs for each GHG are sourced from the Intergovernmental Panel on Climate Change (IPCC) Fourth Assessment Report (AR4), IPCC
+                                                     17.33              tCO2e / FTE          These metrics are calculated using Scope 1 and Scope 2 market-                      Fifth Assessment Report (AR5), and IPCC Sixth Assessment Report (AR6).
+           equivalent employee (FTE) 7, 8
+                                                                                             based GHG emissions. The GHGs included in these metrics are
+           Carbon intensity per MWh of                                                       CO2, CH4, N2O, and HFCs.
+           energy consumed 9
+                                                     0.0957            tCO2e / MWh                                                                                               Scope 1
+                                                                                                                                                                                 “Scope 1” represents direct emissions from natural gas, back-up generator fuel use, and fugitive emissions of hydrofluorocarbons (HFCs)
+                                                                                                                                                                                 from refrigerant leaks at owned Global Facilities, fuel consumption from Alphabet's operated vehicles and aircraft, and methane (CH4)
+                                                                                                                                                                                 and nitrous oxide (N2O) from biogenic sources. Where actual data isn’t available, for example from a utility bill, Alphabet estimates natural
+              1
+                References to Alphabet Inc. includes its subsidiaries (collectively, Alphabet).                                                                                  gas consumption using square footage of the data centers, offices, and other assets and internally developed natural gas intensity factors
+              2
+                All metrics are reported for the period January 1, 2024 through December 31, 2024.                                                                               by office type, based on data from the reporting period. Where actual refrigerant leakage data isn’t available, Alphabet estimates
+              3
+                The ambitions and progress against related ambitions are not included in this presentation of the Subject Matter.                                                refrigerant leakage by taking an average of GWP values from known refrigerants within the portfolio and a 20% leakage rate at data
+              4
+                 Non-financial information is subject to measurement uncertainties resulting from limitations inherent in the nature and the methods used for                    centers, offices, and other assets. The emission factors used to calculate scope 1 GHG emissions include the 2024 WRI/WBCSD GHG
+                determining such data. The selection of different but acceptable standards and frameworks provide acceptable measurement techniques, which may                   Protocol Emission Factors from Cross Sector Tools, the 2025 U.S. Environmental Protection Agency (EPA) Emission Factors for
+                result in materially different measurements. The precision of different measurement techniques may also vary.
+              5
+                All reported values are rounded to the nearest hundred unless otherwise noted.                                                                                       10
+                                                                                                                                                                                          Total energy consumption includes all fuel and natural gas consumption; purchased electricity, steam, heating, cooling; and all electricity generated
+              6
+                All reported scope 3 GHG emissions values are rounded to the nearest thousand.                                                                                            on-site from renewable sources.
+              7
+                 Reported carbon intensity per unit of revenue and per FTE employee values are rounded to the nearest hundredth.                                                     11
+                                                                                                                                                                                          Metric is reported in MWh, using a conversion factor of 3600 MJ/MWh.
+              8
+                FTEs are based on the annual average FTEs.                                                                                                                           12
+                                                                                                                                                                                          Significant contextual information necessary to understand how the data has been compiled has been disclosed.
+              9
+                Reported carbon intensity per MWh of energy consumed value is rounded to the nearest ten thousandth.                                                                 13
+                                                                                                                                                                                          Other criteria included in GRI Disclosure 302-1 (e.g., 302-1d: electricity, heating, cooling, and steam consumed sold) are excluded.
+
+
+
+
+Introduction             Age of AI                    Data center energy                                    Supply chain energy                                  Resource efficiency                 Research                       Disaster response                                    Protecting the planet                                    Appendix   112
+

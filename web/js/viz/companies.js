@@ -101,7 +101,7 @@ export async function createBoardChart() {
       .attr('x', 48).attr('y', BAND.eyebrow)
       .attr('fill', DIM).attr('font-family', MONO).attr('font-size', 19)
       .attr('letter-spacing', 3)
-      .text('DATA CENTER TOWN · MUNICIPAL BOARD OF RECORDS · POSTED 2126');
+      .text('DATA CENTER TOWN · STILL NUMBER ONE · POSTED 2126');
 
     wrap(gHead, clean
       ? `${leader.company} operates more data centres than anyone else`

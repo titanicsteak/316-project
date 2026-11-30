@@ -7,9 +7,13 @@
  *
  *   2026 --25y--> 2051 garden --25y--> 2076 sprawl --50y--> 2126 wasteland
  *
- * Every level ends at a live billboard. 2051 and 2076 carry blank placeholder
- * boards (charts still to come) with a travel button on them; 2126 carries the
+ * Every level ends at a live billboard, and every billboard is a real chart:
+ * 2051 carries the electricity projection, 2076 the 2026 site map, 2126 the
  * companies chart. Each level is built the first time it is visited and kept.
+ *
+ * The year is never more than a glance away. A fixed rail across the top of
+ * both screens shows all four stops with the current one lit, so the reader
+ * always knows when they are standing even after the warp has faded.
  */
 
 import { checkContrast } from './palette.js';
@@ -17,43 +21,91 @@ import { renderMap } from './viz/map.js';
 import { createBoardChart, leadingCompany } from './viz/companies.js';
 // Versioned so a browser holding an older copy is forced to refetch. Bump the
 // number (here and on main.js in index.html) whenever these files change.
-import { createPlaceholderBoard } from './viz/placeholderBoard.js?v=3';
-import { createLevel } from './world/level.js?v=3';
-import { THEMES } from './world/themes.js?v=3';
+import { createEnergyBoard } from './viz/energy.js?v=7';
+import { createWasteBoard } from './viz/waste.js?v=7';
+import { createLevel } from './world/level.js?v=7';
+import { THEMES } from './world/themes.js?v=7';
 
 const el = (id) => document.getElementById(id);
 
 const PRESENT_YEAR = 2026;
 const PRESENT_BG = '#0E1116';
 
-/** The road, in order. `chart` marks the level that hangs the real chart. */
+/**
+ * The road, in order. Each level owns its year, its world, its billboard and
+ * its era strip.
+ *
+ * `header` is the plank bolted over each billboard, and it is the voice of the
+ * company that owns the town: awards in 2051, zero-waste leadership in 2076
+ * while the water is rationed, and in 2126, with a population of zero, "look
+ * how great we were 100 years back". It gets more pleased with itself as the
+ * place empties out, and that is the joke.
+ *
+ * The charts underneath never join in. The letterhead line along the top of
+ * each board brags in the same voice, because it is the company's stationery,
+ * but every title, number, caption and source line is literal. The world
+ * lies; the data does not.
+ *
+ * `era` is the in-world furniture: the numbers painted on the welcome sign and
+ * run along the bottom of the HUD. They are FICTION and the UI says so out
+ * loud. Only the billboards carry data. Keeping the invented numbers visually
+ * separate from the charted ones is the whole reason the era strip is styled
+ * like a roadside sign and not like a chart.
+ */
 const LEVELS = [
   {
     year: 2051,
     theme: THEMES.garden,
     place: (co) => `${co} Green Campus`,
-    sign: (co) => `WELCOME TO\n${co.toUpperCase()}\nGREEN CAMPUS\n\nPOP. 48,210`,
-    header: 'COMMUNITY NOTICE BOARD · EST. 2051',
-    prompt: 'This board is live. Click it.',
+    makeBoard: (L, co) => createEnergyBoard({
+      year: L.year, place: L.place(co), colors: L.theme.board.colors,
+    }),
+    header: 'YOUR GREENEST NEIGHBOUR · ELEVEN AWARDS AND COUNTING',
+    prompt: 'The board is live. Hover the line, press the buttons painted on it.',
+    era: {
+      pop: '48,210',
+      water: '$0.92 / m³',
+      heat: '41 °C',
+      note: 'Campus tours every Saturday · everyone welcome',
+    },
   },
   {
     year: 2076,
     theme: THEMES.sprawl,
     place: (co) => `${co} Industrial Corridor`,
-    sign: (co) => `${co.toUpperCase()}\nINDUSTRIAL CORRIDOR\nAUTHORIZED PERSONNEL\n\nPOP. 3,117`,
-    header: 'QUARTERLY CAPACITY REPORT · 2076',
-    prompt: 'This board is live. Click it.',
+    makeBoard: (L, co) => createWasteBoard({
+      year: L.year, place: L.place(co), colors: L.theme.board.colors,
+    }),
+    header: 'ZERO-WASTE LEADERSHIP · TWELVE YEARS RUNNING',
+    prompt: 'The board is live. Hover the sites, press the buttons painted on it.',
+    era: {
+      pop: '3,117',
+      water: '$14.60 / m³',
+      heat: '47 °C',
+      note: 'Water ration in effect · thank you for conserving',
+    },
   },
   {
     year: 2126,
     theme: THEMES.wasteland,
     chart: true,
     place: (co) => `${co} Data Center Town`,
-    sign: (co) => `WELCOME TO\n${co.toUpperCase()}\nDATA CENTER TOWN\n\nPOP. 0`,
-    header: 'LOOK AT OUR STATS FROM 100 YEARS BACK',
+    header: 'LOOK HOW GREAT WE WERE 100 YEARS BACK',
     prompt: 'The board is live. Hover it, click the buttons on it.',
+    era: {
+      pop: '0',
+      water: 'not for sale',
+      heat: '53 °C',
+      note: 'Celebrating one hundred years of service · office unstaffed',
+    },
   },
 ];
+
+/** The welcome sign at the roadside, built from the same era strip. */
+function signFor(L, co) {
+  const name = L.place(co).toUpperCase();
+  return `WELCOME TO\n${name}\n\nPOP. ${L.era.pop}\nWATER ${L.era.water.toUpperCase()}`;
+}
 
 const screens = {
   present: el('screen-present'),
@@ -79,18 +131,41 @@ function setPrompt(show) {
   }
 }
 
-// The controls hint fades once the reader has spent this long walking.
-const HINT_WALK_SECONDS = 5;
-let walked = 0;
-function onWalk(dt) {
-  if (walked >= HINT_WALK_SECONDS) return;
-  walked += dt;
-  if (walked >= HINT_WALK_SECONDS) hideHint();
+/**
+ * The controls hint goes the moment the reader has demonstrably got it.
+ *
+ * It used to sit in the middle of the screen for five seconds of walking,
+ * which is a long time to stare past a box telling you how to do the thing
+ * you are already doing. It now leaves after about two seconds of movement -
+ * roughly twenty paces - or on the first keypress after a beat, whichever
+ * comes first.
+ */
+const HINT_METRES = 20;
+const HINT_SECONDS = 4;
+let walkedDist = 0;
+let walkedTime = 0;
+let hintGone = false;
+
+function onWalk(dt, metres = 0) {
+  if (hintGone) return;
+  walkedDist += metres;
+  walkedTime += dt;
+  if (walkedDist >= HINT_METRES || walkedTime >= HINT_SECONDS) hideHint();
 }
+
 /** Also dismissed on reaching the board, so it never sits over the chart. */
 function hideHint() {
-  walked = HINT_WALK_SECONDS;
+  if (hintGone) return;
+  hintGone = true;
   el('controls-hint').classList.add('is-gone');
+}
+
+/** Each arrival starts the hint over, but only for the first two levels. */
+function resetHint(show) {
+  hintGone = !show;
+  walkedDist = 0;
+  walkedTime = 0;
+  el('controls-hint').classList.toggle('is-gone', !show);
 }
 
 init();
@@ -102,6 +177,9 @@ async function init() {
 
   await renderMap(el('map-root'));
   leader = await leadingCompany();
+
+  buildRail();
+  markRail(-1);
 
   el('btn-leap').addEventListener('click', () => travelTo(0));
   el('btn-back').addEventListener('click', goPresent);
@@ -117,12 +195,18 @@ async function buildLevel(i) {
 
   const chart = L.chart
     ? await createBoardChart()
-    : createPlaceholderBoard({
-      year: L.year,
-      place: L.place(leader.company),
-      colors: L.theme.board.colors,
-    });
-  el('board-source').appendChild(chart.node);
+    : await L.makeBoard(L, leader.company);
+
+  // Every board's SVG stays in the DOM so it can be serialised for the texture
+  // and still be reached by a screen reader. Only the level you are standing
+  // in should be reachable, though: without this the three boards all answer
+  // at once and a screen reader reads 2051's chart while you are in 2126.
+  const holder = document.createElement('div');
+  holder.className = 'board-slot';
+  holder.dataset.level = String(i);
+  holder.hidden = true;
+  holder.appendChild(chart.node);
+  el('board-source').appendChild(holder);
 
   const canvas = document.createElement('canvas');
   canvas.className = 'world';
@@ -132,11 +216,11 @@ async function buildLevel(i) {
   const world = createLevel(canvas, {
     theme: L.theme,
     board: chart,
-    signText: L.sign(leader.company),
+    signText: signFor(L, leader.company),
     headerText: L.header,
     onWalk,
   });
-  const entry = { world, canvas, used: false, prompted: false, promptTimer: 0 };
+  const entry = { world, canvas, holder, used: false, prompted: false, promptTimer: 0 };
 
   canvas.addEventListener('billboard-proximity', (e) => {
     if (current !== i) return;
@@ -193,7 +277,8 @@ async function travelTo(i) {
     clearTimeout(entry.promptTimer);
 
     const prev = built.get(current);
-    if (prev) { prev.world.stop(); prev.canvas.hidden = true; }
+    if (prev) { prev.world.stop(); prev.canvas.hidden = true; prev.holder.hidden = true; }
+    entry.holder.hidden = false;
 
     current = i;
     showLevelHud(i);
@@ -212,7 +297,9 @@ async function travelTo(i) {
 function showLevelHud(i) {
   const L = LEVELS[i];
   const next = LEVELS[i + 1];
-  el('hud-year').textContent = L.year;
+  markRail(i);
+  // Only the first road needs teaching. Showing it again in 2076 is nagging.
+  resetHint(i === 0);
   el('hud-place').textContent = L.place(leader.company);
   el('billboard-prompt').textContent = L.prompt;
   el('billboard-prompt').hidden = true;
@@ -225,11 +312,71 @@ function showLevelHud(i) {
 
 function goPresent() {
   const lvl = built.get(current);
-  if (lvl) { lvl.world.stop(); lvl.canvas.hidden = true; }
+  if (lvl) { lvl.world.stop(); lvl.canvas.hidden = true; lvl.holder.hidden = true; }
   current = -1;
   screens.future.classList.remove('is-active');
   screens.present.classList.add('is-active');
+  markRail(-1);
   window.scrollTo({ top: 0 });
+}
+
+/* ------------------------------------------------------------------ the rail
+ * Four stops, always on screen, always clickable. This is the answer to the
+ * reader losing track of when they are: the warp year is a moment, the rail
+ * is permanent.
+ */
+
+const STOPS = [{ year: PRESENT_YEAR, label: 'today' }]
+  .concat(LEVELS.map((L) => ({ year: L.year, label: `+${L.year - PRESENT_YEAR}y` })));
+
+function buildRail() {
+  const rail = el('timerail');
+  rail.innerHTML = '';
+  STOPS.forEach((stop, n) => {
+    const i = n - 1;                      // -1 is the present
+    const b = document.createElement('button');
+    b.className = 'rail-stop';
+    b.dataset.index = String(i);
+    b.innerHTML = `<span class="rail-year">${stop.year}</span>`
+      + `<span class="rail-label">${stop.label}</span>`;
+    b.addEventListener('click', () => {
+      if (i < 0) { if (current !== -1) goPresent(); return; }
+      if (i !== current) travelTo(i);
+    });
+    rail.appendChild(b);
+    if (n < STOPS.length - 1) {
+      const tick = document.createElement('span');
+      tick.className = 'rail-tick';
+      tick.setAttribute('aria-hidden', 'true');
+      rail.appendChild(tick);
+    }
+  });
+}
+
+/** Light the stop you are standing on and dim the rest. */
+function markRail(i) {
+  el('timerail').querySelectorAll('.rail-stop').forEach((b) => {
+    const at = Number(b.dataset.index) === i;
+    b.classList.toggle('is-now', at);
+    if (at) b.setAttribute('aria-current', 'date');
+    else b.removeAttribute('aria-current');
+  });
+  const now = i < 0 ? PRESENT_YEAR : LEVELS[i].year;
+  el('timerail').dataset.year = String(now);
+  // The era strip under the rail. Blank in the present, because the present
+  // is the one year on this road we are not making up.
+  const strip = el('erastrip');
+  if (i < 0) {
+    strip.hidden = true;
+    strip.innerHTML = '';
+    return;
+  }
+  const e = LEVELS[i].era;
+  strip.hidden = false;
+  strip.innerHTML = [
+    ['pop.', e.pop], ['water', e.water], ['august high', e.heat],
+  ].map(([k, v]) => `<span class="era-item"><b>${k}</b> ${v}</span>`).join('')
+    + `<span class="era-note">${e.note}</span>`;
 }
 
 /**
@@ -244,6 +391,11 @@ function runWarp({ fromYear, toYear, fromColor, toColor, streak }) {
     const ctx = canvas.getContext('2d');
 
     const DURATION = 2400;
+    // The counter stops here and the destination year is held, big, for long
+    // enough to actually read before the world appears behind it. Without the
+    // hold the year flickered past and readers arrived not knowing when they
+    // were, which is the whole thing this piece is about.
+    const HOLD = 900;
     const dpr = Math.min(window.devicePixelRatio, 2);
     canvas.width = window.innerWidth * dpr;
     canvas.height = window.innerHeight * dpr;
@@ -283,11 +435,20 @@ function runWarp({ fromYear, toYear, fromColor, toColor, streak }) {
       });
 
       yearEl.textContent = Math.round(fromYear + (toYear - fromYear) * d3.easeCubicInOut(p));
-      yearEl.style.opacity = p < 0.9 ? 1 : (1 - p) * 10;
+      yearEl.style.opacity = 1;
+      // Grows as it settles, so the last year reads as an arrival, not as one
+      // more frame of the counter.
+      yearEl.style.transform = `scale(${1 + 0.22 * d3.easeCubicOut(p)})`;
 
       if (p < 1) { requestAnimationFrame(tick); return; }
-      warp.classList.remove('is-on');
-      resolve();
+
+      yearEl.classList.add('is-landed');
+      setTimeout(() => {
+        warp.classList.remove('is-on');
+        yearEl.classList.remove('is-landed');
+        yearEl.style.transform = '';
+        resolve();
+      }, HOLD);
     }
     requestAnimationFrame(tick);
   });

@@ -1,0 +1,18 @@
+{
+  "source": "US Energy Information Administration, Annual Energy Outlook, Table 5: Commercial Sector Key Indicators and Consumption",
+  "url": "https://www.eia.gov/outlooks/aeo/tables_ref.php",
+  "report": "Annual Energy Outlook 2026",
+  "scenario": "cb2026",
+  "release_date": "April 2026",
+  "series_label": "Data Center Servers",
+  "first_year": 2025,
+  "last_year": 2050,
+  "twh_per_quad_btu": 293.071,
+  "kwh_per_home_year": 10500,
+  "delivered_twh_first": 104.83,
+  "delivered_twh_last": 445.6,
+  "total_twh_first": 244.41,
+  "total_twh_last": 807.65,
+  "growth_multiple_delivered": 4.25,
+  "caveat": "EIA does not model standalone data centres as a distinct building type. This line is server energy across all commercial buildings, including on-premise server rooms, so it is the shape of the official projection and not a census of hyperscale campuses."
+}

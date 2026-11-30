@@ -16,12 +16,13 @@
  */
 
 import * as THREE from '../../vendor/three.module.js';
+import { buildWaterStory, WATER_CLEARINGS } from './water.js?v=7';
 import { createBoardTexture } from './boardTexture.js';
 
 export const BOARD_Z = 24;
 export const ROAD_W = 9;
 export const ROAD_END = 178;
-const SPAWN_Z = 162;
+const SPAWN_Z = 112;
 
 const BOARD_X = 0;
 const BOARD_Y = 12.2;
@@ -146,6 +147,16 @@ export function createLevel(canvas, { theme, board: chart, signText, headerText,
    * A random roadside spot: |x| in [xMin, xMax], z in [zMin, zMax], kept off
    * the road and out of the plaza in front of the board.
    */
+  /**
+   * Ground the water story has claimed. Exposed to themes as well as used by
+   * `spot`, because the garden plants its avenue by hand and planted a tree
+   * straight through the sprinklers.
+   */
+  function blocked(x, z) {
+    if (!theme.water) return false;
+    return WATER_CLEARINGS.some((c) => Math.hypot(x - c.x, z - c.z) < c.r);
+  }
+
   function spot(xMin, xMax, zMin = -100, zMax = ROAD_END + 30) {
     for (let tries = 0; tries < 12; tries += 1) {
       const side = rnd() < 0.5 ? -1 : 1;
@@ -153,7 +164,7 @@ export function createLevel(canvas, { theme, board: chart, signText, headerText,
       const z = zMin + rnd() * (zMax - zMin);
       const inPlaza = Math.hypot(x - BOARD_X, z - BOARD_Z) < 24 && z > BOARD_Z - 6;
       const nearSign = Math.hypot(x - SIGN_POS.x, z - SIGN_POS.z) < 8;
-      if (!inPlaza && !nearSign) return { x, z };
+      if (!inPlaza && !nearSign && !blocked(x, z)) return { x, z };
     }
     return { x: (rnd() < 0.5 ? -1 : 1) * xMax, z: zMin };
   }
@@ -329,10 +340,49 @@ export function createLevel(canvas, { theme, board: chart, signText, headerText,
   world.add(lamp);
 
   // --- the theme dresses the roadside ---------------------------------------
-  const dressed = theme.build({
-    THREE, scene, group: world, rnd, groundHeight, scatter, spot,
+  const themeCtx = {
+    THREE, scene, group: world, rnd, groundHeight, scatter, spot, blocked,
     BOARD_Z, ROAD_W, ROAD_END, SPAWN_Z, SIGN_POS,
-  }) || {};
+  };
+  const dressed = theme.build(themeCtx) || {};
+
+  // The water story: the same tower, lawn, standpipe and price sign in every
+  // year, in the same four places, in a worse state each time.
+  const watered = buildWaterStory(themeCtx, theme.water) || {};
+
+  // --- the sun, such as it is -----------------------------------------------
+  // A disc hung behind everything. In 2051 it is a sun; by 2126 it is a dull
+  // coin you can look straight at. Drawn rather than lit, so it reads even
+  // when the haze has eaten the actual light.
+  let sunDisc = null;
+  if (theme.disc) {
+    const D = theme.disc;
+    sunDisc = new THREE.Mesh(
+      new THREE.CircleGeometry(D.size, 48),
+      // depthTest stays ON. With it off the disc painted straight over the
+      // welcome sign and read as a lens flare instead of a sun.
+      new THREE.MeshBasicMaterial({
+        color: D.color, transparent: true, opacity: D.opacity,
+        depthWrite: false, fog: false,
+      }),
+    );
+    sunDisc.renderOrder = -1;
+    sunDisc.userData.dir = new THREE.Vector3(...D.dir);
+    scene.add(sunDisc);
+    if (D.halo) {
+      const halo = new THREE.Mesh(
+        new THREE.CircleGeometry(D.size * 2.6, 48),
+        new THREE.MeshBasicMaterial({
+          color: D.halo, transparent: true, opacity: D.haloOpacity ?? 0.16,
+          depthWrite: false, fog: false,
+        }),
+      );
+      halo.renderOrder = -2;
+      halo.position.copy(sunDisc.position);
+      scene.add(halo);
+      sunDisc.userData.halo = halo;
+    }
+  }
 
   // --- particles (pollen, smog, dust) ---------------------------------------
   const P = theme.particles;
@@ -463,7 +513,8 @@ export function createLevel(canvas, { theme, board: chart, signText, headerText,
     if (keys.has('s') || keys.has('arrowdown')) camera.position.addScaledVector(forward, -speed);
     if (keys.has('a') || keys.has('arrowleft')) camera.position.addScaledVector(rightV, -speed);
     if (keys.has('d') || keys.has('arrowright')) camera.position.addScaledVector(rightV, speed);
-    if (onWalk && camera.position.distanceToSquared(before) > 0) onWalk(realDt);
+    const moved = camera.position.distanceTo(before);
+    if (onWalk && moved > 0) onWalk(realDt, moved);
 
     const lim = 115;
     camera.position.x = THREE.MathUtils.clamp(camera.position.x, -lim, lim);
@@ -492,6 +543,18 @@ export function createLevel(canvas, { theme, board: chart, signText, headerText,
     pp.needsUpdate = true;
 
     dressed.update?.(dt, t);
+    watered.update?.(dt, t);
+
+    if (sunDisc) {
+      // Parked far away in the camera's own frame, so it behaves like a thing
+      // on the horizon instead of a disc you can walk up to.
+      sunDisc.position.copy(camera.position).add(sunDisc.userData.dir);
+      sunDisc.lookAt(camera.position);
+      if (sunDisc.userData.halo) {
+        sunDisc.userData.halo.position.copy(sunDisc.position);
+        sunDisc.userData.halo.quaternion.copy(sunDisc.quaternion);
+      }
+    }
 
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
