@@ -6,7 +6,7 @@
 <title>Data Center Town</title>
 <meta name="description" content="Where in the US are data centres being built fastest, and who ends up owning the place.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏜️</text></svg>">
-<link rel="stylesheet" href="css/style.css?v=19">
+<link rel="stylesheet" href="css/style.css?v=20">
 <script src="vendor/d3.v7.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
 </head>
@@ -134,8 +134,9 @@
     <button id="btn-back" class="hud-back">&larr; Back to 2026</button>
   </div>
 
-  <!-- Shown centre-screen on arrival; fades once the reader has walked for
-       a few seconds and clearly has the hang of it. -->
+  <!-- Shown centre-screen on the first arrival; once the reader has walked
+       for a few seconds it docks in the bottom-right corner and stays there
+       for every later year, so the controls are always a glance away. -->
   <div class="controls-hint" id="controls-hint" aria-live="polite">
     <div class="controls-row">
       <span class="controls-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
@@ -148,6 +149,10 @@
     <div class="controls-row">
       <span class="controls-keys"><kbd class="wide">Shift</kbd></span>
       <span>run</span>
+    </div>
+    <div class="controls-row">
+      <span class="controls-keys"><kbd class="wide">Click</kbd></span>
+      <span>the billboard to interact</span>
     </div>
     <p class="controls-goal">Walk down the road to the billboard</p>
   </div>

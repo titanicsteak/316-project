@@ -467,11 +467,21 @@ body[data-screen="after"] .leap-after { display: flex; }
   pointer-events: none;
   backdrop-filter: blur(4px);
   box-shadow: 0 10px 40px rgba(0,0,0,0.35);
-  transition: opacity 1.2s ease, transform 1.2s ease;
+  /* Sized to its content, not to the space left of it: docked against the
+     right edge, an auto width collapsed to min-width and wrapped every row. */
+  width: max-content;
+  /* Scales about its own bottom-right corner, so the docked panel stays
+     pinned to the screen corner as it shrinks. */
+  transform-origin: 100% 100%;
+  transition: left 0.9s ease, top 0.9s ease, transform 0.9s ease, opacity 0.9s ease;
 }
-.controls-hint.is-gone {
-  opacity: 0;
-  transform: translate(-50%, -46%);
+/* Docked: the same panel, smaller and quieter, in the bottom-right corner.
+   left/top (not right/bottom) so the move from the centre can animate. */
+.controls-hint.is-docked {
+  left: calc(100% - 20px - env(safe-area-inset-right, 0px));
+  top: calc(100% - 20px - env(safe-area-inset-bottom, 0px));
+  transform: translate(-100%, -100%) scale(0.8);
+  opacity: 0.88;
 }
 .controls-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 14px; }
 .controls-keys { display: flex; gap: 5px; justify-content: flex-end; }
@@ -527,6 +537,9 @@ body[data-screen="after"] .leap-after { display: flex; }
   .story { font-size: 16px; }
   .hud { flex-wrap: wrap; }
   .controls-hint { min-width: 0; width: calc(100% - 32px); padding: 18px; font-size: 14px; }
+  /* Full width, a docked panel would sit on the centred buttons at the
+     bottom, so on a phone it leaves instead of docking. */
+  .controls-hint.is-docked { opacity: 0; }
   .controls-row { grid-template-columns: 120px 1fr; }
   .leap-btn { padding: 20px 24px; text-align: center; }
   .leap-main { font-size: 20px; }

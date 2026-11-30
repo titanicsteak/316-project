@@ -35,7 +35,7 @@
  *                                   estimated off an axis
  */
 
-import { PALETTE } from '../palette.js?v=18';
+import { PALETTE } from '../palette.js?v=20';
 import * as store from '../store.js';
 
 export const BOARD_W = 1600;
