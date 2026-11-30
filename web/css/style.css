@@ -402,19 +402,6 @@ body[data-screen="after"] .leap-after { display: flex; }
 }
 .hud-drag { text-decoration: underline dotted; }
 
-.hud-back {
-  pointer-events: auto;
-  background: rgba(20,12,6,0.6);
-  border: 1px solid rgba(255,220,180,0.34);
-  color: var(--waste-ink);
-  font: inherit; font-size: 13px;
-  padding: 7px 14px;
-  border-radius: 6px;
-  cursor: pointer;
-  backdrop-filter: blur(3px);
-}
-.hud-back:hover { background: rgba(20,12,6,0.85); }
-
 .prompt {
   position: absolute;
   left: 50%; bottom: 112px;

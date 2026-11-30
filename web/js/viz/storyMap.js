@@ -25,7 +25,7 @@
  * drift from the picture.
  */
 
-import { PALETTE } from '../palette.js?v=20';
+import { PALETTE } from '../palette.js?v=21';
 
 const W = 820;
 const H = 520;

@@ -17,20 +17,20 @@
  * always knows when they are standing even after the warp has faded.
  */
 
-import { checkContrast } from './palette.js?v=20';
-import { createStoryMap } from './viz/storyMap.js?v=20';
-import { renderHexmap } from './viz/hexmap.js?v=20';
-import { createBoardChart, leadingCompany } from './viz/companies.js?v=20';
+import { checkContrast } from './palette.js?v=21';
+import { createStoryMap } from './viz/storyMap.js?v=21';
+import { renderHexmap } from './viz/hexmap.js?v=21';
+import { createBoardChart, leadingCompany } from './viz/companies.js?v=21';
 // Versioned so a browser holding an older copy is forced to refetch. Bump the
 // number everywhere it appears (index.html, here, level.js, and every import
 // of palette.js) whenever any of these files change. A module left
 // unversioned stays cached, and if a newer file needs something it lacks the
 // whole module graph fails and no chart draws. Every importer of a module must
 // use the same query string, or the browser loads two separate copies.
-import { createEnergyBoard } from './viz/energy.js?v=20';
-import { createWasteBoard } from './viz/waste.js?v=20';
-import { createLevel } from './world/level.js?v=20';
-import { THEMES } from './world/themes.js?v=20';
+import { createEnergyBoard } from './viz/energy.js?v=21';
+import { createWasteBoard } from './viz/waste.js?v=21';
+import { createLevel } from './world/level.js?v=21';
+import { THEMES } from './world/themes.js?v=21';
 
 const el = (id) => document.getElementById(id);
 
@@ -206,7 +206,6 @@ async function init() {
   document.documentElement.dataset.screen = 'present';
 
   el('btn-leap').addEventListener('click', () => travelTo(0));
-  el('btn-back').addEventListener('click', goPresent);
   el('btn-goto').addEventListener('click', () => built.get(current)?.world.goToBoard());
   el('btn-travel').addEventListener('click', () => travelTo(current + 1));
   el('btn-after').addEventListener('click', goAfter);

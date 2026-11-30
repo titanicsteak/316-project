@@ -37,7 +37,7 @@
  *   label          state code position, so colour is never the only signal
  */
 
-import { PALETTE } from '../palette.js?v=20';
+import { PALETTE } from '../palette.js?v=21';
 import * as store from '../store.js';
 
 const COLS = 12;
