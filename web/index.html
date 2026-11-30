@@ -6,7 +6,7 @@
 <title>Data Center Town</title>
 <meta name="description" content="Where in the US are data centres being built fastest, and who ends up owning the place.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏜️</text></svg>">
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 <script src="vendor/d3.v7.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
 </head>
@@ -100,6 +100,8 @@
   </div>
 
   <button id="btn-goto" class="goto">Stand in front of the board</button>
+  <!-- Appears at the end of the road once the last board has been read. -->
+  <button id="btn-after" class="travel" hidden>None of this has happened yet &rarr;</button>
   <!-- Appears bottom-centre once the reader has clicked the billboard. -->
   <button id="btn-travel" class="travel" hidden>Travel on &rarr;</button>
 
@@ -109,6 +111,35 @@
   <div id="board-source" class="offscreen"></div>
 </section>
 
+<!-- ============ SCREEN 3 · back in 2026, with the ending still open ======== -->
+<section id="screen-after" class="screen">
+  <div class="wrap">
+    <div class="hero hero-after">
+      <div class="hero-main">
+        <p class="eyebrow">2026 · and none of it is poured</p>
+        <h1>Back at the start</h1>
+        <p class="hook-q">A hundred years of that was one guess. This part is not.</p>
+      </div>
+      <aside class="hero-stat">
+        <p class="hero-stat-big">93<span>%</span></p>
+        <p class="hero-stat-cap">
+          of the data centre capacity in this story is <strong>filed but not
+          built</strong>. It still needs land, power and permission, and all
+          three are granted a few streets from where it goes.
+        </p>
+      </aside>
+    </div>
+
+    <div id="hex-root" class="viz-root"></div>
+  </div>
+  <div class="leap leap-after">
+    <button id="btn-restart" class="leap-btn leap-btn-quiet">
+      <span class="leap-main">Walk it again</span>
+      <span class="leap-sub">back to 2026</span>
+    </button>
+  </div>
+</section>
+
 <noscript>
   <p style="padding:2rem;color:#E6EDF3;background:#0E1116">
     This piece needs JavaScript. The underlying data is in <code>data/</code> and the
@@ -116,6 +147,6 @@
   </p>
 </noscript>
 
-<script type="module" src="js/main.js?v=7"></script>
+<script type="module" src="js/main.js?v=8"></script>
 </body>
 </html>

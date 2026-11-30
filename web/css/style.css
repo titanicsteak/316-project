@@ -12,6 +12,7 @@
   --rule: #2A313B;
   --accent: #E69F00;
   --blue: #0072B2;
+  --no-data: #30363D;
 
   --waste-sky: #C8783C;
   --waste-ink: #F2E6D8;
@@ -286,7 +287,10 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   pointer-events: none;
 }
 .leap > * { pointer-events: auto; }
-#screen-present:not(.is-active) ~ .leap { display: none; }
+.leap-after { display: none; }
+body[data-screen="future"] .leap,
+body[data-screen="after"] .leap { display: none; }
+body[data-screen="after"] .leap-after { display: flex; }
 
 .leap-btn {
   position: relative;
@@ -810,3 +814,120 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   .era-note { display: none; }
   .hud { top: 76px; }
 }
+
+
+/* ---------------------------------------------------- the closing screen */
+
+.hero-after .hero-stat-big span {
+  font-size: 0.5em;
+  margin-left: 4px;
+  color: var(--accent);
+  font-family: var(--sans);
+  letter-spacing: 0;
+}
+
+.leap-btn-quiet {
+  background: transparent;
+  color: var(--ink-dim);
+  border: 1px solid var(--rule);
+  animation: none;
+  padding: 11px 30px;
+}
+.leap-btn-quiet:hover { color: var(--ink); border-color: var(--ink-dim); }
+.leap-btn-quiet .leap-main { font-size: 17px; font-weight: 600; }
+
+.hex-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 28px;
+  align-items: start;
+}
+
+.hex-figure { margin: 0; }
+
+#hex-svg {
+  width: 100%;
+  height: auto;
+  max-height: 52vh;
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.hex { cursor: pointer; }
+.hex polygon { transition: opacity 140ms ease, stroke 140ms ease; }
+.hex:hover polygon { stroke: var(--ink); stroke-width: 2.5; }
+.hex:focus-visible { outline: none; }
+.hex:focus-visible polygon { stroke: var(--accent); stroke-width: 3; }
+
+.hex-label {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+
+.hex-side { display: flex; flex-direction: column; gap: 14px; }
+
+.after-panel {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+
+/* The action panel is the one beat the reader should leave with, so it is the
+   only block on the page carrying the accent rule. */
+.after-panel.is-action { border-left: 3px solid var(--accent); }
+
+.after-panel h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.after-panel p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-dim);
+}
+.after-panel p:last-child { margin-bottom: 0; }
+.after-panel strong { color: var(--ink); font-weight: 600; }
+
+.after-list {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-dim);
+}
+.after-list li { margin-bottom: 8px; }
+
+.after-close {
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+  color: var(--ink) !important;
+}
+
+/* The era strip is invented and has to say so where it is read, not in a
+   README nobody opens. */
+.era-tag {
+  border: 1px solid rgba(243, 222, 190, 0.45);
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #F3DEBE;
+  opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+  .hex-grid { grid-template-columns: 1fr; }
+  #hex-svg { max-height: none; }
+}
+
+#screen-after .wrap { padding-bottom: 116px; }

@@ -18,13 +18,14 @@
 
 import { checkContrast } from './palette.js';
 import { renderMap } from './viz/map.js';
+import { renderHexmap } from './viz/hexmap.js?v=8';
 import { createBoardChart, leadingCompany } from './viz/companies.js';
 // Versioned so a browser holding an older copy is forced to refetch. Bump the
 // number (here and on main.js in index.html) whenever these files change.
-import { createEnergyBoard } from './viz/energy.js?v=7';
-import { createWasteBoard } from './viz/waste.js?v=7';
-import { createLevel } from './world/level.js?v=7';
-import { THEMES } from './world/themes.js?v=7';
+import { createEnergyBoard } from './viz/energy.js?v=8';
+import { createWasteBoard } from './viz/waste.js?v=8';
+import { createLevel } from './world/level.js?v=8';
+import { THEMES } from './world/themes.js?v=8';
 
 const el = (id) => document.getElementById(id);
 
@@ -110,7 +111,16 @@ function signFor(L, co) {
 const screens = {
   present: el('screen-present'),
   future: el('screen-future'),
+  after: el('screen-after'),
 };
+
+/** Show exactly one screen. Three of them now, so this stops being ad hoc. */
+function showScreen(name) {
+  Object.entries(screens).forEach(([k, node]) => {
+    node.classList.toggle('is-active', k === name);
+  });
+  document.body.dataset.screen = name;
+}
 
 const built = new Map();     // level index -> { world, canvas }
 let current = -1;            // -1 is the present
@@ -180,11 +190,18 @@ async function init() {
 
   buildRail();
   markRail(-1);
+  document.body.dataset.screen = 'present';
 
   el('btn-leap').addEventListener('click', () => travelTo(0));
   el('btn-back').addEventListener('click', goPresent);
   el('btn-goto').addEventListener('click', () => built.get(current)?.world.goToBoard());
   el('btn-travel').addEventListener('click', () => travelTo(current + 1));
+  el('btn-after').addEventListener('click', goAfter);
+  el('btn-restart').addEventListener('click', goPresent);
+
+  // The closing screen is built once, up front: it is the last beat of the
+  // story and it must not make the reader wait at the end of the road.
+  await renderHexmap(el('hex-root'));
 }
 
 /** Build a level once: its board, its canvas, its world. */
@@ -245,8 +262,9 @@ async function buildLevel(i) {
     entry.used = true;
     clearTimeout(entry.promptTimer);
     setPrompt(false);
-    if (!next) return;
-    el('btn-travel').hidden = false;
+    // Reading the last board is what earns the ending, so the way out of the
+    // story only appears once the reader has actually used it.
+    el(next ? 'btn-travel' : 'btn-after').hidden = false;
     el('btn-goto').hidden = true;
   });
 
@@ -282,8 +300,7 @@ async function travelTo(i) {
 
     current = i;
     showLevelHud(i);
-    screens.present.classList.remove('is-active');
-    screens.future.classList.add('is-active');
+    showScreen('future');
     screens.future.dataset.theme = L.theme.key;
     canvas.hidden = false;
     world.reset();
@@ -306,18 +323,35 @@ function showLevelHud(i) {
   el('billboard-prompt').classList.remove('is-gone');
   const travel = el('btn-travel');
   travel.hidden = true;
+  el('btn-after').hidden = true;
   el('btn-goto').hidden = false;
   if (next) travel.textContent = `Travel to ${next.year} →`;
 }
 
 function goPresent() {
-  const lvl = built.get(current);
-  if (lvl) { lvl.world.stop(); lvl.canvas.hidden = true; lvl.holder.hidden = true; }
+  stopWorld();
   current = -1;
-  screens.future.classList.remove('is-active');
-  screens.present.classList.add('is-active');
+  showScreen('present');
   markRail(-1);
   window.scrollTo({ top: 0 });
+}
+
+/**
+ * The end of the road, which is the beginning of it: back in 2026, with the
+ * hundred years behind you marked as the guess it was and the part that is
+ * still undecided on screen.
+ */
+function goAfter() {
+  stopWorld();
+  current = -1;
+  showScreen('after');
+  markRail(-1);
+  window.scrollTo({ top: 0 });
+}
+
+function stopWorld() {
+  const lvl = built.get(current);
+  if (lvl) { lvl.world.stop(); lvl.canvas.hidden = true; lvl.holder.hidden = true; }
 }
 
 /* ------------------------------------------------------------------ the rail
@@ -373,9 +407,12 @@ function markRail(i) {
   }
   const e = LEVELS[i].era;
   strip.hidden = false;
-  strip.innerHTML = [
-    ['pop.', e.pop], ['water', e.water], ['august high', e.heat],
-  ].map(([k, v]) => `<span class="era-item"><b>${k}</b> ${v}</span>`).join('')
+  // The tag is not decoration. These numbers sit in the same band as the real
+  // ones on the boards, and without it a reader has no way to tell a town the
+  // story made up from a figure somebody measured.
+  strip.innerHTML = '<span class="era-tag">imagined</span>'
+    + [['pop.', e.pop], ['water', e.water], ['august high', e.heat]]
+      .map(([k, v]) => `<span class="era-item"><b>${k}</b> ${v}</span>`).join('')
     + `<span class="era-note">${e.note}</span>`;
 }
 

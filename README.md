@@ -81,6 +81,17 @@ The chart under it shows the waste more than doubling. Switch **Measured in**
 to *Share* and the diversion rate looks flat and healthy — 83, 83, 82, 85, 84 —
 which is the whole argument: a steady rate on a growing base.
 
+### 4d. Back at the start
+
+![The closing screen: a hexagon cartogram of planned megawatts by state beside two panels, one saying the future was invented and one saying what is still undecided](docs/img/closing-screen.png)
+
+Reading the last board opens the way out of the story. It puts the reader back
+in 2026, says plainly that the hundred years were a guess, and carries the one
+genuinely hopeful number in the dataset: **93% of the capacity is filed but not
+built**. One hexagon per state, all the same size, because the decisions it is
+about happen one jurisdiction at a time. Clicking a hexagon filters the map at
+the top of the page, and vice versa.
+
 ### 5. The billboard is the chart
 
 Not a picture of one, and not a door to an overlay. Hover a bar out in the
@@ -163,6 +174,8 @@ workflow afterwards and the site goes up at the link at the top of this file.
 9. **2076:** read the plank over the board, then the chart under it. Switch
    **Measured in** to *Share* and watch the problem appear to go away
 10. **2126:** click **As filed** on the board and watch Amazon jump to the top
+11. Take the way out, and pick a state on the cartogram — the map at the top of
+    the page has moved with you
 
 ---
 
@@ -242,6 +255,21 @@ way we found to say so.
 
 Google is not the industry. It is the one hyperscaler that publishes an audited
 split like this, which is why the title names it and the caption says it twice.
+
+**Viz 5 · "Most of it is still a drawing"** — the closing screen
+
+A hexagon cartogram of planned capacity: one equal hexagon per state, shaded
+by planned megawatts on a square-rooted domain. Equal area is the argument —
+the subject is rezonings, hearings and rate cases, and those happen one
+jurisdiction at a time whatever a state's acreage.
+
+Hex positions are derived rather than hand-typed: each state's real centroid
+is projected with the same `albersUsa` the start screen uses and assigned the
+free cell closest to it, so the arrangement follows the geography and cannot
+quietly be wrong in a way nobody checks.
+
+**This is the linked view.** It shares `selectedState` with the start screen's
+choropleth in both directions.
 
 ---
 

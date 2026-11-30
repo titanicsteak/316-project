@@ -69,6 +69,7 @@ listing the ranking in order, so the chart is still reachable without WebGL.
 | `js/store.js` | the one selection state every view derives from |
 | `js/palette.js` | colour tokens and a WCAG contrast self-check, logged on boot |
 | `js/viz/map.js` | Viz 1, the start screen choropleth |
+| `js/viz/hexmap.js` | Viz 5, the closing screen cartogram and the story's last beat |
 | `js/viz/energy.js` | Viz 3, the 2051 board: projected electricity consumption |
 | `js/viz/waste.js` | Viz 4, the 2076 board: Google data centre waste, diverted against disposed |
 | `js/viz/companies.js` | Viz 2, the 2126 board, as one self-contained SVG with its own hit map |
@@ -108,11 +109,20 @@ never pretends to be the whole set. "Clear selection" is the way back.
 **Coordination.** Screen 1 is four views off one `selectedState`: the
 choropleth, the site overlay, the detail panel and the ranked list all move
 together, and the caption recounts so a filtered view never claims to be the
-whole set. An earlier version of the 2076 board was a second US map sharing
-that same selection across the two screens. It was cut: the dot layer was
-encoded identically to screen 1's and the two read as the same map twice, which
-is a worse failure than losing a linked view. The site map is written up as a
-draft in `docs/additional-visualization-drafts.md`.
+whole set. The closing screen's cartogram joins the same selection across
+screens, in both directions.
+
+An earlier version of the 2076 board was a second geographic US map sharing
+that selection. It was cut: its dot layer was encoded identically to screen
+1's and the two read as the same map twice. The cartogram is the replacement -
+same linked selection, nothing in common visually.
+
+**The ending.** The road used to stop at 2126 with a dead town and no way on,
+which is the overwhelm-to-inaction failure and the opposite of the storyboard's
+last frame. Reading the final board now opens a closing screen: back in 2026,
+the invented century named as invented, and 93% of the capacity still unpoured
+with two concrete places that gets decided. Two, not twenty - a long list of
+options is its own kind of overwhelm.
 
 **The world lies and the data does not.** The plank over each billboard is the
 owning company's voice and gets more pleased with itself as the town empties:
