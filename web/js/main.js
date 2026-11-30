@@ -18,14 +18,14 @@
 
 import { checkContrast } from './palette.js';
 import { renderMap } from './viz/map.js';
-import { renderHexmap } from './viz/hexmap.js?v=8';
+import { renderHexmap } from './viz/hexmap.js?v=10';
 import { createBoardChart, leadingCompany } from './viz/companies.js';
 // Versioned so a browser holding an older copy is forced to refetch. Bump the
 // number (here and on main.js in index.html) whenever these files change.
-import { createEnergyBoard } from './viz/energy.js?v=8';
-import { createWasteBoard } from './viz/waste.js?v=8';
-import { createLevel } from './world/level.js?v=8';
-import { THEMES } from './world/themes.js?v=8';
+import { createEnergyBoard } from './viz/energy.js?v=10';
+import { createWasteBoard } from './viz/waste.js?v=10';
+import { createLevel } from './world/level.js?v=10';
+import { THEMES } from './world/themes.js?v=10';
 
 const el = (id) => document.getElementById(id);
 

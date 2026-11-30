@@ -24,7 +24,10 @@
 const TOWER = { x: 22, z: 84 };
 const LAWN = { x: -16, z: 95 };
 const PIPE = { x: -11, z: 62 };
-const SIGN = { x: 11, z: 44 };
+// Kept well up the road from the billboard. At z=44 it sat directly in the
+// sightline of the billboard's own legs as you walked in, and a steel pillar
+// cut straight through the last line of the notice.
+const SIGN = { x: 13, z: 60 };
 
 /**
  * The ground each piece needs to itself. `spot()` in level.js refuses to place
@@ -35,7 +38,7 @@ export const WATER_CLEARINGS = [
   { ...TOWER, r: 10 },
   { ...LAWN, r: 14 },
   { ...PIPE, r: 7 },
-  { ...SIGN, r: 6 },
+  { ...SIGN, r: 7 },
 ];
 
 export function buildWaterStory(ctx, W) {
@@ -264,21 +267,51 @@ export function buildWaterStory(ctx, W) {
   // ------------------------------------------------------- the price sign
   {
     const sy = groundHeight(SIGN.x, SIGN.z);
+    const TILT = -0.55;                 // the face is angled toward the road
+    const FACE_W = 6.2;
+    const FACE_H = 4.0;
+    const LEG_H = 3.0;
+
+    // The face's own axes in world space. The legs and the backing board are
+    // placed along these rather than along world x/z: offsetting the backing
+    // board in world z put it beside the sign instead of behind it, and the
+    // legs ended up standing in front of the text.
+    const ax = { x: Math.cos(TILT), z: -Math.sin(TILT) };   // along the face
+    const nz = { x: Math.sin(TILT), z: Math.cos(TILT) };    // out of the face
+
     const tex = signTexture(THREE, W.notice, W.signBg, W.signInk, W.signAlert);
+    // The face sits ON TOP of the legs, not over them. It used to be centred
+    // low enough that both legs crossed the bottom third of the board, which
+    // is exactly where the last line of the notice is printed.
+    const faceY = sy + LEG_H + FACE_H / 2;
+
     const face = new THREE.Mesh(
-      new THREE.PlaneGeometry(5.2, 3.4),
+      new THREE.PlaneGeometry(FACE_W, FACE_H),
       new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }),
     );
-    face.position.set(SIGN.x, sy + 3.3, SIGN.z);
-    face.rotation.y = -0.55;
+    face.position.set(SIGN.x, faceY, SIGN.z);
+    face.rotation.y = TILT;
     group.add(face);
-    const back = face.clone();
-    back.material = dark;
-    back.position.z -= 0.06;
+
+    // A solid backing a hair behind the face, so the notice is not see-through
+    // from the road and has a visible edge.
+    const back = new THREE.Mesh(
+      new THREE.PlaneGeometry(FACE_W + 0.24, FACE_H + 0.24), dark,
+    );
+    back.position.set(SIGN.x - nz.x * 0.07, faceY, SIGN.z - nz.z * 0.07);
+    back.rotation.y = TILT;
     group.add(back);
-    [-1.9, 1.9].forEach((dx) => {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 3.4, 6), metal);
-      leg.position.set(SIGN.x + dx * Math.cos(0.55), sy + 1.7, SIGN.z + dx * Math.sin(0.55));
+
+    [-2.3, 2.3].forEach((dx) => {
+      const leg = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.11, 0.13, LEG_H, 6), metal,
+      );
+      leg.position.set(
+        SIGN.x + dx * ax.x - nz.x * 0.16,
+        sy + LEG_H / 2,
+        SIGN.z + dx * ax.z - nz.z * 0.16,
+      );
+      leg.castShadow = true;
       group.add(leg);
     });
 
@@ -289,7 +322,7 @@ export function buildWaterStory(ctx, W) {
         new THREE.SphereGeometry(0.2, 8, 6),
         new THREE.MeshBasicMaterial({ color: 0xff4422 }),
       );
-      bulb.position.set(SIGN.x, sy + 5.3, SIGN.z);
+      bulb.position.set(SIGN.x, faceY + FACE_H / 2 + 0.5, SIGN.z);
       group.add(bulb);
       const glow = new THREE.PointLight(0xff4422, 0, 16, 2);
       glow.position.copy(bulb.position);
@@ -322,17 +355,17 @@ function signTexture(THREE, lines, bg, ink, alert) {
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   const n = lines.length;
-  const lead = (c.height - 80) / n;
+  const lead = (c.height - 92) / n;
   lines.forEach((ln, i) => {
     const big = i === 1;
     g.fillStyle = big && alert ? '#FF6A4A' : ink;
-    g.font = `700 ${big ? 104 : 48}px "Courier New", monospace`;
-    let size = big ? 104 : 48;
+    let size = big ? 96 : 52;
+    g.font = `700 ${size}px "Courier New", monospace`;
     while (g.measureText(ln).width > c.width - 90 && size > 18) {
       size -= 4;
       g.font = `700 ${size}px "Courier New", monospace`;
     }
-    g.fillText(ln, c.width / 2, 48 + lead * (i + 0.5));
+    g.fillText(ln, c.width / 2, 54 + lead * (i + 0.5));
   });
 
   const tex = new THREE.CanvasTexture(c);
