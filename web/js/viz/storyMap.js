@@ -222,8 +222,8 @@ export async function createStoryMap(root) {
     if (!d) return null;
     if (step === 'growth') {
       return `<strong>${d.state_name}</strong>`
-        + `${signed(d.growth_vs_national)} pts vs national`
-        + `<small>${signed(d.estab_growth_pct)}% growth, ${fmt(d.estabs_2022)} → ${fmt(d.estabs_2025)} establishments`
+        + `${signed(d.estab_growth_pct)}% growth`
+        + `<small>${fmt(d.estabs_2022)} → ${fmt(d.estabs_2025)} establishments`
         + `${d.small_base ? '<br>tiny 2022 base: left out of the colour' : ''}</small>`;
     }
     if (step === 'status') {

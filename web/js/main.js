@@ -18,7 +18,7 @@
  */
 
 import { checkContrast } from './palette.js?v=18';
-import { createStoryMap } from './viz/storyMap.js?v=19';
+import { createStoryMap } from './viz/storyMap.js?v=20';
 import { renderHexmap } from './viz/hexmap.js?v=18';
 import { createBoardChart, leadingCompany } from './viz/companies.js?v=18';
 // Versioned so a browser holding an older copy is forced to refetch. Bump the
