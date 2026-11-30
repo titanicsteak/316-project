@@ -1,7 +1,8 @@
 /**
  * Screen machine and the jumps between them.
  *
- * Screen 1 is the start screen: the map, and a button. After that the reader
+ * Screen 1 is the start screen: five scroll-snapped slides (title, then a
+ * sticky map shown one layer at a time, then the button). After that the reader
  * travels down one road three times, each further into the future and each
  * worse than the last:
  *
@@ -17,7 +18,7 @@
  */
 
 import { checkContrast } from './palette.js?v=18';
-import { renderMap } from './viz/map.js?v=18';
+import { createStoryMap } from './viz/storyMap.js?v=19';
 import { renderHexmap } from './viz/hexmap.js?v=18';
 import { createBoardChart, leadingCompany } from './viz/companies.js?v=18';
 // Versioned so a browser holding an older copy is forced to refetch. Bump the
@@ -124,6 +125,9 @@ function showScreen(name) {
     node.classList.toggle('is-active', k === name);
   });
   document.body.dataset.screen = name;
+  // On <html> too: scroll snapping lives on the root scroller, and only the
+  // slides on the start screen should snap.
+  document.documentElement.dataset.screen = name;
 }
 
 const built = new Map();     // level index -> { world, canvas }
@@ -189,12 +193,14 @@ async function init() {
   // console at the Judge step, not swallowed.
   console.table(checkContrast());
 
-  await renderMap(el('map-root'));
+  const storyMap = await createStoryMap(el('map-root'));
+  setupSlides(storyMap);
   leader = await leadingCompany();
 
   buildRail();
   markRail(-1);
   document.body.dataset.screen = 'present';
+  document.documentElement.dataset.screen = 'present';
 
   el('btn-leap').addEventListener('click', () => travelTo(0));
   el('btn-back').addEventListener('click', goPresent);
@@ -206,6 +212,40 @@ async function init() {
   // The closing screen is built once, up front: it is the last beat of the
   // story and it must not make the reader wait at the end of the road.
   await renderHexmap(el('hex-root'));
+}
+
+/**
+ * The start screen's slides. Whichever slide crosses the middle of the
+ * viewport is the current one: it lights its dot in the side nav, and if it
+ * is one of the map slides it tells the sticky map which layer to show.
+ */
+function setupSlides(storyMap) {
+  const slides = [...screens.present.querySelectorAll('.slide')];
+  const nav = el('slide-dots');
+  const dots = slides.map((slide, n) => {
+    const b = document.createElement('button');
+    b.className = 'slide-dot';
+    b.type = 'button';
+    b.setAttribute('aria-label', `Slide ${n + 1}: ${slide.dataset.label}`);
+    b.title = slide.dataset.label;
+    b.addEventListener('click', () => slide.scrollIntoView({ behavior: 'smooth' }));
+    nav.appendChild(b);
+    return b;
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const n = slides.indexOf(e.target);
+      dots.forEach((d, k) => {
+        d.classList.toggle('is-on', k === n);
+        if (k === n) d.setAttribute('aria-current', 'step');
+        else d.removeAttribute('aria-current');
+      });
+      if (e.target.dataset.step) storyMap.setStep(e.target.dataset.step);
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  slides.forEach((s) => observer.observe(s));
 }
 
 /** Build a level once: its board, its canvas, its world. */

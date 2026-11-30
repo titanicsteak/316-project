@@ -792,6 +792,222 @@ body[data-screen="after"] .leap-after { display: flex; }
 .story { margin-top: 22px; }
 .story .kicker { margin-bottom: 0; }
 
+/* ---------------------------------------------------- start screen slides
+   Five full-screen slides that snap as the reader scrolls. On the middle
+   three the map is sticky and the text cards scroll past beside it, so the
+   picture changes one layer at a time instead of all at once. */
+
+html[data-screen="present"] { scroll-snap-type: y mandatory; }
+#screen-present { --rail-h: 60px; --card-w: min(36vw, 440px); }
+
+.slide {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--rail-h) + 24px) 32px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.slide-inner { width: 100%; max-width: 1100px; margin: 0 auto; }
+
+/* 1 · title */
+.slide-title h1 {
+  margin: 0 0 18px;
+  font-size: clamp(48px, 9vw, 112px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+.slide-title .hook-q { font-size: clamp(16px, 2.2vw, 24px); }
+.title-by { margin: 30px 0 0; font-size: 15px; color: var(--ink-dim); }
+
+.scroll-cue {
+  position: absolute;
+  left: 50%; bottom: 26px;
+  transform: translateX(-50%);
+  margin: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.scroll-cue span { font-size: 20px; animation: cue 1.8s ease-in-out infinite; }
+@keyframes cue {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+
+/* 2-4 · the sticky map, with the cards scrolling over its left side */
+.scrolly { position: relative; }
+
+.scrolly-graphic {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: calc(var(--rail-h) + 20px) 40px 24px calc(var(--card-w) + 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.story-map { width: 100%; max-width: 980px; }
+.story-figure { position: relative; margin: 0; }
+.story-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--rail-h) - 60px);
+}
+.story-state { transition: filter 120ms ease; }
+.story-state:hover { filter: brightness(1.25); }
+.story-dots path { cursor: help; }
+
+.scrolly-steps {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  pointer-events: none;      /* let the map underneath take the pointer */
+}
+.step { align-items: flex-start; }
+.step-card {
+  pointer-events: auto;
+  width: var(--card-w);
+  padding: 24px 26px;
+  background: rgba(22, 27, 34, 0.94);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+}
+.step-card h2 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.step-card p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.55; color: #C7D1DB; }
+.step-card p:last-child { margin-bottom: 0; }
+.step-card strong { color: var(--ink); }
+.step-card .step-kicker {
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.step-card .step-tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--control-ink);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+.step-card .step-tag-big {
+  padding: 8px 20px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.step-card .step-note {
+  font-size: 13px;
+  color: var(--ink-dim);
+  border-left: 2px solid var(--rule);
+  padding-left: 10px;
+}
+.key { display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; }
+.key-planned { border: 2px solid #E69F00; border-radius: 50%; }
+.key-operating { background: #0072B2; border-radius: 2px; }
+
+.map-tip {
+  position: absolute;
+  z-index: 5;
+  max-width: 260px;
+  padding: 8px 11px;
+  background: rgba(10, 13, 17, 0.95);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  pointer-events: none;
+}
+.map-tip strong { display: block; margin-bottom: 2px; font-size: 14px; }
+.map-tip small { display: block; margin-top: 3px; font-size: 12px; color: var(--ink-dim); }
+
+/* 5 · the way forward */
+.slide-leap { text-align: center; }
+.slide-leap .slide-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+.slide-leap .kicker {
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(24px, 3.2vw, 38px);
+  line-height: 1.22;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.slide-leap .leap-btn-hero { padding: 26px 60px; }
+.slide-leap .leap-btn-hero .leap-main { font-size: clamp(20px, 2.4vw, 28px); }
+.slide-leap .leap-btn-hero .leap-sub { font-size: 14px; }
+.slide-leap .credits { margin-top: 24px; }
+
+/* the slide dots */
+.slide-dots {
+  position: fixed;
+  right: 18px; top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.slide-dot {
+  width: 10px; height: 10px;
+  padding: 0;
+  border: 1px solid var(--ink-dim);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+.slide-dot:hover { border-color: var(--ink); }
+.slide-dot:focus-visible { outline: 2px solid var(--control); outline-offset: 3px; }
+.slide-dot.is-on { background: var(--accent); border-color: var(--accent); transform: scale(1.35); }
+
+/* Narrow screens: the map sits at the top, the card slides up underneath. */
+@media (max-width: 900px) {
+  #screen-present { --rail-h: 54px; }
+  .slide { padding-left: 16px; padding-right: 16px; }
+  .scrolly-graphic { padding: calc(var(--rail-h) + 12px) 12px 0; align-items: flex-start; }
+  .story-svg { max-height: 52svh; }
+  .step { justify-content: flex-end; align-items: stretch; padding-bottom: 24px; }
+  .step-card { width: 100%; padding: 18px; }
+  .step-card p { font-size: 14.5px; }
+  .slide-dots { right: 5px; gap: 10px; }
+  .slide-leap .leap-btn-hero { padding: 20px 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue span { animation: none; }
+}
+
 /* ---------------------------------------------------- narrow screens
    Last in the file on purpose. These rules override declarations of the same
    specificity defined above them, and when this block sat higher up the hero

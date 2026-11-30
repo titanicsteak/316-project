@@ -84,7 +84,8 @@ the board for the year you are standing in is exposed to a screen reader.
 | `js/main.js` | the three screens, the road's three stops, and the jumps between them |
 | `js/store.js` | the one selection state every view derives from |
 | `js/palette.js` | colour tokens (the data dictionary and the shared board scheme) and a WCAG contrast self-check, logged on boot |
-| `js/viz/map.js` | Viz 1, the start screen choropleth |
+| `js/viz/storyMap.js` | Viz 1, the start screen's sticky map, shown one layer per slide: growth, status, capacity |
+| `js/viz/map.js` | the earlier all-in-one interactive version of Viz 1 (controls, detail panel, ranked list); not currently loaded |
 | `js/viz/energy.js` | Viz 3, the 2051 board: projected electricity consumption |
 | `js/viz/waste.js` | Viz 4, the 2076 board: Google data centre waste, diverted against disposed |
 | `js/viz/companies.js` | Viz 2, the 2126 board: which companies operate the most data centres |
