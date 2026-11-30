@@ -11,7 +11,7 @@
  * `build` may return `{ update(dt, t) }` for anything that moves.
  */
 
-import { PALETTE } from '../palette.js';
+import { PALETTE } from '../palette.js?v=14';
 
 const W = PALETTE.waste;
 
@@ -227,7 +227,7 @@ export const garden = {
     grime: 0.08, weather: false,
     colors: {
       panel: '#F5F2E7', ink: '#1E3A29', dim: '#5A7262', rule: '#A9BBA6',
-      land: '#D9DFCF', accent: '#2F8F4E', accentInk: '#FFFFFF',
+      land: '#D9DFCF',
     },
   },
 
@@ -413,7 +413,7 @@ export const sprawl = {
     // and the old dark panel sank into it; paper is what reads at distance.
     colors: {
       panel: '#DAD7CC', ink: '#22262A', dim: '#5B615F', rule: '#A8ACA3',
-      land: '#BFC3B8', accent: '#9A6B16', accentInk: '#FFFFFF',
+      land: '#BFC3B8',
     },
   },
 

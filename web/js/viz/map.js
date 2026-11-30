@@ -21,7 +21,7 @@
  *   bar length      whichever measure is selected, zero baseline
  */
 
-import { PALETTE } from '../palette.js';
+import { PALETTE } from '../palette.js?v=14';
 import * as store from '../store.js';
 
 const M = { t: 16, r: 16, b: 16, l: 16 };
@@ -97,7 +97,7 @@ export async function renderMap(root) {
   // Okabe-Ito orange, and on an orange ramp the biggest states swallowed their
   // own dots. Purple also stays clear of the operating squares' blue under
   // both deuteranopia and protanopia.
-  const mwColor = d3.scaleSequentialSqrt(d3.interpolatePurples)
+  const mwColor = d3.scaleSequentialSqrt(PALETTE.power)
     .domain([0, d3.max(states, (d) => d.mw_planned)]);
 
   // Area proportional to MW: sqrt scale, both ends anchored at zero (§3).
@@ -208,7 +208,8 @@ export async function renderMap(root) {
       .join(
         (enter) => {
           const g = enter.append('g').attr('class', 'site');
-          g.append('path');
+          g.append('path').attr('class', 'casing');
+          g.append('path').attr('class', 'mark');
           g.append('title');
           return g;
         })
@@ -216,17 +217,30 @@ export async function renderMap(root) {
       .each(function (d) {
         const r = Math.max(2.2, radius(d.capacity_mw || 0));
         const planned = d.status === 'Planned';
-        d3.select(this).select('path')
+        // Shape carries status as well as hue: a planned site is a ring,
+        // an operating site is a filled square. Survives greyscale (§6).
+        const shape = planned
+          ? d3.symbol(d3.symbolCircle, Math.PI * r * r)()
+          : d3.symbol(d3.symbolSquare, Math.PI * r * r * 0.8)();
+        const strokeW = planned ? 1.35 : 0.7;
+        // A dark casing under each operating square. The growth ramp's blue
+        // end is close to the squares' blue, so without it they vanished into
+        // below-average states. Planned rings go without: they are open, so
+        // the state shows through them anyway.
+        d3.select(this).select('path.casing')
           .attr('vector-effect', 'non-scaling-stroke')
-          // Shape carries status as well as hue: a planned site is a ring,
-          // an operating site is a filled square. Survives greyscale (§6).
-          .attr('d', planned
-            ? d3.symbol(d3.symbolCircle, Math.PI * r * r)()
-            : d3.symbol(d3.symbolSquare, Math.PI * r * r * 0.8)())
+          .attr('d', shape)
+          .attr('fill', 'none')
+          .attr('stroke', planned ? 'none' : PALETTE.present.bg)
+          .attr('stroke-width', strokeW + 1.8)
+          .attr('opacity', d.capacity_mw ? 0.85 : 0.4);
+        d3.select(this).select('path.mark')
+          .attr('vector-effect', 'non-scaling-stroke')
+          .attr('d', shape)
           .attr('fill', planned ? 'none' : PALETTE.status.Operating)
           .attr('fill-opacity', planned ? 0 : 0.8)
           .attr('stroke', PALETTE.status[d.status] ?? '#fff')
-          .attr('stroke-width', planned ? 1.35 : 0.7)
+          .attr('stroke-width', strokeW)
           .attr('opacity', d.capacity_mw ? 0.92 : 0.45);
         d3.select(this).select('title').text(
           `${d.name}\n${d.company ?? 'operator not recorded'}\n`

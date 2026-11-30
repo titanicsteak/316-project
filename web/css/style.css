@@ -11,6 +11,10 @@
   --ink-dim: #9BA7B4;
   --rule: #2A313B;
   --accent: #E69F00;
+  /* Page controls keep the amber accent. Their own token, so they can be
+     restyled without touching the amber that marks planned totals. */
+  --control: var(--accent);
+  --control-ink: #140E00;   /* text on a filled control */
   --blue: #0072B2;
   --no-data: #30363D;
 
@@ -111,7 +115,7 @@ figcaption strong { color: var(--ink); }
   cursor: pointer;
   transition: opacity 140ms ease, filter 140ms ease;
 }
-.state:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.state:focus-visible { outline: 2px solid var(--control); outline-offset: 1px; }
 .state.is-hovered { filter: brightness(1.22); }
 .state.is-selected { stroke: var(--ink); stroke-width: 1.6; }
 .state.is-dimmed { opacity: 0.38; }
@@ -166,17 +170,17 @@ figcaption strong { color: var(--ink); }
   transition: background 120ms ease, color 120ms ease;
 }
 .seg button:hover { background: var(--panel-2); color: var(--ink); }
-.seg button.is-on { background: var(--accent); color: #140E00; font-weight: 600; }
+.seg button.is-on { background: var(--control); color: var(--control-ink); font-weight: 600; }
 
-input[type="range"] { width: 100%; accent-color: var(--accent); }
+input[type="range"] { width: 100%; accent-color: var(--control); }
 
-output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+output { font-family: var(--mono); color: var(--control); font-weight: 600; }
 
 .check {
   display: flex; align-items: center; gap: 8px;
   font-size: 13px; color: var(--ink-dim); cursor: pointer;
 }
-.check input { accent-color: var(--accent); }
+.check input { accent-color: var(--control); }
 
 .reset {
   width: 100%;
@@ -189,7 +193,7 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   border-radius: 6px;
   cursor: pointer;
 }
-.reset:hover { border-color: var(--accent); color: var(--accent); }
+.reset:hover { border-color: var(--control); color: var(--control); }
 
 .detail h3, .ranked h3 {
   margin: 0 0 10px;
@@ -218,8 +222,9 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   font-size: 11.5px;
   margin-left: 4px;
 }
-.chip.up { background: rgba(230,159,0,0.17); color: var(--accent); }
-.chip.down { background: rgba(0,114,178,0.2); color: #6FB8E8; }
+/* Same ends as the growth ramp: red is growing, blue is shrinking. */
+.chip.up { background: rgba(214,96,77,0.2); color: #F4A582; }
+.chip.down { background: rgba(67,147,195,0.2); color: #92C5DE; }
 
 .warn {
   margin: 10px 0 0;
@@ -244,7 +249,7 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   font-size: 12px;
 }
 .bar-row:hover { background: var(--panel-2); }
-.bar-row.is-selected { background: var(--panel-2); outline: 1px solid var(--accent); }
+.bar-row.is-selected { background: var(--panel-2); outline: 1px solid var(--ink); }
 
 .bar-label { color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar-row:hover .bar-label, .bar-row.is-selected .bar-label { color: var(--ink); }
@@ -300,7 +305,7 @@ body[data-screen="after"] .leap-after { display: flex; }
   gap: 6px;
   padding: 13px 44px;
   background: linear-gradient(180deg, #E69F00, #C27E00);
-  color: #140E00;
+  color: var(--control-ink);
   border: 0;
   border-radius: 10px;
   cursor: pointer;
@@ -497,7 +502,7 @@ body[data-screen="after"] .leap-after { display: flex; }
   left: 50%; bottom: 36px;
   transform: translateX(-50%);
   background: linear-gradient(180deg, #E69F00, #C27E00);
-  color: #140E00;
+  color: var(--control-ink);
   border: 0;
   font: inherit; font-size: 22px; font-weight: 700;
   letter-spacing: -0.01em;
@@ -626,7 +631,7 @@ body[data-screen="after"] .leap-after { display: flex; }
   transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
 }
 .rail-stop:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
-.rail-stop:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rail-stop:focus-visible { outline: 2px solid var(--control); outline-offset: 2px; }
 
 .rail-year {
   font-family: var(--mono);
@@ -645,9 +650,9 @@ body[data-screen="after"] .leap-after { display: flex; }
 
 /* The year you are standing in, at four times the weight of the rest. */
 .rail-stop.is-now {
-  color: #140E00;
-  background: var(--accent);
-  border-color: var(--accent);
+  color: var(--control-ink);
+  background: var(--control);
+  border-color: var(--control);
   padding: 3px 18px;
 }
 .rail-stop.is-now .rail-year { font-size: 26px; letter-spacing: 0.02em; }
@@ -859,7 +864,7 @@ body[data-screen="after"] .leap-after { display: flex; }
 .hex polygon { transition: opacity 140ms ease, stroke 140ms ease; }
 .hex:hover polygon { stroke: var(--ink); stroke-width: 2.5; }
 .hex:focus-visible { outline: none; }
-.hex:focus-visible polygon { stroke: var(--accent); stroke-width: 3; }
+.hex:focus-visible polygon { stroke: var(--control); stroke-width: 3; }
 
 .hex-label {
   font-family: var(--mono);

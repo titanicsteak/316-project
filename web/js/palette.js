@@ -18,7 +18,48 @@
  * of red-green. Checked in-browser with CDP vision emulation.
  */
 
+/**
+ * The colour dictionary, built from the data up. Single amounts (TWh,
+ * tonnes, facility counts) are already carried by length or position, so they
+ * get NO hue. Colour is spent only where it has to distinguish something, and
+ * each hue keeps one meaning on every screen and every board:
+ *
+ *   planned    orange      a planned site; the planned totals on screen
+ *   operating  blue        a built, operating site
+ *   power      purples     how much power: MW shading on the map and the
+ *                          hexmap, and the electricity line on the 2051 board
+ *   cost       vermillion  the bad part: waste sent to landfill, and the
+ *                          2126 ownership board
+ *
+ * Everything else is neutral: the board's own ink and greys. SELECTION IS
+ * NEVER A HUE - a picked mark gets an ink outline and the rest dim. Page
+ * controls keep the amber accent (css --control).
+ *
+ * Planned and operating are the spine of the story (93% is still unbuilt),
+ * so no other two-way split borrows that pair: diverted waste is neutral, not
+ * blue, because "diverted" does not mean "operating".
+ *
+ * The three hues drawn together on the map - purple shading, orange rings,
+ * blue squares - were picked to stay apart, including under deuteranopia and
+ * protanopia. The growth view's red/blue ramp does share a blue with the
+ * operating squares, so those squares carry a dark casing (map.js).
+ */
+const DATA = {
+  planned: '#E69F00',    // Okabe-Ito orange
+  operating: '#0072B2',  // Okabe-Ito blue
+  power: '#54278F',      // Purples, 8th of 9: lines and text on light paper
+  powerPale: '#BCBDDC',  // Purples, 4th of 9: a part of the same total
+  cost: '#D55E00',       // Okabe-Ito vermillion
+};
+
 export const PALETTE = {
+  data: DATA,
+
+  // --- sequential: how much power --------------------------------------------
+  // The same ramp wherever MW is shaded, so the start screen and the closing
+  // hexmap cannot disagree about what a shade means.
+  power: (t) => d3.interpolatePurples(t),
+
   // --- diverging: growth relative to the national trend --------------------
   // d3.interpolateRdBu runs blue -> red, so we read it backwards: red = above
   // the national average (building faster), blue = below it.
@@ -26,11 +67,11 @@ export const PALETTE = {
   divergingName: 'RdBu, reversed',
 
   // --- nominal: build status -----------------------------------------------
-  // Okabe-Ito. Orange and blue, the pair furthest apart under both common
-  // forms of colour-vision deficiency.
+  // Straight from the dictionary. Orange and blue are also the pair furthest apart
+  // under both common forms of colour-vision deficiency.
   status: {
-    Planned: '#E69F00',    // Okabe-Ito orange
-    Operating: '#0072B2',  // Okabe-Ito blue
+    Planned: DATA.planned,
+    Operating: DATA.operating,
   },
 
   // --- screen 1: the clean "present day" briefing --------------------------
@@ -85,10 +126,14 @@ export function checkContrast() {
     ['ink on panel', p.ink, p.panel],
     ['accent on panel', p.accent, p.panel],
   ];
-  const rows = pairs.map(([label, fg, bg]) => ({
-    pair: label, ratio: +contrast(fg, bg).toFixed(2),
-    passesAA: contrast(fg, bg) >= 4.5,
-  }));
+  // Site marks sit on the dark page, and are held to the 3:1 non-text floor.
+  // (The purples and vermillion are drawn on light board paper, not here.)
+  const marks = ['planned', 'operating'].map((k) => [`${k} mark on bg`, DATA[k], p.bg, 3]);
+  const rows = pairs.map(([label, fg, bg]) => [label, fg, bg, 4.5]).concat(marks)
+    .map(([label, fg, bg, floor]) => ({
+      pair: label, ratio: +contrast(fg, bg).toFixed(2),
+      passesAA: contrast(fg, bg) >= floor,
+    }));
   if (rows.some((r) => !r.passesAA)) console.warn('contrast below AA', rows);
   return rows;
 }

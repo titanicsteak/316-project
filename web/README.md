@@ -174,6 +174,26 @@ zero. Planned megawatts is unsigned and right-skewed, so it gets a
 by bending the palette. Build status is nominal with two levels, so two Okabe-Ito
 hues. No rainbow anywhere. Legend ends are labelled in words as well as numbers.
 
+**One colour dictionary across every chart, built from the data up.**
+Single amounts (TWh, tonnes, facility counts) are already carried by length or
+position, so they get no hue. Colour is spent only where it has to tell things
+apart, and each hue means one thing everywhere (`PALETTE.data` in
+`js/palette.js`):
+
+| hue | means | where |
+|---|---|---|
+| orange | planned | planned site rings; the planned totals on screen |
+| blue | operating | operating site squares |
+| purples | how much power | MW shading on the map and hexmap; the 2051 electricity line (losses paler, same hue) |
+| vermillion | the bad part | landfill on the 2076 board; the 2126 ownership bars |
+
+Everything else is neutral ink, including diverted waste ("diverted" does not
+mean "operating", so it does not borrow the blue). Selection is an ink
+outline, never a hue. Page controls keep the amber accent (`--control` in the
+stylesheet). Operating squares have a dark casing: the growth ramp's blue end
+is close to the operating blue, and the squares used to vanish into
+below-average states. Planned rings are open, so they need none.
+
 ### What the checklist cannot tell us
 
 Whether a reader who has never seen the map gets "growth and scale come apart"

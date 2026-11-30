@@ -30,11 +30,14 @@
  *                                   truncated axis is the oldest lie in the book
  *   line style    measured/projected the whole series is a projection, and the
  *                                   line is dashed from the first year to say so
- *   band          losses            fill between delivered and total
- *   accent        the year you are  one marker, not a rainbow
+ *   colour        power (purples)   delivered line dark, losses band pale:
+ *                                   one hue, because both are amounts of the
+ *                                   same power. Dashes, not hue, say projected
+ *   ink marker    the year you are  annotation, so neutral ink, never a hue
  *                 standing in
  */
 
+import { PALETTE } from '../palette.js?v=14';
 import * as store from '../store.js';
 
 export const BOARD_W = 1600;
@@ -49,7 +52,8 @@ const M = { t: 300, r: 210, b: 196, l: 150 };
  * @param {object} o
  * @param {number} o.year    the year the board is posted in
  * @param {string} o.place   town name for the eyebrow
- * @param {object} o.colors  { panel, ink, dim, rule, accent, accentInk }
+ * @param {object} o.colors  { panel, ink, dim, rule } - chrome only; the
+ *                            data hues come from PALETTE.data
  */
 export async function createEnergyBoard({ year, place, colors }) {
   const C = colors;
@@ -164,10 +168,11 @@ export async function createEnergyBoard({ year, place, colors }) {
         .y1((d) => y(U.total(d)));
       gPlot.append('path')
         .attr('d', band(rows))
-        .attr('fill', C.accent).attr('fill-opacity', 0.16);
+        .attr('fill', PALETTE.data.powerPale).attr('fill-opacity', 0.6);
       gPlot.append('path')
         .attr('d', lineTotal(rows))
-        .attr('fill', 'none').attr('stroke', C.accent).attr('stroke-width', 4)
+        .attr('fill', 'none').attr('stroke', PALETTE.data.power).attr('stroke-width', 3)
+        .attr('stroke-opacity', 0.55)
         .attr('stroke-dasharray', '14 9');
 
       // Hidden while the reader is scrubbing: the readout lands in the same
@@ -188,9 +193,12 @@ export async function createEnergyBoard({ year, place, colors }) {
 
     // The entire series is a forecast, so the entire line is dashed. A solid
     // segment here would claim a measurement that does not exist.
+    // Purple: this is an amount of power, the same thing the MW shading on
+    // the map measures. The losses are part of the same total, so they are the
+    // same hue, paler.
     gPlot.append('path')
       .attr('d', lineDelivered(rows))
-      .attr('fill', 'none').attr('stroke', C.ink).attr('stroke-width', 5)
+      .attr('fill', 'none').attr('stroke', PALETTE.data.power).attr('stroke-width', 5)
       .attr('stroke-dasharray', '20 10')
       .attr('stroke-linecap', 'round');
 
@@ -198,15 +206,15 @@ export async function createEnergyBoard({ year, place, colors }) {
     gPlot.append('line')
       .attr('x1', x(edge.year)).attr('x2', x(edge.year))
       .attr('y1', M.t - 26).attr('y2', BOARD_H - M.b)
-      .attr('stroke', C.accent).attr('stroke-width', 3).attr('stroke-opacity', 0.55);
+      .attr('stroke', C.ink).attr('stroke-width', 3).attr('stroke-opacity', 0.4);
     gPlot.append('circle')
       .attr('cx', x(edge.year))
       .attr('cy', y(withLosses ? U.total(edge) : U.delivered(edge)))
-      .attr('r', 11).attr('fill', C.accent)
+      .attr('r', 11).attr('fill', C.ink)
       .attr('stroke', C.panel).attr('stroke-width', 4);
     gPlot.append('text')
       .attr('x', x(edge.year)).attr('y', M.t - 38).attr('text-anchor', 'end')
-      .attr('fill', C.accent).attr('font-family', MONO).attr('font-size', 20)
+      .attr('fill', C.ink).attr('font-family', MONO).attr('font-size', 20)
       .attr('font-weight', 700)
       .text(`PROJECTION ENDS · ${edge.year}`);
 
@@ -319,11 +327,11 @@ export async function createEnergyBoard({ year, place, colors }) {
       const on = current === value;
       g.append('rect')
         .attr('x', cx).attr('y', y).attr('width', w).attr('height', 46).attr('rx', 6)
-        .attr('fill', on ? C.accent : 'none')
-        .attr('stroke', on ? C.accent : C.rule).attr('stroke-width', 2);
+        .attr('fill', on ? C.ink : 'none')
+        .attr('stroke', on ? C.ink : C.rule).attr('stroke-width', 2);
       g.append('text')
         .attr('x', cx + w / 2).attr('y', y + 30).attr('text-anchor', 'middle')
-        .attr('fill', on ? C.accentInk : C.dim)
+        .attr('fill', on ? C.panel : C.dim)
         .attr('font-size', 21).attr('font-weight', on ? 650 : 400)
         .text(text);
       hotspots.push({ x: cx, y, w, h: 46, click: () => onPick(value) });

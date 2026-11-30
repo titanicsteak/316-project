@@ -24,9 +24,15 @@
  * Channels (§3):
  *   bar length / bubble area   facilities      zero-anchored, sqrt for area
  *   bar position               rank            sorted by value, not by name
- *   colour                     rank 1 / hover  one accent, not a rainbow
+ *   colour                     all marks       vermillion (dictionary
+ *                                              "cost"): who ends up owning
+ *                                              the town is the cost here.
+ *                                              Rank 1 is carried by its
+ *                                              bold ink label, not a hue
+ *   ink outline                hover           selection is never a hue
  */
 
+import { PALETTE } from '../palette.js?v=14';
 import * as store from '../store.js';
 
 export const BOARD_W = 1600;
@@ -37,8 +43,6 @@ const INK = '#F6E7D2';
 const DIM = '#C3A985';
 const RULE = '#6B5236';
 const PANEL = '#17100A';
-const ACCENT = '#F0A93C';
-const BASE = '#8A7256';
 
 const MONO = '"Courier New", monospace';
 const SANS = 'Inter, "Helvetica Neue", Arial, sans-serif';
@@ -159,7 +163,9 @@ export async function createBoardChart() {
         .attr('width', x(d.facilities) - x(0))
         .attr('height', y.bandwidth())
         .attr('rx', 3)
-        .attr('fill', d.company === top1 ? ACCENT : BASE)
+        .attr('fill', PALETTE.data.cost)
+        .attr('stroke', s.selectedCompany === d.company ? INK : 'none')
+        .attr('stroke-width', 4)
         .attr('opacity', dim ? 0.3 : 1);
 
       gMarks.append('text')
@@ -208,7 +214,6 @@ export async function createBoardChart() {
   }
 
   function bubbles(rows, s) {
-    const top1 = rows[0].company;
     gAxis.selectAll('*').remove();
     gMarks.selectAll('*').remove();
 
@@ -230,7 +235,9 @@ export async function createBoardChart() {
     nodes.forEach((d) => {
       gMarks.append('circle')
         .attr('cx', d.x).attr('cy', d.y).attr('r', d.r)
-        .attr('fill', d.company === top1 ? ACCENT : BASE)
+        .attr('fill', PALETTE.data.cost)
+        .attr('stroke', s.selectedCompany === d.company ? INK : 'none')
+        .attr('stroke-width', 4)
         .attr('opacity', !s.selectedCompany || s.selectedCompany === d.company ? 0.95 : 0.26);
 
       // Light ink with a dark halo. Dark ink on a dark fill failed 4.5:1
@@ -274,8 +281,8 @@ export async function createBoardChart() {
       const on = current === value;
       g.append('rect')
         .attr('x', cx).attr('y', y).attr('width', w).attr('height', 46).attr('rx', 6)
-        .attr('fill', on ? ACCENT : 'none')
-        .attr('stroke', on ? ACCENT : RULE).attr('stroke-width', 2);
+        .attr('fill', on ? INK : 'none')
+        .attr('stroke', on ? INK : RULE).attr('stroke-width', 2);
       g.append('text')
         .attr('x', cx + w / 2).attr('y', y + 30).attr('text-anchor', 'middle')
         .attr('fill', on ? '#1B1206' : DIM)

@@ -33,10 +33,11 @@
  *                             ramp the start screen uses for the same column,
  *                             so the two cannot disagree about what a colour
  *                             means
- *   hex outline    selection  one accent, never a second hue
+ *   hex outline    selection  ink, never a hue (palette.js dictionary)
  *   label          state code position, so colour is never the only signal
  */
 
+import { PALETTE } from '../palette.js?v=14';
 import * as store from '../store.js';
 
 const COLS = 12;
@@ -100,7 +101,7 @@ export async function renderHexmap(root) {
   const svgW = PAD.l * 2 + COLS * W + R;
   const svgH = PAD.t * 2 + ROWS * H + H / 2;
 
-  const mwColor = d3.scaleSequentialSqrt(d3.interpolatePurples)
+  const mwColor = d3.scaleSequentialSqrt(PALETTE.power)
     .domain([0, d3.max(placed, (d) => d.mw_planned || 0)]);
 
   root.innerHTML = `
@@ -202,7 +203,7 @@ export async function renderHexmap(root) {
 
     cells.select('polygon')
       .attr('fill', (d) => ((d.mw_planned || 0) > 0 ? mwColor(d.mw_planned) : 'var(--no-data)'))
-      .attr('stroke', (d) => (d.state === sel ? 'var(--accent)' : 'var(--bg)'))
+      .attr('stroke', (d) => (d.state === sel ? 'var(--ink)' : 'var(--bg)'))
       .attr('stroke-width', (d) => (d.state === sel ? 3 : 1.5))
       .attr('opacity', (d) => {
         // Dimmed, not erased. At 0.34 the purple ramp stopped being readable

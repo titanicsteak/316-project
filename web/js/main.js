@@ -16,16 +16,20 @@
  * always knows when they are standing even after the warp has faded.
  */
 
-import { checkContrast } from './palette.js';
-import { renderMap } from './viz/map.js';
-import { renderHexmap } from './viz/hexmap.js?v=10';
-import { createBoardChart, leadingCompany } from './viz/companies.js';
+import { checkContrast } from './palette.js?v=14';
+import { renderMap } from './viz/map.js?v=14';
+import { renderHexmap } from './viz/hexmap.js?v=14';
+import { createBoardChart, leadingCompany } from './viz/companies.js?v=14';
 // Versioned so a browser holding an older copy is forced to refetch. Bump the
-// number (here and on main.js in index.html) whenever these files change.
-import { createEnergyBoard } from './viz/energy.js?v=10';
-import { createWasteBoard } from './viz/waste.js?v=10';
-import { createLevel } from './world/level.js?v=10';
-import { THEMES } from './world/themes.js?v=10';
+// number everywhere it appears (index.html, here, level.js, and every import
+// of palette.js) whenever any of these files change. A module left
+// unversioned stays cached, and if a newer file needs something it lacks the
+// whole module graph fails and no chart draws. Every importer of a module must
+// use the same query string, or the browser loads two separate copies.
+import { createEnergyBoard } from './viz/energy.js?v=14';
+import { createWasteBoard } from './viz/waste.js?v=14';
+import { createLevel } from './world/level.js?v=14';
+import { THEMES } from './world/themes.js?v=14';
 
 const el = (id) => document.getElementById(id);
 

@@ -29,13 +29,13 @@
  * Channels (<-> critique checklist s3):
  *   x position   year               band scale, 2020-2024
  *   y length     tonnes or share    stacked, ZERO baseline both ways
- *   colour       disposed/diverted  Okabe-Ito orange / blue, the same two
- *                                   hues status uses on the other screens
+ *   colour       disposed/diverted  vermillion (cost) against the board's
+ *                                   neutral ink: landfill is the only hue
  *   label        the total          printed above the bar so it is never
  *                                   estimated off an axis
  */
 
-import { PALETTE } from '../palette.js';
+import { PALETTE } from '../palette.js?v=14';
 import * as store from '../store.js';
 
 export const BOARD_W = 1600;
@@ -46,11 +46,12 @@ const SANS = 'Inter, "Helvetica Neue", Arial, sans-serif';
 
 const M = { t: 296, r: 150, b: 214, l: 170 };
 
-const DISPOSED = PALETTE.status.Planned;    // Okabe-Ito orange
-const DIVERTED = PALETTE.status.Operating;  // Okabe-Ito blue
+const DISPOSED = PALETTE.data.cost;  // the bad part, and the only hue here
 
 export async function createWasteBoard({ year, place, colors }) {
   const C = colors;
+  // Diverted is neutral: it is the board's own ink, at reduced strength.
+  const DIVERTED = C.dim;
   const [rows, meta] = await Promise.all([
     d3.csv('data/google_dc_waste.csv', d3.autoType),
     d3.json('data/google_dc_waste_meta.json'),
@@ -271,11 +272,11 @@ export async function createWasteBoard({ year, place, colors }) {
       const on = current === value;
       g.append('rect')
         .attr('x', cx).attr('y', y).attr('width', w).attr('height', 46).attr('rx', 6)
-        .attr('fill', on ? C.accent : 'none')
-        .attr('stroke', on ? C.accent : C.rule).attr('stroke-width', 2);
+        .attr('fill', on ? C.ink : 'none')
+        .attr('stroke', on ? C.ink : C.rule).attr('stroke-width', 2);
       g.append('text')
         .attr('x', cx + w / 2).attr('y', y + 30).attr('text-anchor', 'middle')
-        .attr('fill', on ? C.accentInk : C.dim)
+        .attr('fill', on ? C.panel : C.dim)
         .attr('font-size', 21).attr('font-weight', on ? 650 : 400)
         .text(text);
       hotspots.push({ x: cx, y, w, h: 46, click: () => onPick(value) });
