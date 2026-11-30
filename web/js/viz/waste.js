@@ -29,13 +29,13 @@
  * Channels (<-> critique checklist s3):
  *   x position   year               band scale, 2020-2024
  *   y length     tonnes or share    stacked, ZERO baseline both ways
- *   colour       disposed/diverted  vermillion (cost) against the board's
- *                                   neutral ink: landfill is the only hue
+ *   colour       disposed/diverted  the growth map's red / blue (RdBu),
+ *                                   so the first screen's colours carry on
  *   label        the total          printed above the bar so it is never
  *                                   estimated off an axis
  */
 
-import { PALETTE } from '../palette.js?v=14';
+import { PALETTE } from '../palette.js?v=18';
 import * as store from '../store.js';
 
 export const BOARD_W = 1600;
@@ -46,12 +46,11 @@ const SANS = 'Inter, "Helvetica Neue", Arial, sans-serif';
 
 const M = { t: 296, r: 150, b: 214, l: 170 };
 
-const DISPOSED = PALETTE.data.cost;  // the bad part, and the only hue here
+const DISPOSED = PALETTE.data.growthRed;   // the growth map's red
+const DIVERTED = PALETTE.data.growthBlue;  // and its blue
 
 export async function createWasteBoard({ year, place, colors }) {
   const C = colors;
-  // Diverted is neutral: it is the board's own ink, at reduced strength.
-  const DIVERTED = C.dim;
   const [rows, meta] = await Promise.all([
     d3.csv('data/google_dc_waste.csv', d3.autoType),
     d3.json('data/google_dc_waste_meta.json'),
@@ -106,18 +105,20 @@ export async function createWasteBoard({ year, place, colors }) {
       .attr('letter-spacing', 3)
       .text(`${place.toUpperCase()} · A CLEANER TOMORROW · POSTED ${year}`);
 
+    // Both views state their finding in the title (§1, §5). The tonnes one
+    // is computed, so it cannot drift from the bars.
+    const pileWord = pileGrowth >= 1.98 ? 'doubled' : `rose ${d3.format('.1f')(pileGrowth)}x`;
     wrap(gHead, share
       ? 'The share of data centre waste kept out of landfill barely moved'
-      : 'How much solid waste does a data centre fleet leave behind?',
+      : `The waste Google's data centres burned or buried ${pileWord}, ${first.year} to ${last.year}`,
     { x: 48, y: 104, width: 1030, size: 42, weight: 650, fill: C.ink, lead: 48 });
 
     wrap(gHead, share
       ? `${meta.rate_first}% diverted in ${first.year}, ${meta.rate_last}% in ${last.year}. `
         + 'Read as a rate the fleet looks steady. Switch to tonnes: the pile it is a '
         + `share of grew ${d3.format('.1f')(last.total_t / first.total_t)} times over in the same five years.`
-      : `Google's data centres, ${first.year} to ${last.year}. Total waste went `
-        + `${d3.format(',')(first.total_t)} to ${d3.format(',')(last.total_t)} tonnes, and the part that still `
-        + `went to landfill or an incinerator ${pileGrowth >= 1.98 ? 'doubled' : `rose ${d3.format('.1f')(pileGrowth)}x`}, `
+      : `Total waste went ${d3.format(',')(first.total_t)} to ${d3.format(',')(last.total_t)} tonnes, `
+        + `and the part that went to landfill or an incinerator `
         + `${d3.format(',')(first.disposed_t)} to ${d3.format(',')(last.disposed_t)}.`,
     { x: 48, y: 180, width: 1030, size: 23, fill: C.dim, lead: 29 });
 
@@ -171,7 +172,7 @@ export async function createWasteBoard({ year, place, colors }) {
           .attr('x', x(d.year) + x.bandwidth() / 2)
           .attr('y', base - segH / 2).attr('dy', '0.35em')
           .attr('text-anchor', 'middle')
-          .attr('fill', '#1A1206').attr('font-size', 20).attr('font-weight', 600)
+          .attr('fill', PALETTE.present.bg).attr('font-size', 20).attr('font-weight', 600)
           .attr('font-family', MONO).attr('opacity', dim ? 0.5 : 1)
           .text(share ? `${d3.format('.0f')(ds)}%` : d3.format(',')(d.disposed_t));
       }
@@ -272,11 +273,11 @@ export async function createWasteBoard({ year, place, colors }) {
       const on = current === value;
       g.append('rect')
         .attr('x', cx).attr('y', y).attr('width', w).attr('height', 46).attr('rx', 6)
-        .attr('fill', on ? C.ink : 'none')
-        .attr('stroke', on ? C.ink : C.rule).attr('stroke-width', 2);
+        .attr('fill', on ? C.control : 'none')
+        .attr('stroke', on ? C.control : C.rule).attr('stroke-width', 2);
       g.append('text')
         .attr('x', cx + w / 2).attr('y', y + 30).attr('text-anchor', 'middle')
-        .attr('fill', on ? C.panel : C.dim)
+        .attr('fill', on ? C.controlInk : C.dim)
         .attr('font-size', 21).attr('font-weight', on ? 650 : 400)
         .text(text);
       hotspots.push({ x: cx, y, w, h: 46, click: () => onPick(value) });

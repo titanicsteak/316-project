@@ -24,25 +24,21 @@
  * Channels (§3):
  *   bar length / bubble area   facilities      zero-anchored, sqrt for area
  *   bar position               rank            sorted by value, not by name
- *   colour                     all marks       vermillion (dictionary
- *                                              "cost"): who ends up owning
- *                                              the town is the cost here.
- *                                              Rank 1 is carried by its
- *                                              bold ink label, not a hue
- *   ink outline                hover           selection is never a hue
+ *   colour                     rank 1          the growth map's red;
+ *                                              every other company is ink.
+ *                                              Rank 1 is the company the
+ *                                              town is named after
+ *   dark outline               hover           selection is never a hue
  */
 
-import { PALETTE } from '../palette.js?v=14';
+import { PALETTE } from '../palette.js?v=18';
 import * as store from '../store.js';
 
 export const BOARD_W = 1600;
 export const BOARD_H = 900;
 
-// The board is lit by a dying sun, so the chart runs warm.
-const INK = '#F6E7D2';
-const DIM = '#C3A985';
-const RULE = '#6B5236';
-const PANEL = '#17100A';
+// The same printed sheet as every other billboard (palette.js).
+const { ink: INK, dim: DIM, rule: RULE, panel: PANEL, control: CONTROL, controlInk: CONTROL_INK } = PALETTE.board;
 
 const MONO = '"Courier New", monospace';
 const SANS = 'Inter, "Helvetica Neue", Arial, sans-serif';
@@ -136,7 +132,7 @@ export async function createBoardChart() {
         : 'Nothing is merged here, so one company can appear more than once. ')
       + '99 facilities have no recorded operator and are excluded. '
       + 'Source: datacentermap.com via ringmast4r/Global-Data-Center-Map.',
-    { x: 48, y: BOARD_H - 88, width: BOARD_W - 96, size: 20, fill: '#D8BF9B', lead: 26 });
+    { x: 48, y: BOARD_H - 88, width: BOARD_W - 96, size: 20, fill: DIM, lead: 26 });
 
     desc.text(rows.map((d, i) => `${i + 1}. ${d.company}, ${d.facilities} facilities`).join('; '));
     onChange();
@@ -163,8 +159,10 @@ export async function createBoardChart() {
         .attr('width', x(d.facilities) - x(0))
         .attr('height', y.bandwidth())
         .attr('rx', 3)
-        .attr('fill', PALETTE.data.cost)
-        .attr('stroke', s.selectedCompany === d.company ? INK : 'none')
+        .attr('fill', d.company === top1 ? PALETTE.data.growthRed : INK)
+        // Ink and red are both light on the dark board, so the hover outline
+        // is the panel colour: it reads as a dark inset line on the bar.
+        .attr('stroke', s.selectedCompany === d.company ? PANEL : 'none')
         .attr('stroke-width', 4)
         .attr('opacity', dim ? 0.3 : 1);
 
@@ -214,6 +212,7 @@ export async function createBoardChart() {
   }
 
   function bubbles(rows, s) {
+    const top1 = rows[0].company;
     gAxis.selectAll('*').remove();
     gMarks.selectAll('*').remove();
 
@@ -235,8 +234,10 @@ export async function createBoardChart() {
     nodes.forEach((d) => {
       gMarks.append('circle')
         .attr('cx', d.x).attr('cy', d.y).attr('r', d.r)
-        .attr('fill', PALETTE.data.cost)
-        .attr('stroke', s.selectedCompany === d.company ? INK : 'none')
+        .attr('fill', d.company === top1 ? PALETTE.data.growthRed : INK)
+        // Ink and red are both light on the dark board, so the hover outline
+        // is the panel colour: it reads as a dark inset line on the bar.
+        .attr('stroke', s.selectedCompany === d.company ? PANEL : 'none')
         .attr('stroke-width', 4)
         .attr('opacity', !s.selectedCompany || s.selectedCompany === d.company ? 0.95 : 0.26);
 
@@ -281,11 +282,11 @@ export async function createBoardChart() {
       const on = current === value;
       g.append('rect')
         .attr('x', cx).attr('y', y).attr('width', w).attr('height', 46).attr('rx', 6)
-        .attr('fill', on ? INK : 'none')
-        .attr('stroke', on ? INK : RULE).attr('stroke-width', 2);
+        .attr('fill', on ? CONTROL : 'none')
+        .attr('stroke', on ? CONTROL : RULE).attr('stroke-width', 2);
       g.append('text')
         .attr('x', cx + w / 2).attr('y', y + 30).attr('text-anchor', 'middle')
-        .attr('fill', on ? '#1B1206' : DIM)
+        .attr('fill', on ? CONTROL_INK : DIM)
         .attr('font-size', 21).attr('font-weight', on ? 650 : 400)
         .text(text);
       hotspots.push({ x: cx, y, w, h: 46, click: () => onPick(value) });

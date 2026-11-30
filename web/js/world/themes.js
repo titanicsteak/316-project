@@ -11,7 +11,7 @@
  * `build` may return `{ update(dt, t) }` for anything that moves.
  */
 
-import { PALETTE } from '../palette.js?v=14';
+import { PALETTE } from '../palette.js?v=18';
 
 const W = PALETTE.waste;
 
@@ -221,14 +221,11 @@ export const garden = {
 
   board: {
     frame: '#EAE4D4', back: '#CFC7B3', legs: '#8C969B',
-    plankBg: '#2F5D3A', plankInk: '#F3F0E2',
+    plankBg: PALETTE.board.plankBg, plankInk: PALETTE.board.plankInk,
     signBg: '#2F5D3A', signInk: '#F3F0E2',
     lamp: 0xfff2d6, lampIntensity: 4,
     grime: 0.08, weather: false,
-    colors: {
-      panel: '#F5F2E7', ink: '#1E3A29', dim: '#5A7262', rule: '#A9BBA6',
-      land: '#D9DFCF',
-    },
+    colors: PALETTE.board,
   },
 
   particles: { count: 520, color: 0xfffbd8, size: 0.2, opacity: 0.75, vy: 0.25, sway: 0.5, height: 16 },
@@ -405,16 +402,11 @@ export const sprawl = {
 
   board: {
     frame: '#55595D', back: '#3D4145', legs: '#6A6E72',
-    plankBg: '#2E3236', plankInk: '#E9D9A6',
+    plankBg: PALETTE.board.plankBg, plankInk: PALETTE.board.plankInk,
     signBg: '#3A3D33', signInk: '#F0E6B8', signLean: 0.03,
     lamp: 0xffe6b0, lampIntensity: 6,
     grime: 0.5, weather: true,
-    // A printed quarterly report pinned to the board. The corridor is dim
-    // and the old dark panel sank into it; paper is what reads at distance.
-    colors: {
-      panel: '#DAD7CC', ink: '#22262A', dim: '#5B615F', rule: '#A8ACA3',
-      land: '#BFC3B8',
-    },
+    colors: PALETTE.board,
   },
 
   particles: { count: 1200, color: 0xd6cfb4, size: 0.26, opacity: 0.45, vy: -0.6, sway: 0.2, height: 28 },
@@ -586,7 +578,7 @@ export const wasteland = {
 
   board: {
     frame: '#4A3A2A', back: '#3A2D20', legs: W.rust,
-    plankBg: '#3A2A1A', plankInk: '#F6DFB8',
+    plankBg: PALETTE.board.plankBg, plankInk: PALETTE.board.plankInk,
     signBg: '#2B2118', signInk: W.ink, signLean: -0.06,
     lamp: 0xffc98a, lampIntensity: 8,
     grime: 1, weather: true,

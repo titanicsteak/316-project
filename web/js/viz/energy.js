@@ -30,14 +30,14 @@
  *                                   truncated axis is the oldest lie in the book
  *   line style    measured/projected the whole series is a projection, and the
  *                                   line is dashed from the first year to say so
- *   colour        power (purples)   delivered line dark, losses band pale:
+ *   colour        power (purples)   delivered line light, losses band dim:
  *                                   one hue, because both are amounts of the
  *                                   same power. Dashes, not hue, say projected
  *   ink marker    the year you are  annotation, so neutral ink, never a hue
  *                 standing in
  */
 
-import { PALETTE } from '../palette.js?v=14';
+import { PALETTE } from '../palette.js?v=18';
 import * as store from '../store.js';
 
 export const BOARD_W = 1600;
@@ -52,7 +52,7 @@ const M = { t: 300, r: 210, b: 196, l: 150 };
  * @param {object} o
  * @param {number} o.year    the year the board is posted in
  * @param {string} o.place   town name for the eyebrow
- * @param {object} o.colors  { panel, ink, dim, rule } - chrome only; the
+ * @param {object} o.colors  PALETTE.board - chrome only; the
  *                            data hues come from PALETTE.data
  */
 export async function createEnergyBoard({ year, place, colors }) {
@@ -134,15 +134,22 @@ export async function createEnergyBoard({ year, place, colors }) {
       .attr('letter-spacing', 3)
       .text(`${place.toUpperCase()} · POWERING PROGRESS · POSTED ${year}`);
 
-    wrap(gHead, 'Projected electricity consumption by data centres',
-      { x: 48, y: 104, width: 1040, size: 42, weight: 650, fill: C.ink, lead: 48 });
-
+    // The title states the finding (§1, §5), computed from the rows so it
+    // cannot drift from the line. Each view has its own: the losses view is a
+    // reframing, and its finding is the share that never arrives.
     const growth = d3.format('.1f')(U.delivered(last) / U.delivered(first));
+    const lostPct = d3.format('.0f')(
+      ((U.total(last) - U.delivered(last)) / U.total(last)) * 100);
+    wrap(gHead, withLosses
+      ? `${lostPct}% of the energy for data centres in ${last.year} is lost before it arrives`
+      : `Data centres are projected to use ${growth} times as much electricity by ${last.year}`,
+    { x: 48, y: 104, width: 1040, size: 42, weight: 650, fill: C.ink, lead: 48 });
+
     wrap(gHead, withLosses
       ? `Delivered to the building, plus the energy burned at the power station to make it. `
-        + `Together they reach ${U.say(U.total(last))} a year by ${last.year}.`
+        + `Together they reach ${U.say(U.total(last))} a year by ${last.year}, on the official projection.`
       : `${U.say(U.delivered(first))} a year in ${first.year}, `
-        + `${U.say(U.delivered(last))} by ${last.year}. ${growth} times as much, on the official projection.`,
+        + `${U.say(U.delivered(last))} by ${last.year}, on the official projection.`,
     { x: 48, y: 196, width: 1040, size: 23, fill: C.dim, lead: 29 });
 
     // --------------------------------------------------------------- controls
@@ -168,7 +175,7 @@ export async function createEnergyBoard({ year, place, colors }) {
         .y1((d) => y(U.total(d)));
       gPlot.append('path')
         .attr('d', band(rows))
-        .attr('fill', PALETTE.data.powerPale).attr('fill-opacity', 0.6);
+        .attr('fill', PALETTE.data.powerDim).attr('fill-opacity', 0.45);
       gPlot.append('path')
         .attr('d', lineTotal(rows))
         .attr('fill', 'none').attr('stroke', PALETTE.data.power).attr('stroke-width', 3)
@@ -327,11 +334,11 @@ export async function createEnergyBoard({ year, place, colors }) {
       const on = current === value;
       g.append('rect')
         .attr('x', cx).attr('y', y).attr('width', w).attr('height', 46).attr('rx', 6)
-        .attr('fill', on ? C.ink : 'none')
-        .attr('stroke', on ? C.ink : C.rule).attr('stroke-width', 2);
+        .attr('fill', on ? C.control : 'none')
+        .attr('stroke', on ? C.control : C.rule).attr('stroke-width', 2);
       g.append('text')
         .attr('x', cx + w / 2).attr('y', y + 30).attr('text-anchor', 'middle')
-        .attr('fill', on ? C.panel : C.dim)
+        .attr('fill', on ? C.controlInk : C.dim)
         .attr('font-size', 21).attr('font-weight', on ? 650 : 400)
         .text(text);
       hotspots.push({ x: cx, y, w, h: 46, click: () => onPick(value) });
