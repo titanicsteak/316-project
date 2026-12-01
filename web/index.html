@@ -6,40 +6,121 @@
 <title>Data Center Town</title>
 <meta name="description" content="Where in the US are data centres being built fastest, and who ends up owning the place.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🏜️</text></svg>">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=24">
 <script src="vendor/d3.v7.min.js"></script>
 <script src="vendor/topojson-client.min.js"></script>
 </head>
 <body>
 
-<!-- ======================= SCREEN 1 · the briefing ======================= -->
-<section id="screen-present" class="screen is-active">
-  <div class="wrap">
-    <p class="eyebrow">CSC316 · Data centres and the race for land and power</p>
+<!-- =================== the time rail, on every screen ===================
+     The reader is walking through a hundred years. The one thing they should
+     never have to hunt for is which year they are standing in, so the rail is
+     fixed to the top of the viewport on both screens and never scrolls away. -->
+<nav id="timerail" class="timerail" aria-label="Timeline"></nav>
+<div id="erastrip" class="erastrip" hidden></div>
 
-    <div class="hook">
+<!-- ======================= SCREEN 1 · the briefing ======================= -->
+<!-- Told as five full-screen slides that snap as the reader scrolls. On the
+     three middle slides the map is sticky: it stays put and changes what it
+     shows, one layer per slide, while the text scrolls past beside it. -->
+<section id="screen-present" class="screen is-active">
+  <nav class="slide-dots" id="slide-dots" aria-label="Slides"></nav>
+
+  <!-- 1 · title -->
+  <section class="slide slide-title" data-label="Title">
+    <div class="slide-inner">
+      <p class="eyebrow">CSC316 · Data centres and the race for land and power</p>
       <h1>Data Center Town</h1>
       <p class="hook-q">Where in the US are data centres being built the fastest?</p>
+      <p class="title-by">Owen Lo, Evan White, Kaiyang Chang and Iftekhar Khaled</p>
+    </div>
+    <p class="scroll-cue" aria-hidden="true">Scroll <span>&darr;</span></p>
+  </section>
+
+  <!-- 2-4 · the sticky map -->
+  <div class="scrolly">
+    <div class="scrolly-graphic">
+      <div id="map-root" class="story-map"></div>
     </div>
 
-    <div id="map-root" class="viz-root"></div>
+    <div class="scrolly-steps">
+      <section class="slide step" data-step="growth" data-label="Growth">
+        <div class="step-card">
+          <p class="step-kicker">1 · Growth</p>
+          <p class="step-tag">Growth vs national <span data-fact="national-growth">+26.7%</span></p>
+          <h2>Where is the industry growing fastest?</h2>
+          <p>Computing-infrastructure businesses grew
+            <strong data-fact="national-growth">+26.7%</strong> across the US from
+            <span data-fact="growth-window">Q1 2022 to Q1 2025</span>.
+            Red states grew faster than that, blue states slower.</p>
+          <p>Fastest: <strong data-fact="top-growth">…</strong>.</p>
+          <p class="step-note">Hatched states had fewer than 150 establishments in
+            2022, where a handful of openings swings the percentage, so they are left
+            out of the colour.</p>
+        </div>
+      </section>
 
-    <div class="story">
-      <p>
-        <strong>235,357 megawatts</strong> of planned capacity against
-        <strong>16,364</strong> operating today. Not a forecast: sites with names,
-        owners and coordinates, already filed.
-      </p>
-      <p class="kicker">Somebody will own all of this. Somebody already does.</p>
-    </div>
+      <section class="slide step" data-step="status" data-label="Status">
+        <div class="step-card">
+          <p class="step-kicker">2 · Status</p>
+          <h2><span data-fact="site-count">1,376</span> sites, built and still to come</h2>
+          <p>Every mark is a real site at its real coordinates.</p>
+          <p><span class="key key-planned" aria-hidden="true"></span>
+            <strong data-fact="planned-count">784</strong> orange rings are
+            <strong>planned</strong>.</p>
+          <p><span class="key key-operating" aria-hidden="true"></span>
+            <strong data-fact="operating-count">592</strong> blue squares are
+            already <strong>operating</strong>.</p>
+        </div>
+      </section>
 
-    <div class="leap">
-      <button id="btn-leap" class="leap-btn">
-        <span class="leap-main">Let's go 100 years into the future</span>
-        <span class="leap-sub">and see how it turned out</span>
-      </button>
+      <section class="slide step" data-step="capacity" data-label="Capacity">
+        <div class="step-card">
+          <p class="step-kicker">3 · Capacity</p>
+          <p class="step-tag step-tag-big"><span data-fact="planned-mw">235,357</span> MW</p>
+          <h2>Where the power is going</h2>
+          <p>That is how much capacity is already filed and planned, against
+            <strong><span data-fact="operating-mw">16,364</span> MW</strong>
+            running today. Not a forecast: sites with names, owners and coordinates.</p>
+          <p>Size each site by its megawatts and the map changes:
+            <strong data-fact="top-mw">…</strong> hold
+            <span data-fact="top-mw-share">…</span> of it.</p>
+          <p data-if-fact="both" hidden>Only <strong data-fact="both">…</strong>
+            ranks near the top for both growth and power.</p>
+        </div>
+      </section>
     </div>
   </div>
+
+  <!-- 5 · the way forward -->
+  <!-- Laid out like the title slide, and revealed one line at a time when the
+       slide arrives (see .reveal in the CSS), so it never lands all at once. -->
+  <section class="slide slide-leap" data-label="Into the future">
+    <div class="slide-inner">
+      <p class="eyebrow reveal">2026 · the pipeline is filed</p>
+      <h2 class="leap-head reveal">Somebody will own all of this.</h2>
+      <p class="hook-q reveal">Somebody already does.</p>
+      <div class="reveal">
+        <button id="btn-leap" class="leap-btn leap-btn-hero">
+          <span class="leap-main">Let's go 25 years into the future</span>
+          <span class="leap-sub">and see how it turns out</span>
+        </button>
+      </div>
+    </div>
+    <footer class="slide-credits reveal">
+      <div class="credits">
+      <p><strong>By</strong> Owen Lo, Evan White, Kaiyang Chang and Iftekhar Khaled · CSC316</p>
+      <p><strong>Data</strong>
+        <a href="https://github.com/ringmast4r/Global-Data-Center-Map" target="_blank" rel="noopener">datacentermap.com via ringmast4r/Global-Data-Center-Map</a> ·
+        <a href="https://www.bls.gov/cew/" target="_blank" rel="noopener">BLS QCEW, NAICS 518</a> ·
+        <a href="https://www.eia.gov/outlooks/aeo/tables_ref.php" target="_blank" rel="noopener">EIA Annual Energy Outlook 2026</a> ·
+        Google 2025 Environmental Report ·
+        <a href="https://github.com/topojson/us-atlas" target="_blank" rel="noopener">us-atlas</a>.
+        The towns, their populations and prices are invented; only the charts carry data.
+      </p>
+      </div>
+    </footer>
+  </section>
 </section>
 
 <!-- ======================= TRANSITION ======================= -->
@@ -48,21 +129,39 @@
   <div class="warp-year" id="warp-year">2026</div>
 </div>
 
-<!-- ======================= SCREEN 2 · the wasteland ======================= -->
+<!-- ======================= SCREEN 2 · the road into the future ======================= -->
+<!-- One canvas per level (2051, 2076, 2126) is added to #world-host as it is
+     first visited; only the current one is shown. -->
 <section id="screen-future" class="screen screen-future">
-  <canvas id="world"></canvas>
+  <div id="world-host"></div>
 
   <div class="hud">
     <div class="hud-left">
-      <span class="hud-year">2126</span>
       <span class="hud-place" id="hud-place"></span>
     </div>
-    <div class="hud-keys">
-      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk ·
-      <span class="hud-drag">drag</span> to look ·
-      <kbd>Shift</kbd> run
+  </div>
+
+  <!-- Shown centre-screen on the first arrival; once the reader has walked
+       for a few seconds it docks in the bottom-right corner and stays there
+       for every later year, so the controls are always a glance away. -->
+  <div class="controls-hint" id="controls-hint" aria-live="polite">
+    <div class="controls-row">
+      <span class="controls-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+      <span>walk</span>
     </div>
-    <button id="btn-back" class="hud-back">&larr; Back to 2026</button>
+    <div class="controls-row">
+      <span class="controls-keys"><kbd class="wide">Drag</kbd></span>
+      <span>look around</span>
+    </div>
+    <div class="controls-row">
+      <span class="controls-keys"><kbd class="wide">Shift</kbd></span>
+      <span>run</span>
+    </div>
+    <div class="controls-row">
+      <span class="controls-keys"><kbd class="wide">Click</kbd></span>
+      <span>the billboard to interact</span>
+    </div>
+    <p class="controls-goal">Walk down the road to the billboard</p>
   </div>
 
   <div class="prompt" id="billboard-prompt" hidden>
@@ -70,11 +169,121 @@
   </div>
 
   <button id="btn-goto" class="goto">Stand in front of the board</button>
+  <!-- Appears at the end of the road once the last board has been read. -->
+  <button id="btn-after" class="travel" hidden>None of this has happened yet &rarr;</button>
+  <!-- Appears bottom-centre once the reader has clicked the billboard. -->
+  <button id="btn-travel" class="travel" hidden>Travel on &rarr;</button>
 
-  <!-- The billboard's chart lives here and is painted onto the board in the
+  <!-- Each billboard's SVG lives here and is painted onto the board in the
        world. Kept in the DOM, off-screen, so it stays reachable to a screen
        reader and so the SVG can be serialised for the texture. -->
   <div id="board-source" class="offscreen"></div>
+</section>
+
+<!-- ============ SCREEN 3 · back in 2026, with the ending still open ======== -->
+<!-- Slides, built exactly like the start screen: a title, a statement, a
+     sticky hex map shown one layer per slide, and a closing slide that
+     reveals one line at a time. -->
+<section id="screen-after" class="screen">
+  <nav class="slide-dots" aria-label="Slides"></nav>
+
+  <!-- 1 · title -->
+  <section class="slide slide-title" data-label="Back at the start">
+    <div class="slide-inner">
+      <p class="eyebrow">2026 · and none of it is poured</p>
+      <h1>Back at the start</h1>
+      <p class="hook-q">A hundred years of that was one guess. This part is not.</p>
+    </div>
+    <p class="scroll-cue" aria-hidden="true">Scroll <span>&darr;</span></p>
+  </section>
+
+  <!-- 2 · the guess, one line at a time -->
+  <section class="slide slide-statement" data-label="The guess">
+    <div class="slide-inner">
+      <p class="eyebrow reveal">The road you just walked</p>
+      <h2 class="leap-head reveal">The last hundred years were a guess.</h2>
+      <p class="hook-q reveal">The billboards were not.</p>
+      <p class="statement-note reveal">The town, the price of water, the heat, the people
+        who left: invented, one way this could land. Every number on the boards is
+        published, and its source is named underneath it.</p>
+    </div>
+  </section>
+
+  <!-- 3-5 · the sticky hex map -->
+  <div class="scrolly">
+    <div class="scrolly-graphic">
+      <div id="hex-root" class="story-map"></div>
+    </div>
+
+    <div class="scrolly-steps">
+      <section class="slide step" data-step="operating" data-label="Running today">
+        <div class="step-card">
+          <p class="step-kicker">1 · Running today</p>
+          <p class="step-tag"><span data-fact="hex-operating">16,364</span> MW</p>
+          <h2>This is what is running</h2>
+          <p>Each state shaded by the data centre megawatts operating in it today.</p>
+          <p>One hexagon is one state, whatever its size, because a rezoning hearing in
+            Rhode Island is a rezoning hearing in Texas.</p>
+        </div>
+      </section>
+
+      <section class="slide step" data-step="planned" data-label="Filed">
+        <div class="step-card">
+          <p class="step-kicker">2 · Filed</p>
+          <p class="step-tag step-tag-big" data-fact="hex-unbuilt">93%</p>
+          <h2>Most of it is still a drawing</h2>
+          <p>Same scale, now shaded by what is filed and planned:
+            <strong><span data-fact="hex-planned">235,357</span> MW</strong>.</p>
+          <p><strong data-fact="hex-unbuilt">93%</strong> of the capacity in this story
+            has not been built.</p>
+        </div>
+      </section>
+
+      <section class="slide step" data-step="open" data-label="Still open">
+        <div class="step-card step-card-action">
+          <p class="step-kicker">3 · Still open</p>
+          <h2>What is actually still open</h2>
+          <p>A filed site still needs land, power and permission, and all three are
+            granted locally.</p>
+          <ul class="after-list">
+            <li><strong>Rezonings and site plans</strong> go to a county or municipal
+              board. Those meetings are public and usually sparsely attended.</li>
+            <li><strong>Who pays for the grid upgrade</strong> is decided in a state
+              utility rate case, and ratepayers can file comments in one.</li>
+          </ul>
+          <p class="step-pick" data-hex-pick>Click a state on the map to see what is filed there.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 6 · the end, one line at a time -->
+  <section class="slide slide-leap" data-label="Walk it again">
+    <div class="slide-inner">
+      <p class="eyebrow reveal">Two things, not twenty</p>
+      <h2 class="leap-head reveal">The road had one ending because somebody drew it.</h2>
+      <p class="hook-q reveal"><span data-fact="hex-unbuilt">93%</span> of the real thing has not been poured.</p>
+      <div class="reveal">
+        <button id="btn-restart" class="leap-btn leap-btn-hero">
+          <span class="leap-main">Walk it again</span>
+          <span class="leap-sub">back to 2026</span>
+        </button>
+      </div>
+    </div>
+    <footer class="slide-credits reveal">
+      <div class="credits">
+        <p><strong>By</strong> Owen Lo, Evan White, Kaiyang Chang and Iftekhar Khaled · CSC316</p>
+        <p><strong>Data</strong>
+          <a href="https://github.com/ringmast4r/Global-Data-Center-Map" target="_blank" rel="noopener">datacentermap.com via ringmast4r/Global-Data-Center-Map</a> ·
+          <a href="https://www.bls.gov/cew/" target="_blank" rel="noopener">BLS QCEW, NAICS 518</a> ·
+          <a href="https://www.eia.gov/outlooks/aeo/tables_ref.php" target="_blank" rel="noopener">EIA Annual Energy Outlook 2026</a> ·
+          Google 2025 Environmental Report ·
+          <a href="https://github.com/topojson/us-atlas" target="_blank" rel="noopener">us-atlas</a>.
+          The towns, their populations and prices are invented; only the charts carry data.
+        </p>
+      </div>
+    </footer>
+  </section>
 </section>
 
 <noscript>
@@ -84,6 +293,6 @@
   </p>
 </noscript>
 
-<script type="module" src="js/main.js"></script>
+<script type="module" src="js/main.js?v=24"></script>
 </body>
 </html>

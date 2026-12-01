@@ -11,7 +11,14 @@
   --ink-dim: #9BA7B4;
   --rule: #2A313B;
   --accent: #E69F00;
+  /* Controls are neutral: light ink with dark text. They used to be the
+     planned amber, which made every button look like it meant "planned". */
+  --control: #E6EDF3;
+  --control-hover: #FFFFFF;
+  --control-ink: #0E1116;   /* text on a filled control */
+  --control-glow: 230, 237, 243;
   --blue: #0072B2;
+  --no-data: #30363D;
 
   --waste-sky: #C8783C;
   --waste-ink: #F2E6D8;
@@ -39,7 +46,7 @@ body { overflow-x: hidden; }
 .wrap {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 40px 16px 96px;
+  padding: 78px 16px 104px;
 }
 
 .eyebrow {
@@ -48,27 +55,27 @@ body { overflow-x: hidden; }
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-dim);
-  margin: 0 0 24px;
+  margin: 0 0 10px;
 }
 
 /* ---------------------------------------------------- viz chrome */
 
-.viz-head { margin: 0 0 20px; }
+.viz-head { margin: 0 0 14px; }
 
 .viz-head h2 {
-  margin: 0 0 8px;
-  font-size: clamp(22px, 3.2vw, 34px);
-  line-height: 1.18;
+  margin: 0 0 6px;
+  font-size: clamp(20px, 2.5vw, 29px);
+  line-height: 1.14;
   letter-spacing: -0.015em;
   font-weight: 650;
-  max-width: 26ch;
+  max-width: 44ch;
 }
 
 .viz-head .sub {
   margin: 0;
-  max-width: 78ch;
-  font-size: 15px;
-  line-height: 1.55;
+  max-width: 96ch;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--ink-dim);
 }
 
@@ -86,6 +93,7 @@ body { overflow-x: hidden; }
 #map-svg {
   width: 100%;
   height: auto;
+  max-height: 48vh;
   display: block;
   background: var(--panel);
   border: 1px solid var(--rule);
@@ -109,7 +117,7 @@ figcaption strong { color: var(--ink); }
   cursor: pointer;
   transition: opacity 140ms ease, filter 140ms ease;
 }
-.state:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.state:focus-visible { outline: 2px solid var(--control); outline-offset: 1px; }
 .state.is-hovered { filter: brightness(1.22); }
 .state.is-selected { stroke: var(--ink); stroke-width: 1.6; }
 .state.is-dimmed { opacity: 0.38; }
@@ -164,17 +172,17 @@ figcaption strong { color: var(--ink); }
   transition: background 120ms ease, color 120ms ease;
 }
 .seg button:hover { background: var(--panel-2); color: var(--ink); }
-.seg button.is-on { background: var(--accent); color: #140E00; font-weight: 600; }
+.seg button.is-on { background: var(--control); color: var(--control-ink); font-weight: 600; }
 
-input[type="range"] { width: 100%; accent-color: var(--accent); }
+input[type="range"] { width: 100%; accent-color: var(--control); }
 
-output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+output { font-family: var(--mono); color: var(--control); font-weight: 600; }
 
 .check {
   display: flex; align-items: center; gap: 8px;
   font-size: 13px; color: var(--ink-dim); cursor: pointer;
 }
-.check input { accent-color: var(--accent); }
+.check input { accent-color: var(--control); }
 
 .reset {
   width: 100%;
@@ -187,7 +195,7 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   border-radius: 6px;
   cursor: pointer;
 }
-.reset:hover { border-color: var(--accent); color: var(--accent); }
+.reset:hover { border-color: var(--control); color: var(--control); }
 
 .detail h3, .ranked h3 {
   margin: 0 0 10px;
@@ -216,8 +224,9 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   font-size: 11.5px;
   margin-left: 4px;
 }
-.chip.up { background: rgba(230,159,0,0.17); color: var(--accent); }
-.chip.down { background: rgba(0,114,178,0.2); color: #6FB8E8; }
+/* Same ends as the growth ramp: red is growing, blue is shrinking. */
+.chip.up { background: rgba(214,96,77,0.2); color: #F4A582; }
+.chip.down { background: rgba(67,147,195,0.2); color: #92C5DE; }
 
 .warn {
   margin: 10px 0 0;
@@ -242,7 +251,7 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   font-size: 12px;
 }
 .bar-row:hover { background: var(--panel-2); }
-.bar-row.is-selected { background: var(--panel-2); outline: 1px solid var(--accent); }
+.bar-row.is-selected { background: var(--panel-2); outline: 1px solid var(--ink); }
 
 .bar-label { color: var(--ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bar-row:hover .bar-label, .bar-row.is-selected .bar-label { color: var(--ink); }
@@ -254,7 +263,7 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
 
 .story {
   max-width: 62ch;
-  margin: 48px auto 0;
+  margin: 26px auto 0;
   font-size: 17px;
   line-height: 1.65;
   color: #C7D1DB;
@@ -271,33 +280,50 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   padding-left: 16px;
 }
 
-.leap { display: flex; justify-content: center; margin-top: 44px; }
+/* Docked. The call to action used to sit under the map, which meant the one
+   control the whole piece depends on was the one thing you had to scroll to
+   find. It is pinned to the bottom of the viewport on the start screen now. */
+.leap {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 55;
+  display: flex;
+  justify-content: center;
+  padding: 26px 16px 16px;
+  background: linear-gradient(180deg, rgba(14,17,22,0) 0%, rgba(14,17,22,0.97) 46%, #0E1116 100%);
+  pointer-events: none;
+}
+.leap > * { pointer-events: auto; }
+body[data-screen="future"] .leap,
+body[data-screen="after"] .leap { display: none; }
 
 .leap-btn {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 20px 44px;
-  background: linear-gradient(180deg, #E69F00, #C27E00);
-  color: #140E00;
+  gap: 6px;
+  padding: 13px 44px;
+  background: var(--control);
+  color: var(--control-ink);
   border: 0;
   border-radius: 10px;
   cursor: pointer;
   font: inherit;
-  box-shadow: 0 0 0 0 rgba(230,159,0,0.5);
-  transition: transform 160ms ease, box-shadow 400ms ease;
-  animation: pulse 2.6s ease-out infinite;
+  box-shadow: 0 0 0 0 rgba(var(--control-glow), 0.5);
+  transition: transform 160ms ease, box-shadow 400ms ease, background 160ms ease;
+  /* Three pulses to draw the eye, then still. An endless pulse keeps pulling
+     attention after the reader has already seen the button. */
+  animation: pulse 2.6s ease-out 3;
 }
-.leap-btn:hover { transform: translateY(-2px); }
-.leap-main { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.leap-btn:hover { transform: translateY(-2px); background: var(--control-hover); }
+.leap-main { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
 .leap-sub { font-family: var(--mono); font-size: 12px; opacity: 0.72; }
 
 @keyframes pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(230,159,0,0.45); }
-  70%  { box-shadow: 0 0 0 22px rgba(230,159,0,0); }
-  100% { box-shadow: 0 0 0 0 rgba(230,159,0,0); }
+  0%   { box-shadow: 0 0 0 0 rgba(var(--control-glow), 0.45); }
+  70%  { box-shadow: 0 0 0 22px rgba(var(--control-glow), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--control-glow), 0); }
 }
 
 /* ---------------------------------------------------- the warp */
@@ -311,6 +337,16 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
 }
 .warp.is-on { display: grid; }
 .warp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.warp-year.is-landed {
+  animation: year-land 900ms ease-out both;
+}
+
+@keyframes year-land {
+  0%   { text-shadow: 0 0 44px rgba(0,0,0,0.5); letter-spacing: 0.04em; }
+  18%  { text-shadow: 0 0 0 rgba(0,0,0,0), 0 0 90px rgba(255,243,224,0.9); letter-spacing: 0.1em; }
+  100% { text-shadow: 0 0 44px rgba(0,0,0,0.5); letter-spacing: 0.04em; opacity: 0; }
+}
 
 .warp-year {
   position: relative;
@@ -327,26 +363,23 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
 .screen-future { position: relative; height: 100vh; overflow: hidden; }
 .screen-future.is-active { display: block; }
 
-#world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#world-host { position: absolute; inset: 0; }
+.world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.world[hidden] { display: none; }
 
 .hud {
-  position: absolute; top: 0; left: 0; right: 0;
+  position: absolute; top: 84px; left: 0; right: 0;
   display: flex; align-items: center; justify-content: space-between;
   gap: 16px;
   padding: 16px 20px;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(40,22,10,0.55), transparent);
 }
+.screen-future[data-theme="garden"] .hud { background: linear-gradient(180deg, rgba(14,40,24,0.55), transparent); }
+.screen-future[data-theme="sprawl"] .hud { background: linear-gradient(180deg, rgba(30,30,26,0.6), transparent); }
 
 .hud-left { display: flex; align-items: baseline; gap: 12px; }
 
-.hud-year {
-  font-family: var(--mono);
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--waste-ink);
-  text-shadow: 0 2px 10px rgba(0,0,0,0.6);
-}
 .hud-place {
   font-size: 14px;
   letter-spacing: 0.06em;
@@ -371,19 +404,6 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
 }
 .hud-drag { text-decoration: underline dotted; }
 
-.hud-back {
-  pointer-events: auto;
-  background: rgba(20,12,6,0.6);
-  border: 1px solid rgba(255,220,180,0.34);
-  color: var(--waste-ink);
-  font: inherit; font-size: 13px;
-  padding: 7px 14px;
-  border-radius: 6px;
-  cursor: pointer;
-  backdrop-filter: blur(3px);
-}
-.hud-back:hover { background: rgba(20,12,6,0.85); }
-
 .prompt {
   position: absolute;
   left: 50%; bottom: 112px;
@@ -397,7 +417,9 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   border-radius: 999px;
   pointer-events: none;
   animation: bob 1.8s ease-in-out infinite;
+  transition: opacity 0.8s ease;
 }
+.prompt.is-gone { opacity: 0; }
 @keyframes bob {
   0%, 100% { transform: translateX(-50%) translateY(0); }
   50%      { transform: translateX(-50%) translateY(-6px); }
@@ -418,6 +440,80 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
 }
 .goto:hover { background: rgba(20,12,6,0.85); }
 
+/* Controls, centre-screen on arrival, faded out once the reader walks. */
+.controls-hint {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 24px 30px 20px;
+  min-width: 290px;
+  background: rgba(12,10,8,0.72);
+  border: 1px solid rgba(255,235,210,0.22);
+  border-radius: 14px;
+  color: var(--waste-ink);
+  font-size: 16px;
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  /* Sized to its content, not to the space left of it: docked against the
+     right edge, an auto width collapsed to min-width and wrapped every row. */
+  width: max-content;
+  /* Scales about its own bottom-right corner, so the docked panel stays
+     pinned to the screen corner as it shrinks. */
+  transform-origin: 100% 100%;
+  transition: left 0.9s ease, top 0.9s ease, transform 0.9s ease, opacity 0.9s ease;
+}
+/* Docked: the same panel, smaller and quieter, in the bottom-right corner.
+   left/top (not right/bottom) so the move from the centre can animate. */
+.controls-hint.is-docked {
+  left: calc(100% - 20px - env(safe-area-inset-right, 0px));
+  top: calc(100% - 20px - env(safe-area-inset-bottom, 0px));
+  transform: translate(-100%, -100%) scale(0.8);
+  opacity: 0.88;
+}
+.controls-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 14px; }
+.controls-keys { display: flex; gap: 5px; justify-content: flex-end; }
+.controls-hint kbd {
+  display: inline-grid; place-items: center;
+  min-width: 32px; height: 32px;
+  padding: 0 8px;
+  font-family: var(--mono); font-size: 14px; font-weight: 700;
+  color: #FFF6E8;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,235,210,0.4);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+}
+.controls-goal {
+  margin: 6px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,235,210,0.16);
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em;
+  text-align: center;
+  color: #F7D9B0;
+}
+
+/* The way on to the next year, offered once the reader has clicked the board.
+   It takes the bottom-centre slot; the "stand in front" button steps aside. */
+.travel {
+  position: absolute;
+  left: 50%; bottom: 36px;
+  transform: translateX(-50%);
+  background: var(--control);
+  color: var(--control-ink);
+  border: 0;
+  font: inherit; font-size: 22px; font-weight: 700;
+  letter-spacing: -0.01em;
+  padding: 18px 44px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.35);
+  animation: pulse 2.6s ease-out 3;
+}
+.travel:hover { background: var(--control-hover); }
+
 /* ---------------------------------------------------- responsive */
 
 @media (max-width: 1040px) {
@@ -429,24 +525,43 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
   .wrap { padding: 24px 16px 72px; }
   .story { font-size: 16px; }
   .hud { flex-wrap: wrap; }
-  .hud-keys { display: none; }
+  .controls-hint { min-width: 0; width: calc(100% - 32px); padding: 18px; font-size: 14px; }
+  /* Full width, a docked panel would sit on the centred buttons at the
+     bottom, so on a phone it leaves instead of docking. */
+  .controls-hint.is-docked { opacity: 0; }
+  .controls-row { grid-template-columns: 120px 1fr; }
+  .leap-btn { padding: 20px 24px; text-align: center; }
+  .leap-main { font-size: 20px; }
+  .travel { font-size: 18px; padding: 15px 30px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .leap-btn { animation: none; }
   .prompt { animation: none; }
+  .travel { animation: none; }
   * { transition-duration: 1ms !important; }
 }
 
 
 /* ---------------------------------------------------- hook */
 
-.hook { max-width: 60ch; margin: 0 0 34px; }
+/* The hero has one job: say what this is and what year it is, and then get
+   out of the way so the chart is on screen without scrolling. It used to be a
+   full-height title card and the map began below the fold. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 36px;
+  align-items: end;
+  margin: 0 0 22px;
+}
 
-.hook h1 {
-  margin: 0 0 10px;
-  font-size: clamp(38px, 6.6vw, 70px);
-  line-height: 1;
+.hero-main { min-width: 0; }
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 4.4vw, 54px);
+  line-height: 1.02;
   letter-spacing: -0.035em;
   font-weight: 700;
 }
@@ -454,9 +569,135 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
 .hook-q {
   margin: 0;
   font-family: var(--mono);
-  font-size: clamp(14px, 1.8vw, 18px);
+  font-size: clamp(14px, 1.6vw, 17px);
   letter-spacing: 0.02em;
   color: var(--accent);
+}
+
+.hero-stat {
+  border-left: 3px solid var(--accent);
+  padding-left: 18px;
+}
+
+.hero-stat-big {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.hero-stat-big span {
+  font-size: 0.42em;
+  font-family: var(--mono);
+  color: var(--ink-dim);
+  margin-left: 8px;
+  letter-spacing: 0.06em;
+}
+.hero-stat-cap {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
+.hero-stat-cap strong { color: var(--ink); font-weight: 600; }
+
+/* ---------------------------------------------------- the time rail */
+
+.timerail {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 12px;
+  background: rgba(8, 11, 15, 0.82);
+  backdrop-filter: blur(9px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.rail-stop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 3px 14px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-dim);
+  font: inherit;
+  cursor: pointer;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease;
+}
+.rail-stop:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+.rail-stop:focus-visible { outline: 2px solid var(--control); outline-offset: 2px; }
+
+.rail-year {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+.rail-label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+/* The year you are standing in, at four times the weight of the rest. */
+.rail-stop.is-now {
+  color: var(--control-ink);
+  background: var(--control);
+  border-color: var(--control);
+  padding: 3px 18px;
+}
+.rail-stop.is-now .rail-year { font-size: 26px; letter-spacing: 0.02em; }
+.rail-stop.is-now .rail-label { opacity: 0.8; font-weight: 600; }
+
+.rail-tick {
+  width: 22px;
+  height: 1px;
+  background: var(--rule);
+  flex: none;
+}
+
+/* The era strip: invented roadside numbers, deliberately styled as a painted
+   sign and never as a chart, so it cannot be mistaken for the data. */
+.erastrip {
+  position: fixed;
+  top: 58px; left: 0; right: 0;
+  z-index: 69;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 22px;
+  padding: 6px 14px;
+  background: rgba(20, 12, 6, 0.74);
+  border-bottom: 1px solid rgba(255, 220, 160, 0.16);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #F3DEBE;
+  pointer-events: none;
+}
+.erastrip[hidden] { display: none; }
+.era-item b {
+  color: #C49A62;
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+.era-note {
+  color: #C49A62;
+  font-style: italic;
+  letter-spacing: 0.02em;
 }
 
 /* ---------------------------------------------------- chapter placeholders */
@@ -550,6 +791,464 @@ output { font-family: var(--mono); color: var(--accent); font-weight: 600; }
 /* Screen 1 is a start screen, not a page: it holds the viewport. */
 #screen-present.is-active { min-height: 100vh; }
 
-.story { margin-top: 38px; }
+.story { margin-top: 22px; }
 .story .kicker { margin-bottom: 0; }
-.leap { margin-top: 36px; }
+
+/* ---------------------------------------------------- start screen slides
+   Five full-screen slides that snap as the reader scrolls. On the middle
+   three the map is sticky and the text cards scroll past beside it, so the
+   picture changes one layer at a time instead of all at once. */
+
+html[data-screen="present"],
+html[data-screen="after"] { scroll-snap-type: y mandatory; }
+#screen-present,
+#screen-after { --rail-h: 60px; --card-w: min(36vw, 440px); }
+
+.slide {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--rail-h) + 24px) 32px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.slide-inner { width: 100%; max-width: 1100px; margin: 0 auto; }
+
+/* 1 · title */
+.slide-title h1 {
+  margin: 0 0 18px;
+  font-size: clamp(48px, 9vw, 112px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+.slide-title .hook-q { font-size: clamp(16px, 2.2vw, 24px); }
+.title-by { margin: 30px 0 0; font-size: 15px; color: var(--ink-dim); }
+
+.scroll-cue {
+  position: absolute;
+  left: 50%; bottom: 26px;
+  transform: translateX(-50%);
+  margin: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.scroll-cue span { font-size: 20px; animation: cue 1.8s ease-in-out infinite; }
+@keyframes cue {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+
+/* 2-4 · the sticky map, with the cards scrolling over its left side */
+.scrolly { position: relative; }
+
+.scrolly-graphic {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: calc(var(--rail-h) + 20px) 40px 24px calc(var(--card-w) + 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.story-map { width: 100%; max-width: 980px; }
+.story-figure { position: relative; margin: 0; }
+.story-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100svh - var(--rail-h) - 60px);
+}
+.story-state { transition: filter 120ms ease; }
+.story-state:hover { filter: brightness(1.25); }
+.story-dots path { cursor: help; }
+
+.scrolly-steps {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  pointer-events: none;      /* let the map underneath take the pointer */
+}
+.step { align-items: flex-start; }
+.step-card {
+  pointer-events: auto;
+  width: var(--card-w);
+  padding: 24px 26px;
+  background: rgba(22, 27, 34, 0.94);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+}
+.step-card h2 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.step-card p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.55; color: #C7D1DB; }
+.step-card p:last-child { margin-bottom: 0; }
+.step-card strong { color: var(--ink); }
+.step-card .step-kicker {
+  margin-bottom: 12px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+/* Tags are outlined, not filled: a filled pill reads as a button, and amber
+   would say "planned" about figures (like 16,364 MW operating) that are not. */
+.step-card .step-tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 4px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink-dim);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+}
+.step-card .step-tag-big {
+  padding: 8px 20px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.step-card .step-note {
+  font-size: 13px;
+  color: var(--ink-dim);
+  border-left: 2px solid var(--rule);
+  padding-left: 10px;
+}
+.key { display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; }
+.key-planned { border: 2px solid #E69F00; border-radius: 50%; }
+.key-operating { background: #0072B2; border-radius: 2px; }
+
+.map-tip {
+  position: absolute;
+  z-index: 5;
+  max-width: 260px;
+  padding: 8px 11px;
+  background: rgba(10, 13, 17, 0.95);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink);
+  pointer-events: none;
+}
+.map-tip strong { display: block; margin-bottom: 2px; font-size: 14px; }
+.map-tip small { display: block; margin-top: 3px; font-size: 12px; color: var(--ink-dim); }
+
+/* Source line under each sticky map (and the hint that a click links them). */
+.story-source {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-dim);
+  text-align: center;
+}
+.story-state { cursor: pointer; }
+.story-state:focus-visible { outline: none; stroke: var(--control); stroke-width: 2.5; }
+
+/* The linked selection, shown on the map with a way to clear it. */
+.map-sel {
+  position: absolute;
+  top: 4px; right: 4px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 8px 6px 12px;
+  background: rgba(14, 17, 22, 0.9);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.map-sel-clear {
+  padding: 3px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-dim);
+  font: inherit;
+  cursor: pointer;
+}
+.map-sel-clear:hover { color: var(--ink); border-color: var(--ink-dim); }
+
+/* 5 · the way forward. Laid out like the title slide (left-aligned, big
+   headline, mono accent line) so the start screen opens and closes the same
+   way. */
+.leap-head {
+  margin: 0 0 18px;
+  max-width: 16ch;
+  font-size: clamp(40px, 6.6vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+.slide-leap .hook-q { font-size: clamp(16px, 2.2vw, 24px); }
+.slide-leap .leap-btn-hero { margin-top: 40px; padding: 22px 52px; }
+.slide-leap .leap-btn-hero .leap-main { font-size: clamp(20px, 2.4vw, 28px); }
+.slide-leap .leap-btn-hero .leap-sub { font-size: 14px; }
+
+/* Authors and sources, open on the final slide of each screen: the last
+   thing on screen is who made this and from what. Small, but not hidden. */
+.slide-credits { width: 100%; max-width: 1100px; margin: 0 auto; }
+.slide-credits .credits { max-width: none; margin: 28px 0 0; font-size: 12.5px; }
+
+/* One section at a time. Each .reveal waits its turn (--d) after the slide
+   becomes current, and stays hidden (not just transparent) until then, so
+   the button cannot be clicked or tabbed to before it has appeared. */
+.reveal {
+  --d: 0s;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0s linear 0.6s;
+}
+.slide.is-current .reveal {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.7s ease var(--d), transform 0.7s ease var(--d), visibility 0s linear var(--d);
+}
+.slide-inner > .reveal:nth-child(2) { --d: 0.3s; }   /* headline */
+.slide-inner > .reveal:nth-child(3) { --d: 1.3s; }   /* second line */
+.slide-inner > .reveal:nth-child(4) { --d: 2.3s; }   /* the button, or a note */
+.slide .slide-credits.reveal { --d: 3.1s; }
+
+/* A statement slide: the title-slide layout with one quiet paragraph. */
+.statement-note {
+  margin: 34px 0 0;
+  max-width: 56ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+/* The closing screen's last card is the one the reader should act on. */
+.step-card-action { border-left: 3px solid var(--accent); }
+.step-card .after-list { margin: 4px 0 12px; font-size: 15px; color: #C7D1DB; }
+.step-card .step-pick {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 14.5px;
+  color: var(--ink-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .slide.is-current .reveal { transition: none; transform: none; }
+}
+
+/* the slide dots */
+.slide-dots {
+  position: fixed;
+  right: 18px; top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.slide-dot {
+  width: 10px; height: 10px;
+  padding: 0;
+  border: 1px solid var(--ink-dim);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+.slide-dot:hover { border-color: var(--ink); }
+.slide-dot:focus-visible { outline: 2px solid var(--control); outline-offset: 3px; }
+.slide-dot.is-on { background: var(--control); border-color: var(--control); transform: scale(1.35); }
+
+/* Narrow screens: the map sits at the top, the card slides up underneath. */
+@media (max-width: 900px) {
+  #screen-present,
+  #screen-after { --rail-h: 54px; }
+  .slide { padding-left: 16px; padding-right: 16px; }
+  .scrolly-graphic { padding: calc(var(--rail-h) + 12px) 12px 0; align-items: flex-start; }
+  .story-svg { max-height: 52svh; }
+  .step { justify-content: flex-end; align-items: stretch; padding-bottom: 24px; }
+  .step-card { width: 100%; padding: 18px; }
+  .step-card p { font-size: 14.5px; }
+  .slide-dots { right: 5px; gap: 10px; }
+  .slide-leap .leap-btn-hero { padding: 20px 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue span { animation: none; }
+}
+
+/* ---------------------------------------------------- narrow screens
+   Last in the file on purpose. These rules override declarations of the same
+   specificity defined above them, and when this block sat higher up the hero
+   kept its two-column grid on a phone and ran off the side of the screen. */
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 18px; align-items: start; }
+  .hero-stat { border-left-width: 2px; padding-left: 14px; }
+  #map-svg { max-height: none; }
+  .wrap { padding-top: 74px; padding-bottom: 110px; }
+  .story { margin-top: 18px; }
+  .leap-main { font-size: 17px; }
+  .leap-btn { padding: 11px 26px; }
+}
+
+@media (max-width: 620px) {
+  .timerail { gap: 0; padding: 6px 4px; }
+  .rail-tick { width: 6px; }
+  .rail-stop { padding: 3px 6px; }
+  .rail-year { font-size: 12px; }
+  .rail-label { font-size: 8px; letter-spacing: 0.06em; }
+  .rail-stop.is-now { padding: 3px 9px; }
+  .rail-stop.is-now .rail-year { font-size: 19px; }
+  .erastrip { top: 52px; font-size: 10px; gap: 3px 10px; padding: 5px 8px; }
+  .era-note { display: none; }
+  .hud { top: 76px; }
+}
+
+
+/* ---------------------------------------------------- the closing screen */
+
+.hero-after .hero-stat-big span {
+  font-size: 0.5em;
+  margin-left: 4px;
+  color: var(--accent);
+  font-family: var(--sans);
+  letter-spacing: 0;
+}
+
+.leap-btn-quiet {
+  background: transparent;
+  color: var(--ink-dim);
+  border: 1px solid var(--rule);
+  animation: none;
+  padding: 11px 30px;
+}
+.leap-btn-quiet:hover { color: var(--ink); border-color: var(--ink-dim); }
+.leap-btn-quiet .leap-main { font-size: 17px; font-weight: 600; }
+
+.hex-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 28px;
+  align-items: start;
+}
+
+.hex-figure { margin: 0; }
+
+#hex-svg {
+  width: 100%;
+  height: auto;
+  max-height: 52vh;
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.hex { cursor: pointer; }
+.hex polygon { transition: opacity 140ms ease, stroke 140ms ease; }
+.hex:hover polygon { stroke: var(--ink); stroke-width: 2.5; }
+.hex:focus-visible { outline: none; }
+.hex:focus-visible polygon { stroke: var(--control); stroke-width: 3; }
+
+.hex-label {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+
+.hex-side { display: flex; flex-direction: column; gap: 14px; }
+
+.after-panel {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+
+/* The action panel is the one beat the reader should leave with, so it is the
+   only block on the page carrying the accent rule. */
+.after-panel.is-action { border-left: 3px solid var(--accent); }
+
+.after-panel h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+
+.after-panel p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-dim);
+}
+.after-panel p:last-child { margin-bottom: 0; }
+.after-panel strong { color: var(--ink); font-weight: 600; }
+
+.after-list {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-dim);
+}
+.after-list li { margin-bottom: 8px; }
+
+.after-close {
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+  color: var(--ink) !important;
+}
+
+/* The era strip is invented and has to say so where it is read, not in a
+   README nobody opens. */
+.era-tag {
+  border: 1px solid rgba(243, 222, 190, 0.45);
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #F3DEBE;
+  opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+  .hex-grid { grid-template-columns: 1fr; }
+  #hex-svg { max-height: none; }
+}
+
+
+/* ---------------------------------------------------- credits
+   Authors and sources, on the first and last screens. Quiet, but present:
+   the rubric and the reader both need to know who made this and from what. */
+.credits {
+  max-width: 80ch;
+  margin: 40px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+.credits p { margin: 0 0 6px; }
+.credits strong { color: var(--ink); font-weight: 600; margin-right: 4px; }
+.credits a { color: var(--ink-dim); text-decoration: underline; text-underline-offset: 2px; }
+.credits a:hover { color: var(--ink); }

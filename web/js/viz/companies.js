@@ -18,27 +18,28 @@
  * chart; bubbles put the only quantity on AREA, which the critique checklist
  * calls out in §6, so the default is sorted bars with a zero baseline and the
  * bubble form is a toggle so the two can be compared. The other toggle is the
- * finding: on the raw operator spellings Amazon AWS leads, and once the names
- * are resolved it drops to fourth.
+ * finding: on the raw operator spellings Equinix leads and Digital Realty is
+ * only fifth; once the names are resolved Digital Realty is first and Amazon
+ * AWS falls from second to fourth. Both titles are computed from the rows.
  *
  * Channels (§3):
  *   bar length / bubble area   facilities      zero-anchored, sqrt for area
  *   bar position               rank            sorted by value, not by name
- *   colour                     rank 1 / hover  one accent, not a rainbow
+ *   colour                     rank 1          the growth map's red;
+ *                                              every other company is ink.
+ *                                              Rank 1 is the company the
+ *                                              town is named after
+ *   dark outline               hover           selection is never a hue
  */
 
+import { PALETTE } from '../palette.js?v=24';
 import * as store from '../store.js';
 
 export const BOARD_W = 1600;
 export const BOARD_H = 900;
 
-// The board is lit by a dying sun, so the chart runs warm.
-const INK = '#F6E7D2';
-const DIM = '#C3A985';
-const RULE = '#6B5236';
-const PANEL = '#17100A';
-const ACCENT = '#F0A93C';
-const BASE = '#8A7256';
+// The same printed sheet as every other billboard (palette.js).
+const { ink: INK, dim: DIM, rule: RULE, panel: PANEL, control: CONTROL, controlInk: CONTROL_INK } = PALETTE.board;
 
 const MONO = '"Courier New", monospace';
 const SANS = 'Inter, "Helvetica Neue", Arial, sans-serif';
@@ -101,11 +102,13 @@ export async function createBoardChart() {
       .attr('x', 48).attr('y', BAND.eyebrow)
       .attr('fill', DIM).attr('font-family', MONO).attr('font-size', 19)
       .attr('letter-spacing', 3)
-      .text('DATA CENTER TOWN · MUNICIPAL BOARD OF RECORDS · POSTED 2126');
+      .text('DATA CENTER TOWN · STILL NUMBER ONE · POSTED 2126');
 
+    // Both titles name whoever tops THESE rows, so neither can drift from the
+    // bars if the data or the merge rules change.
     wrap(gHead, clean
       ? `${leader.company} operates more data centres than anyone else`
-      : 'On the raw spellings, Amazon AWS looks like the leader',
+      : `On the raw spellings, ${leader.company} looks like the leader`,
     { x: 48, y: BAND.title, width: 1040, size: 42, weight: 650, fill: INK, lead: BAND.titleLead });
 
     wrap(gHead, clean
@@ -132,7 +135,7 @@ export async function createBoardChart() {
         : 'Nothing is merged here, so one company can appear more than once. ')
       + '99 facilities have no recorded operator and are excluded. '
       + 'Source: datacentermap.com via ringmast4r/Global-Data-Center-Map.',
-    { x: 48, y: BOARD_H - 88, width: BOARD_W - 96, size: 20, fill: '#D8BF9B', lead: 26 });
+    { x: 48, y: BOARD_H - 88, width: BOARD_W - 96, size: 20, fill: DIM, lead: 26 });
 
     desc.text(rows.map((d, i) => `${i + 1}. ${d.company}, ${d.facilities} facilities`).join('; '));
     onChange();
@@ -159,7 +162,11 @@ export async function createBoardChart() {
         .attr('width', x(d.facilities) - x(0))
         .attr('height', y.bandwidth())
         .attr('rx', 3)
-        .attr('fill', d.company === top1 ? ACCENT : BASE)
+        .attr('fill', d.company === top1 ? PALETTE.data.growthRed : INK)
+        // Ink and red are both light on the dark board, so the hover outline
+        // is the panel colour: it reads as a dark inset line on the bar.
+        .attr('stroke', s.selectedCompany === d.company ? PANEL : 'none')
+        .attr('stroke-width', 4)
         .attr('opacity', dim ? 0.3 : 1);
 
       gMarks.append('text')
@@ -230,7 +237,11 @@ export async function createBoardChart() {
     nodes.forEach((d) => {
       gMarks.append('circle')
         .attr('cx', d.x).attr('cy', d.y).attr('r', d.r)
-        .attr('fill', d.company === top1 ? ACCENT : BASE)
+        .attr('fill', d.company === top1 ? PALETTE.data.growthRed : INK)
+        // Ink and red are both light on the dark board, so the hover outline
+        // is the panel colour: it reads as a dark inset line on the bar.
+        .attr('stroke', s.selectedCompany === d.company ? PANEL : 'none')
+        .attr('stroke-width', 4)
         .attr('opacity', !s.selectedCompany || s.selectedCompany === d.company ? 0.95 : 0.26);
 
       // Light ink with a dark halo. Dark ink on a dark fill failed 4.5:1
@@ -274,11 +285,11 @@ export async function createBoardChart() {
       const on = current === value;
       g.append('rect')
         .attr('x', cx).attr('y', y).attr('width', w).attr('height', 46).attr('rx', 6)
-        .attr('fill', on ? ACCENT : 'none')
-        .attr('stroke', on ? ACCENT : RULE).attr('stroke-width', 2);
+        .attr('fill', on ? CONTROL : 'none')
+        .attr('stroke', on ? CONTROL : RULE).attr('stroke-width', 2);
       g.append('text')
         .attr('x', cx + w / 2).attr('y', y + 30).attr('text-anchor', 'middle')
-        .attr('fill', on ? '#1B1206' : DIM)
+        .attr('fill', on ? CONTROL_INK : DIM)
         .attr('font-size', 21).attr('font-weight', on ? 650 : 400)
         .text(text);
       hotspots.push({ x: cx, y, w, h: 46, click: () => onPick(value) });

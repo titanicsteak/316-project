@@ -14,7 +14,17 @@ const state = {
   minMW: 100,            // MW floor on the dot overlay (Filter intent)
   showSmallBase: false,  // include states with a tiny 2022 base
 
-  // screen 2
+  // screen 2 - the 2051 board, "Projected electricity consumption"
+  energyUnits: 'twh',        // 'twh' | 'homes'
+  energyScope: 'delivered',  // 'delivered' | 'total'  (total adds grid losses)
+  energyYear: null,          // year under the pointer on the line
+
+  // screen 2 - the 2076 board, Google's data centre waste
+  wasteForm: 'tonnes',       // 'tonnes' | 'share'
+  wasteFocus: 'both',        // 'both' | 'disposed'
+  wasteYear: null,           // year under the pointer
+
+  // screen 2 - the 2126 board, "Which companies operate the most"
   measureCompanies: 'clean', // 'clean' | 'raw'
   companyForm: 'bars',       // 'bars' | 'bubbles'
   selectedCompany: null,

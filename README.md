@@ -55,7 +55,42 @@ Press the button and the sky warms from near-black to dust orange while the
 year counter runs 2026 to 2126. You land at the edge of a company town named
 after whoever won the second chart.
 
-![The wasteland: a welcome sign and the chart billboard side by side at the end of a ruined street, with cooling towers and dead pylons behind](docs/img/town.png)
+![2051, the green campus: a welcome sign and the road to the billboard, with the time rail and the era strip pinned across the top](docs/img/town.png)
+
+The rail across the top is on every screen and never scrolls away, so the year
+is never something you have to go and look for. The strip under it is the
+town's own roadside numbers — population, the price of water, the August high
+— and they are **invented**. Only the billboards carry data, and they are
+styled apart from each other for exactly that reason.
+
+### 4b. The 2051 board — the projection
+
+![The 2051 community notice board carrying a dashed line chart of projected electricity consumption, with a units toggle reading TWh or Homes](docs/img/board-2051-energy.png)
+
+Switch **Measured in** to *Homes* and the whole chart restates itself in
+millions of American households. Turn on **+ Losses** and a band opens above
+the line: the energy burned at the power station to deliver it, which is
+roughly as much again.
+
+### 4c. The 2076 board — what it leaves behind
+
+![The 2076 board, a stacked bar of Google data centre waste by year, under a plank reading ZERO-WASTE LEADERSHIP](docs/img/board-2076-waste.png)
+
+The plank over the board says **ZERO-WASTE LEADERSHIP · TWELVE YEARS RUNNING**.
+The chart under it shows the waste more than doubling. Switch **Measured in**
+to *Share* and the diversion rate looks flat and healthy — 83, 83, 82, 85, 84 —
+which is the whole argument: a steady rate on a growing base.
+
+### 4d. Back at the start
+
+![The closing screen: a hexagon cartogram of planned megawatts by state beside two panels, one saying the future was invented and one saying what is still undecided](docs/img/closing-screen.png)
+
+Reading the last board opens the way out of the story. It puts the reader back
+in 2026, says plainly that the hundred years were a guess, and carries the one
+genuinely hopeful number in the dataset: **93% of the capacity is filed but not
+built**. One hexagon per state, all the same size, because the decisions it is
+about happen one jurisdiction at a time. Clicking a hexagon filters the map at
+the top of the page, and vice versa.
 
 ### 5. The billboard is the chart
 
@@ -77,9 +112,23 @@ are nearly indistinguishable as area.
 ## Setup
 
 **Requirements:** Python 3.8+ for the pipeline and the dev server
-(`pandas` only for the cleaning scripts), plus `git` and `curl`. No Node, no
-npm, no build step. `d3`, `topojson-client` and `three` are vendored into
-`web/vendor/`.
+(`pandas` and `openpyxl` only for the data scripts), plus `git` and `curl`.
+No Node, no npm, no build step.
+
+**Libraries used.** All front-end libraries are vendored into `web/vendor/`,
+so the site needs no network at run time:
+
+| library | version | used for |
+|---|---|---|
+| [D3](https://d3js.org) | 7.9.2 | every chart: scales, axes, the choropleth, the hex cartogram, the billboard SVGs |
+| [topojson-client](https://github.com/topojson/topojson-client) | 3.1.0 | decoding the `us-atlas` state boundaries |
+| [three.js](https://threejs.org) | r160 | the walkable 3D town and the raycast that lets you operate the billboard charts |
+| [pandas](https://pandas.pydata.org) | any recent | data cleaning (`scripts/02`–`04`, `06`) |
+| [openpyxl](https://openpyxl.readthedocs.io) | any recent | reading the EIA spreadsheet (`scripts/05`) |
+
+**On Windows:** `make` is usually not installed and `python3` may open the
+Microsoft Store. Use `cd web` then `python -m http.server 8316`, and run the
+scripts with `python` in place of `python3`.
 
 ### Just run the site
 
@@ -103,18 +152,14 @@ cd web && python3 -m http.server 8316
 ### Rebuild the data from source
 
 ```bash
-pip install pandas              # only needed for this part
+pip install pandas openpyxl     # only needed for this part
 bash scripts/01_fetch_raw.sh    # downloads every raw source (needs network)
-make data                       # cleans and reshapes them
-cp data/processed/us_state_growth.csv \
-   data/processed/us_pipeline_sites.csv \
-   data/processed/companies_top25.csv \
-   data/processed/companies_merge_audit.csv \
-   data/processed/us_growth_meta.json  web/data/
+make data                       # cleans, reshapes, and copies into web/data/
 ```
 
-Each stage prints its own counts, and `data/processed/cleaning_log.json`
-records every row dropped and why.
+`make data` ends with `make publish`, which is the only thing that writes into
+`web/data/`. Each stage prints its own counts, and
+`data/processed/cleaning_log.json` records every row dropped and why.
 
 ### Deploy
 
@@ -134,10 +179,17 @@ workflow afterwards and the site goes up at the link at the top of this file.
 2. Drag the megawatt slider to about 1000 to watch the long tail drop away
 3. Switch **Shade states by** to *Planned megawatts* — the story changes
 4. Tick *Include states with a tiny 2022 base* to let the hatched states in
-5. **Let's go 100 years into the future**
+5. **Let's go 25 years into the future** — or jump straight to any year from
+   the rail across the top, which always shows which year you are standing in
 6. `W` `A` `S` `D` to walk, `Shift` to run, drag to look
-7. Walk up to the right-hand board and hover the bars on it
-8. Click **As filed** on the board and watch Amazon jump to the top
+7. Walk up to the board at the end of the road and hover it
+8. **2051:** switch the projection from *TWh* to *Homes*, then turn on
+   *+ Losses* to see the half of the energy that never reaches the building
+9. **2076:** read the plank over the board, then the chart under it. Switch
+   **Measured in** to *Share* and watch the problem appear to go away
+10. **2126:** click **As filed** on the board and watch Digital Realty fall from first to fifth
+11. Take the way out, and pick a state on the cartogram — the map at the top of
+    the page has moved with you
 
 ---
 
@@ -145,17 +197,18 @@ workflow afterwards and the site goes up at the link at the top of this file.
 
 | path | what |
 |---|---|
-| `scripts/` | the data pipeline, four stages, re-runnable |
+| `scripts/` | the data pipeline, six stages, re-runnable |
 | `data/raw/` | sources exactly as downloaded, never edited |
 | `data/processed/` | the tidy tables the charts load |
 | `data/README.md` | sources, every cleaning decision, the output schemas |
 | `web/` | the site |
 | `web/README.md` | design decisions against the course critique checklist |
 | `docs/img/` | the screenshots above |
+| `docs/additional-visualization-drafts.md` | three designed-but-unbuilt visualisations, with mockups |
 
 ---
 
-## The two built visualisations
+## The four built visualisations
 
 **Viz 1 · "Where in the US are data centers being built the fastest?"**
 
@@ -174,18 +227,66 @@ Georgia is the only state near the top of both lists.
 24,174 facilities resolved from 4,079 raw operator spellings down to 3,999
 operators, with a full merge audit trail.
 
-The finding: on the raw names Amazon AWS leads with 539. Once duplicate
-spellings merge (`Amazon` + `Amazon AWS`) and acquired brands roll into their
-parents (`CenturyLink` → Lumen, `Interxion` → Digital Realty), Amazon drops to
-fourth and three colocation landlords nobody has heard of come out ahead of
-the cloud brands.
+The finding: on the raw names Equinix leads with 705, Amazon AWS is second with
+539, and Digital Realty, filed under several names, is only fifth. Once
+duplicate spellings merge (`Amazon` + `Amazon AWS`) and acquired brands roll
+into their parents (`CenturyLink` → Lumen, `Interxion` → Digital Realty),
+Digital Realty goes from fifth to first, Amazon drops from second to fourth,
+and three colocation landlords nobody has heard of come out ahead of the cloud
+brands.
 
 | | raw spellings | resolved |
 |---|---|---|
-| 1 | Amazon AWS 539 | **Digital Realty 759** |
-| 2 | Equinix 705 | Equinix 711 |
+| 1 | Equinix 705 | **Digital Realty 759** |
+| 2 | Amazon AWS 539 | Equinix 711 |
 | 3 | Lumen 444 | Lumen 674 |
-| 4 | Digital Realty Trust 330 | Amazon AWS 603 |
+| 4 | Zenlayer 392 | Amazon AWS 603 |
+| 5 | Digital Realty Trust 330 | Zenlayer 392 |
+
+**Viz 3 · "Projected electricity consumption by data centres"** — the 2051 board
+
+EIA's Annual Energy Outlook 2026, Table 5, the `Data Center Servers` end use.
+**105 TWh in 2025 to 446 TWh by 2050**, 4.3 times as much. A second series adds
+what is burned at the power station to deliver it, which takes 2050 to
+**808 TWh** — the chart's point is that plotting only the delivered line hides
+about 45% of what the sector costs. The units toggle restates the whole chart
+in millions of American homes (10 million today, 42 million by 2050), because
+nobody can picture a terawatt hour.
+
+EIA does not model standalone data centres as their own building type, so this
+is the commercial-sector server load including on-premise server rooms. That
+caveat is printed on the board, not buried here.
+
+**Viz 4 · "How much solid waste does a data centre fleet leave behind?"** — the 2076 board
+
+Google's data centres, 2020 to 2024, stacked into the part diverted from
+landfill and the part disposed of. Total waste **21,700 → 46,500 tonnes**; the
+part that still went to landfill or an incinerator **doubled, 3,700 → 7,400**.
+
+The finding is in the toggle. In *Share* the chart is five identical bars and
+the diversion rate barely moves — 83, 83, 82, 85, 84 — and the fleet looks like
+it has the problem under control. In *Tonnes* the same five years double the
+pile. Neither view is wrong; the rate is just the wrong denominator for the
+question "how much waste", and putting the two a click apart is the most honest
+way we found to say so.
+
+Google is not the industry. It is the one hyperscaler that publishes an audited
+split like this, which is why the title names it and the caption says it twice.
+
+**Viz 5 · "Most of it is still a drawing"** — the closing screen
+
+A hexagon cartogram of planned capacity: one equal hexagon per state, shaded
+by planned megawatts on a square-rooted domain. Equal area is the argument —
+the subject is rezonings, hearings and rate cases, and those happen one
+jurisdiction at a time whatever a state's acreage.
+
+Hex positions are derived rather than hand-typed: each state's real centroid
+is projected with the same `albersUsa` the start screen uses and assigned the
+free cell closest to it, so the arrangement follows the geography and cannot
+quietly be wrong in a way nobody checks.
+
+**This is the linked view.** It shares `selectedState` with the start screen's
+choropleth in both directions.
 
 ---
 

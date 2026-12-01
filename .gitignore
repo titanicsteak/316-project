@@ -3,3 +3,8 @@ node_modules/
 ._*
 dist/
 .svelte-kit/
+__pycache__/
+*.pyc
+
+# Course lecture PDFs: kept locally, never committed
+*.pdf
