@@ -150,40 +150,43 @@ function setPrompt(show) {
 }
 
 /**
- * The controls hint goes the moment the reader has demonstrably got it.
+ * The controls hint gets out of the way the moment the reader has
+ * demonstrably got it, but it does not leave.
  *
- * It used to sit in the middle of the screen for five seconds of walking,
- * which is a long time to stare past a box telling you how to do the thing
- * you are already doing. It now leaves after about two seconds of movement -
- * roughly twenty paces - or on the first keypress after a beat, whichever
- * comes first.
+ * It opens in the middle of the screen on the first road. After about two
+ * seconds of movement - roughly twenty paces - or on reaching the board,
+ * whichever comes first, it docks in the bottom-right corner and stays there
+ * for 2076 and 2126, so "click the billboard" is always a glance away without
+ * ever sitting over a chart.
  */
 const HINT_METRES = 20;
 const HINT_SECONDS = 4;
 let walkedDist = 0;
 let walkedTime = 0;
-let hintGone = false;
+let hintDocked = false;
 
 function onWalk(dt, metres = 0) {
-  if (hintGone) return;
+  if (hintDocked) return;
   walkedDist += metres;
   walkedTime += dt;
-  if (walkedDist >= HINT_METRES || walkedTime >= HINT_SECONDS) hideHint();
+  if (walkedDist >= HINT_METRES || walkedTime >= HINT_SECONDS) dockHint();
 }
 
-/** Also dismissed on reaching the board, so it never sits over the chart. */
-function hideHint() {
-  if (hintGone) return;
-  hintGone = true;
-  el('controls-hint').classList.add('is-gone');
+/** Also docked on reaching the board, so it never sits over the chart. */
+function dockHint() {
+  if (hintDocked) return;
+  hintDocked = true;
+  el('controls-hint').classList.add('is-docked');
 }
 
-/** Each arrival starts the hint over, but only for the first two levels. */
-function resetHint(show) {
-  hintGone = !show;
+/**
+ * On each arrival: centred until the reader has been taught once, docked
+ * from then on. Going back to 2026 and returning keeps it docked.
+ */
+function resetHint() {
   walkedDist = 0;
   walkedTime = 0;
-  el('controls-hint').classList.toggle('is-gone', !show);
+  el('controls-hint').classList.toggle('is-docked', hintDocked);
 }
 
 init();
@@ -203,7 +206,6 @@ async function init() {
   document.documentElement.dataset.screen = 'present';
 
   el('btn-leap').addEventListener('click', () => travelTo(0));
-  el('btn-back').addEventListener('click', goPresent);
   el('btn-goto').addEventListener('click', () => built.get(current)?.world.goToBoard());
   el('btn-travel').addEventListener('click', () => travelTo(current + 1));
   el('btn-after').addEventListener('click', goAfter);
@@ -290,7 +292,7 @@ async function buildLevel(i) {
 
   canvas.addEventListener('billboard-proximity', (e) => {
     if (current !== i) return;
-    if (e.detail.near) hideHint();
+    if (e.detail.near) dockHint();
     clearTimeout(entry.promptTimer);
     // The nudge is done once the board has been clicked, or once the reader
     // has stood by it for PROMPT_SECONDS and has clearly seen it.
@@ -364,8 +366,9 @@ function showLevelHud(i) {
   const L = LEVELS[i];
   const next = LEVELS[i + 1];
   markRail(i);
-  // Only the first road needs teaching. Showing it again in 2076 is nagging.
-  resetHint(i === 0);
+  // Only the first road is taught centre-screen; after that the panel waits
+  // in the corner.
+  resetHint();
   el('hud-place').textContent = L.place(leader.company);
   el('billboard-prompt').textContent = L.prompt;
   el('billboard-prompt').hidden = true;
