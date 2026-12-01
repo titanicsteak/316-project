@@ -37,7 +37,7 @@
  *                 standing in
  */
 
-import { PALETTE } from '../palette.js?v=18';
+import { PALETTE } from '../palette.js?v=24';
 import * as store from '../store.js';
 
 export const BOARD_W = 1600;
@@ -175,7 +175,7 @@ export async function createEnergyBoard({ year, place, colors }) {
         .y1((d) => y(U.total(d)));
       gPlot.append('path')
         .attr('d', band(rows))
-        .attr('fill', PALETTE.data.powerDim).attr('fill-opacity', 0.45);
+        .attr('fill', PALETTE.data.powerBand).attr('fill-opacity', 0.6);
       gPlot.append('path')
         .attr('d', lineTotal(rows))
         .attr('fill', 'none').attr('stroke', PALETTE.data.power).attr('stroke-width', 3)

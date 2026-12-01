@@ -187,7 +187,7 @@ workflow afterwards and the site goes up at the link at the top of this file.
    *+ Losses* to see the half of the energy that never reaches the building
 9. **2076:** read the plank over the board, then the chart under it. Switch
    **Measured in** to *Share* and watch the problem appear to go away
-10. **2126:** click **As filed** on the board and watch Amazon jump to the top
+10. **2126:** click **As filed** on the board and watch Digital Realty fall from first to fifth
 11. Take the way out, and pick a state on the cartogram — the map at the top of
     the page has moved with you
 
@@ -227,18 +227,21 @@ Georgia is the only state near the top of both lists.
 24,174 facilities resolved from 4,079 raw operator spellings down to 3,999
 operators, with a full merge audit trail.
 
-The finding: on the raw names Amazon AWS leads with 539. Once duplicate
-spellings merge (`Amazon` + `Amazon AWS`) and acquired brands roll into their
-parents (`CenturyLink` → Lumen, `Interxion` → Digital Realty), Amazon drops to
-fourth and three colocation landlords nobody has heard of come out ahead of
-the cloud brands.
+The finding: on the raw names Equinix leads with 705, Amazon AWS is second with
+539, and Digital Realty, filed under several names, is only fifth. Once
+duplicate spellings merge (`Amazon` + `Amazon AWS`) and acquired brands roll
+into their parents (`CenturyLink` → Lumen, `Interxion` → Digital Realty),
+Digital Realty goes from fifth to first, Amazon drops from second to fourth,
+and three colocation landlords nobody has heard of come out ahead of the cloud
+brands.
 
 | | raw spellings | resolved |
 |---|---|---|
-| 1 | Amazon AWS 539 | **Digital Realty 759** |
-| 2 | Equinix 705 | Equinix 711 |
+| 1 | Equinix 705 | **Digital Realty 759** |
+| 2 | Amazon AWS 539 | Equinix 711 |
 | 3 | Lumen 444 | Lumen 674 |
-| 4 | Digital Realty Trust 330 | Amazon AWS 603 |
+| 4 | Zenlayer 392 | Amazon AWS 603 |
+| 5 | Digital Realty Trust 330 | Zenlayer 392 |
 
 **Viz 3 · "Projected electricity consumption by data centres"** — the 2051 board
 

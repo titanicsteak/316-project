@@ -29,13 +29,15 @@
  * Channels (<-> critique checklist s3):
  *   x position   year               band scale, 2020-2024
  *   y length     tonnes or share    stacked, ZERO baseline both ways
- *   colour       disposed/diverted  the growth map's red / blue (RdBu),
- *                                   so the first screen's colours carry on
+ *   colour       disposed/diverted  dark red / light blue from the growth
+ *                                   map's RdBu, full opacity, so the first
+ *                                   screen's colours carry on and the two
+ *                                   segments differ in lightness too
  *   label        the total          printed above the bar so it is never
  *                                   estimated off an axis
  */
 
-import { PALETTE } from '../palette.js?v=18';
+import { PALETTE } from '../palette.js?v=24';
 import * as store from '../store.js';
 
 export const BOARD_W = 1600;
@@ -46,8 +48,10 @@ const SANS = 'Inter, "Helvetica Neue", Arial, sans-serif';
 
 const M = { t: 296, r: 150, b: 214, l: 170 };
 
-const DISPOSED = PALETTE.data.growthRed;   // the growth map's red
-const DIVERTED = PALETTE.data.growthBlue;  // and its blue
+// A dark/light pair from the growth map's RdBu ramp, at full opacity, so the
+// two touching segments separate on lightness and not only on hue.
+const DISPOSED = PALETTE.data.wasteDisposed;   // dark red
+const DIVERTED = PALETTE.data.wasteDiverted;   // light blue
 
 export async function createWasteBoard({ year, place, colors }) {
   const C = colors;
@@ -143,7 +147,7 @@ export async function createWasteBoard({ year, place, colors }) {
         gMarks.append('rect')
           .attr('x', x(d.year)).attr('y', y(dv))
           .attr('width', x.bandwidth()).attr('height', y(0) - y(dv))
-          .attr('fill', DIVERTED).attr('fill-opacity', dim ? 0.3 : 0.72);
+          .attr('fill', DIVERTED).attr('fill-opacity', dim ? 0.3 : 1);
       }
       const base = only ? y(0) : y(dv);
       gMarks.append('rect')
@@ -172,7 +176,8 @@ export async function createWasteBoard({ year, place, colors }) {
           .attr('x', x(d.year) + x.bandwidth() / 2)
           .attr('y', base - segH / 2).attr('dy', '0.35em')
           .attr('text-anchor', 'middle')
-          .attr('fill', PALETTE.present.bg).attr('font-size', 20).attr('font-weight', 600)
+          // White on the dark red (6.9:1); the old dark ink fell to 2.5:1 on it.
+          .attr('fill', '#FFFFFF').attr('font-size', 20).attr('font-weight', 600)
           .attr('font-family', MONO).attr('opacity', dim ? 0.5 : 1)
           .text(share ? `${d3.format('.0f')(ds)}%` : d3.format(',')(d.disposed_t));
       }
@@ -237,7 +242,7 @@ export async function createWasteBoard({ year, place, colors }) {
       .text('Disposed — landfill or incinerated');
     if (!only) {
       gAxis.append('rect').attr('x', M.l + 390).attr('y', ly - 13)
-        .attr('width', 17).attr('height', 17).attr('fill', DIVERTED).attr('fill-opacity', 0.72);
+        .attr('width', 17).attr('height', 17).attr('fill', DIVERTED);
       gAxis.append('text').attr('x', M.l + 416).attr('y', ly)
         .attr('fill', C.dim).attr('font-size', 21)
         .text('Diverted — reused, recycled or composted');

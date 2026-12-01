@@ -89,7 +89,7 @@ the board for the year you are standing in is exposed to a screen reader.
 | `js/viz/energy.js` | Viz 3, the 2051 board: projected electricity consumption |
 | `js/viz/waste.js` | Viz 4, the 2076 board: Google data centre waste, diverted against disposed |
 | `js/viz/companies.js` | Viz 2, the 2126 board: which companies operate the most data centres |
-| `js/viz/hexmap.js` | Viz 5, the closing screen cartogram and the story's last beat |
+| `js/viz/hexmap.js` | Viz 5, the closing screen's sticky hex cartogram, shown one layer per slide: running today, filed, still open |
 | `js/world/boardTexture.js` | rasterises those SVGs onto each board's canvas texture |
 | `js/world/level.js` | the walkable road engine: controls, billboard, plank, welcome sign, and the raycast that reaches the board |
 | `js/world/themes.js` | the three years (2051 garden, 2076 sprawl, 2126 wasteland) |

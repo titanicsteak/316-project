@@ -16,7 +16,7 @@
  */
 
 import * as THREE from '../../vendor/three.module.js';
-import { buildWaterStory, WATER_CLEARINGS } from './water.js?v=18';
+import { buildWaterStory, WATER_CLEARINGS } from './water.js?v=24';
 import { createBoardTexture } from './boardTexture.js';
 
 export const BOARD_Z = 24;

@@ -33,8 +33,10 @@
  *                          in 2126), blue for diverted waste
  *
  * Everything else is neutral: the board's own ink and greys. SELECTION IS
- * NEVER A HUE - a picked mark gets an ink outline and the rest dim. Page
- * controls keep the amber accent (css --control).
+ * NEVER A HUE - a picked mark gets an ink outline and the rest dim. Buttons
+ * and other controls are NEUTRAL too (light ink, dark text; css --control):
+ * they used to be the planned amber, which made every button look like it
+ * was saying something about planned sites.
  *
  * Planned and operating are the spine of the story (93% is still unbuilt),
  * so no other two-way split borrows that pair. Diverted waste takes the
@@ -49,14 +51,23 @@ const DATA = {
   planned: '#E69F00',    // Okabe-Ito orange
   operating: '#0072B2',  // Okabe-Ito blue
   power: '#9E9AC8',      // Purples, 5th of 9: the line, 6.5:1 on the board
-  powerDim: '#54278F',   // Purples, 8th of 9: a part of the same total,
-                         // dimmer on the dark board
+  powerDim: '#54278F',   // Purples, 8th of 9
+  // The 2051 losses band. It was powerDim at 45% opacity, which on the dark
+  // board was barely a tint. Purples 6th of 9, drawn at 60%: still the same
+  // hue as the line (a part of the same total) but plainly a band.
+  powerBand: '#807DBA',
   // Taken from d3.interpolateRdBu, the growth map's ramp, so a board's red
   // is a red the map uses for a fast-growing state. The 3rd and 9th of 11
   // steps rather than the deepest ones: those fall under 3:1 on the dark
   // board panel (2.5:1 and 2.9:1), these clear it (4.7:1 and 5.1:1).
   growthRed: '#D6604D',       // RdBu, 3rd of 11
   growthBlue: '#4393C3',      // RdBu, 9th of 11
+  // The 2076 waste stack: a DARK red over a LIGHT blue, both from RdBu (2nd
+  // and 8th of 11), drawn at full opacity. The two segments touch, so they
+  // must differ in lightness as well as hue; the old mid red / mid blue pair
+  // was close in lightness and the blue was further washed out at 72%.
+  wasteDisposed: '#B2182B',
+  wasteDiverted: '#92C5DE',
 };
 
 export const PALETTE = {
@@ -93,8 +104,8 @@ export const PALETTE = {
     dim: '#9BA7B4',       //  7.1:1 on panel
     rule: '#3D4652',      // a step brighter than screen 1's rule: gridlines
                           // have to survive a raycast at a distance
-    control: '#E69F00',   // screen 1's control amber
-    controlInk: '#140E00',
+    control: '#E6EDF3',   // neutral, as css --control: no data hue on a button
+    controlInk: '#0E1116',
     // The plank bolted over every board: one neutral, all three years.
     plankBg: '#2A313B',
     plankInk: '#E6EDF3',

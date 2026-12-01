@@ -11,10 +11,12 @@
   --ink-dim: #9BA7B4;
   --rule: #2A313B;
   --accent: #E69F00;
-  /* Page controls keep the amber accent. Their own token, so they can be
-     restyled without touching the amber that marks planned totals. */
-  --control: var(--accent);
-  --control-ink: #140E00;   /* text on a filled control */
+  /* Controls are neutral: light ink with dark text. They used to be the
+     planned amber, which made every button look like it meant "planned". */
+  --control: #E6EDF3;
+  --control-hover: #FFFFFF;
+  --control-ink: #0E1116;   /* text on a filled control */
+  --control-glow: 230, 237, 243;
   --blue: #0072B2;
   --no-data: #30363D;
 
@@ -292,10 +294,8 @@ output { font-family: var(--mono); color: var(--control); font-weight: 600; }
   pointer-events: none;
 }
 .leap > * { pointer-events: auto; }
-.leap-after { display: none; }
 body[data-screen="future"] .leap,
 body[data-screen="after"] .leap { display: none; }
-body[data-screen="after"] .leap-after { display: flex; }
 
 .leap-btn {
   position: relative;
@@ -304,24 +304,26 @@ body[data-screen="after"] .leap-after { display: flex; }
   align-items: center;
   gap: 6px;
   padding: 13px 44px;
-  background: linear-gradient(180deg, #E69F00, #C27E00);
+  background: var(--control);
   color: var(--control-ink);
   border: 0;
   border-radius: 10px;
   cursor: pointer;
   font: inherit;
-  box-shadow: 0 0 0 0 rgba(230,159,0,0.5);
-  transition: transform 160ms ease, box-shadow 400ms ease;
-  animation: pulse 2.6s ease-out infinite;
+  box-shadow: 0 0 0 0 rgba(var(--control-glow), 0.5);
+  transition: transform 160ms ease, box-shadow 400ms ease, background 160ms ease;
+  /* Three pulses to draw the eye, then still. An endless pulse keeps pulling
+     attention after the reader has already seen the button. */
+  animation: pulse 2.6s ease-out 3;
 }
-.leap-btn:hover { transform: translateY(-2px); }
+.leap-btn:hover { transform: translateY(-2px); background: var(--control-hover); }
 .leap-main { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
 .leap-sub { font-family: var(--mono); font-size: 12px; opacity: 0.72; }
 
 @keyframes pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(230,159,0,0.45); }
-  70%  { box-shadow: 0 0 0 22px rgba(230,159,0,0); }
-  100% { box-shadow: 0 0 0 0 rgba(230,159,0,0); }
+  0%   { box-shadow: 0 0 0 0 rgba(var(--control-glow), 0.45); }
+  70%  { box-shadow: 0 0 0 22px rgba(var(--control-glow), 0); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--control-glow), 0); }
 }
 
 /* ---------------------------------------------------- the warp */
@@ -501,7 +503,7 @@ body[data-screen="after"] .leap-after { display: flex; }
   position: absolute;
   left: 50%; bottom: 36px;
   transform: translateX(-50%);
-  background: linear-gradient(180deg, #E69F00, #C27E00);
+  background: var(--control);
   color: var(--control-ink);
   border: 0;
   font: inherit; font-size: 22px; font-weight: 700;
@@ -511,9 +513,9 @@ body[data-screen="after"] .leap-after { display: flex; }
   white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 6px 22px rgba(0,0,0,0.35);
-  animation: pulse 2.6s ease-out infinite;
+  animation: pulse 2.6s ease-out 3;
 }
-.travel:hover { filter: brightness(1.08); }
+.travel:hover { background: var(--control-hover); }
 
 /* ---------------------------------------------------- responsive */
 
@@ -797,8 +799,10 @@ body[data-screen="after"] .leap-after { display: flex; }
    three the map is sticky and the text cards scroll past beside it, so the
    picture changes one layer at a time instead of all at once. */
 
-html[data-screen="present"] { scroll-snap-type: y mandatory; }
-#screen-present { --rail-h: 60px; --card-w: min(36vw, 440px); }
+html[data-screen="present"],
+html[data-screen="after"] { scroll-snap-type: y mandatory; }
+#screen-present,
+#screen-after { --rail-h: 60px; --card-w: min(36vw, 440px); }
 
 .slide {
   position: relative;
@@ -901,13 +905,15 @@ html[data-screen="present"] { scroll-snap-type: y mandatory; }
   text-transform: uppercase;
   color: var(--ink-dim);
 }
+/* Tags are outlined, not filled: a filled pill reads as a button, and amber
+   would say "planned" about figures (like 16,364 MW operating) that are not. */
 .step-card .step-tag {
   display: inline-block;
   margin-bottom: 14px;
-  padding: 5px 14px;
+  padding: 4px 13px;
   border-radius: 999px;
-  background: var(--accent);
-  color: var(--control-ink);
+  border: 1.5px solid var(--ink-dim);
+  color: var(--ink);
   font-family: var(--mono);
   font-size: 14px;
   font-weight: 700;
@@ -945,28 +951,105 @@ html[data-screen="present"] { scroll-snap-type: y mandatory; }
 .map-tip strong { display: block; margin-bottom: 2px; font-size: 14px; }
 .map-tip small { display: block; margin-top: 3px; font-size: 12px; color: var(--ink-dim); }
 
-/* 5 · the way forward */
-.slide-leap { text-align: center; }
-.slide-leap .slide-inner {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 36px;
+/* Source line under each sticky map (and the hint that a click links them). */
+.story-source {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-dim);
+  text-align: center;
 }
-.slide-leap .kicker {
-  margin: 0;
-  max-width: 24ch;
-  font-size: clamp(24px, 3.2vw, 38px);
-  line-height: 1.22;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+.story-state { cursor: pointer; }
+.story-state:focus-visible { outline: none; stroke: var(--control); stroke-width: 2.5; }
+
+/* The linked selection, shown on the map with a way to clear it. */
+.map-sel {
+  position: absolute;
+  top: 4px; right: 4px;
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 8px 6px 12px;
+  background: rgba(14, 17, 22, 0.9);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--ink);
 }
-.slide-leap .leap-btn-hero { padding: 26px 60px; }
+.map-sel-clear {
+  padding: 3px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-dim);
+  font: inherit;
+  cursor: pointer;
+}
+.map-sel-clear:hover { color: var(--ink); border-color: var(--ink-dim); }
+
+/* 5 · the way forward. Laid out like the title slide (left-aligned, big
+   headline, mono accent line) so the start screen opens and closes the same
+   way. */
+.leap-head {
+  margin: 0 0 18px;
+  max-width: 16ch;
+  font-size: clamp(40px, 6.6vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+.slide-leap .hook-q { font-size: clamp(16px, 2.2vw, 24px); }
+.slide-leap .leap-btn-hero { margin-top: 40px; padding: 22px 52px; }
 .slide-leap .leap-btn-hero .leap-main { font-size: clamp(20px, 2.4vw, 28px); }
 .slide-leap .leap-btn-hero .leap-sub { font-size: 14px; }
-.slide-leap .credits { margin-top: 24px; }
+
+/* Authors and sources, open on the final slide of each screen: the last
+   thing on screen is who made this and from what. Small, but not hidden. */
+.slide-credits { width: 100%; max-width: 1100px; margin: 0 auto; }
+.slide-credits .credits { max-width: none; margin: 28px 0 0; font-size: 12.5px; }
+
+/* One section at a time. Each .reveal waits its turn (--d) after the slide
+   becomes current, and stays hidden (not just transparent) until then, so
+   the button cannot be clicked or tabbed to before it has appeared. */
+.reveal {
+  --d: 0s;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease, visibility 0s linear 0.6s;
+}
+.slide.is-current .reveal {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.7s ease var(--d), transform 0.7s ease var(--d), visibility 0s linear var(--d);
+}
+.slide-inner > .reveal:nth-child(2) { --d: 0.3s; }   /* headline */
+.slide-inner > .reveal:nth-child(3) { --d: 1.3s; }   /* second line */
+.slide-inner > .reveal:nth-child(4) { --d: 2.3s; }   /* the button, or a note */
+.slide .slide-credits.reveal { --d: 3.1s; }
+
+/* A statement slide: the title-slide layout with one quiet paragraph. */
+.statement-note {
+  margin: 34px 0 0;
+  max-width: 56ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+/* The closing screen's last card is the one the reader should act on. */
+.step-card-action { border-left: 3px solid var(--accent); }
+.step-card .after-list { margin: 4px 0 12px; font-size: 15px; color: #C7D1DB; }
+.step-card .step-pick {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 14.5px;
+  color: var(--ink-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .slide.is-current .reveal { transition: none; transform: none; }
+}
 
 /* the slide dots */
 .slide-dots {
@@ -989,11 +1072,12 @@ html[data-screen="present"] { scroll-snap-type: y mandatory; }
 }
 .slide-dot:hover { border-color: var(--ink); }
 .slide-dot:focus-visible { outline: 2px solid var(--control); outline-offset: 3px; }
-.slide-dot.is-on { background: var(--accent); border-color: var(--accent); transform: scale(1.35); }
+.slide-dot.is-on { background: var(--control); border-color: var(--control); transform: scale(1.35); }
 
 /* Narrow screens: the map sits at the top, the card slides up underneath. */
 @media (max-width: 900px) {
-  #screen-present { --rail-h: 54px; }
+  #screen-present,
+  #screen-after { --rail-h: 54px; }
   .slide { padding-left: 16px; padding-right: 16px; }
   .scrolly-graphic { padding: calc(var(--rail-h) + 12px) 12px 0; align-items: flex-start; }
   .story-svg { max-height: 52svh; }
@@ -1151,7 +1235,6 @@ html[data-screen="present"] { scroll-snap-type: y mandatory; }
   #hex-svg { max-height: none; }
 }
 
-#screen-after .wrap { padding-bottom: 116px; }
 
 /* ---------------------------------------------------- credits
    Authors and sources, on the first and last screens. Quiet, but present:

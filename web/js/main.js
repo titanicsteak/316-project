@@ -17,20 +17,20 @@
  * always knows when they are standing even after the warp has faded.
  */
 
-import { checkContrast } from './palette.js?v=18';
-import { createStoryMap } from './viz/storyMap.js?v=20';
-import { renderHexmap } from './viz/hexmap.js?v=18';
-import { createBoardChart, leadingCompany } from './viz/companies.js?v=18';
+import { checkContrast } from './palette.js?v=24';
+import { createStoryMap } from './viz/storyMap.js?v=24';
+import { createHexStory } from './viz/hexmap.js?v=24';
+import { createBoardChart, leadingCompany } from './viz/companies.js?v=24';
 // Versioned so a browser holding an older copy is forced to refetch. Bump the
 // number everywhere it appears (index.html, here, level.js, and every import
 // of palette.js) whenever any of these files change. A module left
 // unversioned stays cached, and if a newer file needs something it lacks the
 // whole module graph fails and no chart draws. Every importer of a module must
 // use the same query string, or the browser loads two separate copies.
-import { createEnergyBoard } from './viz/energy.js?v=18';
-import { createWasteBoard } from './viz/waste.js?v=18';
-import { createLevel } from './world/level.js?v=18';
-import { THEMES } from './world/themes.js?v=18';
+import { createEnergyBoard } from './viz/energy.js?v=24';
+import { createWasteBoard } from './viz/waste.js?v=24';
+import { createLevel } from './world/level.js?v=24';
+import { THEMES } from './world/themes.js?v=24';
 
 const el = (id) => document.getElementById(id);
 
@@ -194,7 +194,7 @@ async function init() {
   console.table(checkContrast());
 
   const storyMap = await createStoryMap(el('map-root'));
-  setupSlides(storyMap);
+  setupSlides(screens.present, storyMap);
   leader = await leadingCompany();
 
   buildRail();
@@ -211,17 +211,19 @@ async function init() {
 
   // The closing screen is built once, up front: it is the last beat of the
   // story and it must not make the reader wait at the end of the road.
-  await renderHexmap(el('hex-root'));
+  const hexStory = await createHexStory(el('hex-root'));
+  setupSlides(screens.after, hexStory);
 }
 
 /**
- * The start screen's slides. Whichever slide crosses the middle of the
- * viewport is the current one: it lights its dot in the side nav, and if it
- * is one of the map slides it tells the sticky map which layer to show.
+ * The slides on the start and closing screens. Whichever slide crosses the
+ * middle of the viewport is the current one: it lights its dot in the side
+ * nav, and if it is one of the map slides it tells that screen's sticky map
+ * which layer to show.
  */
-function setupSlides(storyMap) {
-  const slides = [...screens.present.querySelectorAll('.slide')];
-  const nav = el('slide-dots');
+function setupSlides(screen, storyMap) {
+  const slides = [...screen.querySelectorAll('.slide')];
+  const nav = screen.querySelector('.slide-dots');
   const dots = slides.map((slide, n) => {
     const b = document.createElement('button');
     b.className = 'slide-dot';
@@ -242,6 +244,9 @@ function setupSlides(storyMap) {
         if (k === n) d.setAttribute('aria-current', 'step');
         else d.removeAttribute('aria-current');
       });
+      // `is-current` starts a slide's staged reveal; leaving resets it, so
+      // coming back plays it again rather than showing everything at once.
+      slides.forEach((s, k) => s.classList.toggle('is-current', k === n));
       if (e.target.dataset.step) storyMap.setStep(e.target.dataset.step);
     });
   }, { rootMargin: '-50% 0px -50% 0px' });

@@ -160,9 +160,11 @@ Two kinds of merge:
 
 Every rule is listed explicitly in `scripts/lib_clean.py`. No fuzzy matching.
 
-**This changes the answer.** On the raw names Amazon AWS leads with 539. After
+**This changes the answer.** On the raw names Equinix leads with 705, Amazon
+AWS is second with 539 and Digital Realty Trust is fifth with 330. After
 cleaning the top four are Digital Realty (759), Equinix (711), Lumen (674),
-Amazon AWS (603) — Amazon drops from first to fourth, and three colocation
+Amazon AWS (603) — Digital Realty goes from fifth to first, Amazon drops from
+second to fourth, and three colocation
 landlords nobody has heard of come out ahead of the cloud brands. The chart has
 to say which version it is showing.
 

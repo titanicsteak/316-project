@@ -19,13 +19,20 @@
  *   dot hue+shape   status               two hues AND two shapes (§6)
  *   dot area        capacity_mw          scaleSqrt, zero-anchored (capacity only)
  *
+ * LINKED VIEW: clicking a state selects it in store.js (`selectedState`),
+ * which the closing hex cartogram reads and writes too. Pick Georgia here and
+ * it is already picked when the reader reaches the end; pick a state there
+ * and it is picked here on the next walk. Selection is an ink outline with
+ * everything else dimmed, never a hue.
+ *
  * The facts the slide text quotes (counts, totals, the leading states) are
  * computed here from the same rows the map draws, and written into any
  * element carrying a matching `data-fact` attribute, so the words cannot
  * drift from the picture.
  */
 
-import { PALETTE } from '../palette.js?v=18';
+import { PALETTE } from '../palette.js?v=24';
+import * as store from '../store.js';
 
 const W = 820;
 const H = 520;
@@ -55,11 +62,19 @@ export async function createStoryMap(root) {
     <figure class="story-figure">
       <svg class="story-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"
            role="img" aria-label="Map of the United States"></svg>
+      <div class="map-sel" hidden>
+        <span class="map-sel-text"></span>
+        <button type="button" class="map-sel-clear">Clear</button>
+      </div>
       <div class="map-tip" hidden></div>
+      <figcaption class="story-source"></figcaption>
     </figure>`;
 
   const svg = d3.select(root).select('svg');
   const tip = root.querySelector('.map-tip');
+  const selBox = root.querySelector('.map-sel');
+  const source = root.querySelector('.story-source');
+  selBox.querySelector('button').addEventListener('click', () => store.set({ selectedState: null }));
 
   const projection = d3.geoAlbersUsa().fitExtent(
     [[M.l, M.t], [W - M.r, H - M.b - LEGEND_H]], geo);
@@ -96,8 +111,22 @@ export async function createStoryMap(root) {
     .attr('d', path)
     .attr('class', 'story-state')
     .attr('fill', NEUTRAL)
+    .attr('tabindex', 0)
+    .attr('role', 'button')
+    .attr('aria-label', (f) => rowOf(f)?.state_name ?? 'No data')
     .on('pointermove', (e, f) => showTip(e, stateTip(rowOf(f))))
-    .on('pointerleave', hideTip);
+    .on('pointerleave', hideTip)
+    .on('click', (e, f) => toggleState(rowOf(f)))
+    .on('keydown', (e, f) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      toggleState(rowOf(f));
+    });
+
+  function toggleState(d) {
+    if (!d) return;
+    store.set({ selectedState: store.get().selectedState === d.state ? null : d.state });
+  }
 
   svg.append('path')
     .attr('d', path(mesh))
@@ -115,8 +144,10 @@ export async function createStoryMap(root) {
     .filter((d) => d.xy)
     .sort((a, b) => d3.descending(a.capacity_mw || 0, b.capacity_mw || 0));
 
+  // Same AREA for both shapes (pi at scale 1), so a square never reads as a
+  // bigger site than a ring of the same capacity. It was 0.8x before.
   const ring = d3.symbol(d3.symbolCircle, Math.PI)();
-  const square = d3.symbol(d3.symbolSquare, Math.PI * 0.8)();
+  const square = d3.symbol(d3.symbolSquare, Math.PI)();
 
   const gDots = svg.append('g').attr('class', 'story-dots').attr('opacity', 0);
   const dots = gDots.selectAll('path')
@@ -179,7 +210,7 @@ export async function createStoryMap(root) {
       const isPlanned = k === 'Planned';
       g.append('path')
         .attr('transform', `translate(${dx + 7},6)`)
-        .attr('d', isPlanned ? d3.symbol(d3.symbolCircle, 110)() : d3.symbol(d3.symbolSquare, 90)())
+        .attr('d', d3.symbol(isPlanned ? d3.symbolCircle : d3.symbolSquare, 110)())
         .attr('fill', isPlanned ? 'none' : PALETTE.status.Operating)
         .attr('stroke', PALETTE.status[k]).attr('stroke-width', 1.6);
       g.append('text').attr('class', 'legend-end').attr('x', dx + 22).attr('y', 10)
@@ -272,10 +303,50 @@ export async function createStoryMap(root) {
     return 0.01;
   }
 
+  // --- selection, shared with the closing cartogram -------------------------
+  let sel = null;
+
+  function dotOpacity(d, s) {
+    if (sel && d.state !== sel) return 0.12;
+    return s === 'capacity' && !d.capacity_mw ? 0.35 : 0.92;
+  }
+
+  function applySelection() {
+    statePaths
+      .attr('stroke', (f) => (sel && rowOf(f)?.state === sel ? PALETTE.present.ink : 'none'))
+      .attr('stroke-width', 2)
+      .attr('opacity', (f) => (sel && rowOf(f)?.state !== sel ? 0.4 : 1));
+    // The selected state's outline must sit above its neighbours' fills.
+    statePaths.filter((f) => rowOf(f)?.state === sel).raise();
+    dots.attr('opacity', (d) => dotOpacity(d, step));
+    const row = sel ? states.find((d) => d.state === sel) : null;
+    selBox.hidden = !row;
+    if (row) {
+      selBox.querySelector('.map-sel-text').textContent =
+        `${row.state_name} selected · also picked on the closing map`;
+    }
+  }
+
+  store.subscribe((st) => {
+    if (st.selectedState === sel) return;   // only react to selection changes
+    sel = st.selectedState;
+    applySelection();
+  });
+
+  const SOURCES = {
+    growth: 'Click a state to pick it out; the pick carries to the closing map. '
+      + `Source: BLS QCEW, NAICS 518 establishments, ${meta.growth_window}.`,
+    status: 'Click a state to pick it out; the pick carries to the closing map. '
+      + 'Source: datacentermap.com via ringmast4r/Global-Data-Center-Map.',
+    capacity: 'Click a state to pick it out; the pick carries to the closing map. '
+      + 'Source: datacentermap.com via ringmast4r/Global-Data-Center-Map (capacity as filed, MW).',
+  };
+
   function setStep(s) {
     if (s === step || !legends[s]) return;
     step = s;
     hideTip();
+    source.textContent = SOURCES[s];
     svg.attr('aria-label', {
       growth: `Map of US states coloured by growth in data centre establishments against the national +${meta.national_estab_growth_pct}%`,
       status: `Map of ${fmt(placed.length)} US data centre sites, planned and operating`,
@@ -288,7 +359,7 @@ export async function createStoryMap(root) {
     gDots.style('pointer-events', s === 'growth' ? 'none' : null);
     dots.transition(t)
       .attr('transform', (d) => `translate(${d.xy}) scale(${scaleFor(d, s)})`)
-      .attr('opacity', (d) => (s === 'capacity' && !d.capacity_mw ? 0.35 : 0.92));
+      .attr('opacity', (d) => dotOpacity(d, s));
     Object.entries(legends).forEach(([k, g]) => g.transition(t).attr('opacity', k === s ? 1 : 0));
   }
 

@@ -21,7 +21,7 @@
  *   bar length      whichever measure is selected, zero baseline
  */
 
-import { PALETTE } from '../palette.js?v=18';
+import { PALETTE } from '../palette.js?v=24';
 import * as store from '../store.js';
 
 const M = { t: 16, r: 16, b: 16, l: 16 };

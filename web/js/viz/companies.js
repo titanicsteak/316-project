@@ -18,8 +18,9 @@
  * chart; bubbles put the only quantity on AREA, which the critique checklist
  * calls out in §6, so the default is sorted bars with a zero baseline and the
  * bubble form is a toggle so the two can be compared. The other toggle is the
- * finding: on the raw operator spellings Amazon AWS leads, and once the names
- * are resolved it drops to fourth.
+ * finding: on the raw operator spellings Equinix leads and Digital Realty is
+ * only fifth; once the names are resolved Digital Realty is first and Amazon
+ * AWS falls from second to fourth. Both titles are computed from the rows.
  *
  * Channels (§3):
  *   bar length / bubble area   facilities      zero-anchored, sqrt for area
@@ -31,7 +32,7 @@
  *   dark outline               hover           selection is never a hue
  */
 
-import { PALETTE } from '../palette.js?v=18';
+import { PALETTE } from '../palette.js?v=24';
 import * as store from '../store.js';
 
 export const BOARD_W = 1600;
@@ -103,9 +104,11 @@ export async function createBoardChart() {
       .attr('letter-spacing', 3)
       .text('DATA CENTER TOWN · STILL NUMBER ONE · POSTED 2126');
 
+    // Both titles name whoever tops THESE rows, so neither can drift from the
+    // bars if the data or the merge rules change.
     wrap(gHead, clean
       ? `${leader.company} operates more data centres than anyone else`
-      : 'On the raw spellings, Amazon AWS looks like the leader',
+      : `On the raw spellings, ${leader.company} looks like the leader`,
     { x: 48, y: BAND.title, width: 1040, size: 42, weight: 650, fill: INK, lead: BAND.titleLead });
 
     wrap(gHead, clean

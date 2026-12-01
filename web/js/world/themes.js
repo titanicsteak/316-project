@@ -11,7 +11,7 @@
  * `build` may return `{ update(dt, t) }` for anything that moves.
  */
 
-import { PALETTE } from '../palette.js?v=18';
+import { PALETTE } from '../palette.js?v=24';
 
 const W = PALETTE.waste;
 
